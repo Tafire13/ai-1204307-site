@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบฝึกหัดบทที่ 1 · พื้นฐานปัญญาประดิษฐ์ | AI 1204307</title>
+  <meta name="description" content="แบบฝึกหัดบทที่ 1 พื้นฐานปัญญาประดิษฐ์ 12 ข้อ พร้อมแนวคำตอบเรื่องความหมาย ประวัติ ห้ายุค Turing Test ตัวแทน PEAS จริยธรรม และ GenAI">
+  <meta name="theme-color" content="#102a2a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-exercise-page="ch1">
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#102a2a"/>
+          <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+          <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+          <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-code">AI 1204307</span>
+          <span class="brand-name">ปัญญาประดิษฐ์</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>เมนู</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <a href="index.html">ภาพรวม</a>
+        <a href="chapter1.html">บทที่ 1</a>
+        <a href="chapter2.html">บทที่ 2</a>
+        <a href="exercises.html" class="is-active" aria-current="page">แบบฝึกหัด</a>
+      </nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main">
+    <section class="exercise-hero">
+      <div class="wrap exercise-hero__grid">
+        <div>
+          <nav class="breadcrumb" aria-label="เส้นทางนำทาง">
+            <a href="index.html">ภาพรวม</a><span aria-hidden="true">/</span><a href="exercises.html">แบบฝึกหัด</a><span aria-hidden="true">/</span><span>บทที่ 1</span>
+          </nav>
+          <span class="chapter-label">ชุดที่ 01 · 12 ข้อ</span>
+          <h1>พื้นฐานปัญญาประดิษฐ์</h1>
+          <p>แบบฝึกหัดทบทวนความหมายและประวัติของ AI ห้ายุค นิยามสี่แนวทาง Turing Test ตัวแทนอัจฉริยะ PEAS จริยธรรม และนโยบายการใช้ GenAI</p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card__head">
+            <span>ความคืบหน้า · บทที่ 1</span>
+            <strong data-progress-text>0 / 12 ข้อ</strong>
+          </div>
+          <div class="progress-bar"><span data-progress-bar></span></div>
+          <div class="progress-map" aria-label="ทางลัดไปยังแบบฝึกหัดแต่ละข้อ">
+            <a class="progress-cell" href="#ex-1" data-progress-cell="ch1-01">1</a>
+            <a class="progress-cell" href="#ex-2" data-progress-cell="ch1-02">2</a>
+            <a class="progress-cell" href="#ex-3" data-progress-cell="ch1-03">3</a>
+            <a class="progress-cell" href="#ex-4" data-progress-cell="ch1-04">4</a>
+            <a class="progress-cell" href="#ex-5" data-progress-cell="ch1-05">5</a>
+            <a class="progress-cell" href="#ex-6" data-progress-cell="ch1-06">6</a>
+            <a class="progress-cell" href="#ex-7" data-progress-cell="ch1-07">7</a>
+            <a class="progress-cell" href="#ex-8" data-progress-cell="ch1-08">8</a>
+            <a class="progress-cell" href="#ex-9" data-progress-cell="ch1-09">9</a>
+            <a class="progress-cell" href="#ex-10" data-progress-cell="ch1-10">10</a>
+            <a class="progress-cell" href="#ex-11" data-progress-cell="ch1-11">11</a>
+            <a class="progress-cell" href="#ex-12" data-progress-cell="ch1-12">12</a>
+          </div>
+          <div class="progress-card__actions">
+            <button class="btn btn--small" type="button" data-random-exercise>สุ่มข้อที่ยังไม่ทำ</button>
+            <button class="btn btn--small" type="button" data-reset-progress>ล้างความคืบหน้า</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="exercise-toolbar">
+        <p>ลองตอบเองก่อน แล้วค่อยเปิดแนวคำตอบ — ทุกข้อมีเกณฑ์ตรวจให้เทียบ</p>
+        <div class="exercise-toolbar__actions">
+          <a class="btn btn--small btn--ghost" href="chapter1.html">อ่านบทที่ 1</a>
+          <a class="btn btn--small btn--ghost" href="exercises-chapter2.html">ชุดบทที่ 2 →</a>
+        </div>
+        <p class="exercise-toolbar__status" data-exercise-message aria-live="polite"></p>
+      </div>
+
+      <div class="exercise-list">
+        <article class="exercise-card" id="ex-1" data-ex="ch1-01" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">01</span>
+              <p class="exercise-topic">ความหมายของ AI</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงอธิบายความหมายของปัญญาประดิษฐ์จากรากศัพท์ <em>Artificial</em> และ <em>Intelligence</em> พร้อมยกตัวอย่างความสามารถของ AI 3 ด้านที่แตกต่างกัน</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p><strong>Artificial</strong> หมายถึงสิ่งที่มนุษย์สร้างขึ้น (man-made) ส่วน <strong>Intelligence</strong> หมายถึงพลังความคิด (thinking power) ดังนั้น AI จึงหมายถึง “พลังความคิดที่มนุษย์สร้างขึ้น” — ระบบที่มนุษย์ออกแบบให้รับข้อมูล ตีความ และเลือกการกระทำเพื่อบรรลุเป้าหมาย</p>
+              <p>ตัวอย่างความสามารถ 3 ด้าน:</p>
+              <ul>
+                <li><strong>การรับรู้ (Perception):</strong> ปลดล็อกโทรศัพท์ด้วยใบหน้าหรือวิเคราะห์ภาพรังสีทางการแพทย์</li>
+                <li><strong>การเรียนรู้ (Learning):</strong> ระบบกรองสแปมที่เรียนรู้จากอีเมลตัวอย่าง หรือระบบแนะนำสินค้าจากพฤติกรรมผู้ใช้</li>
+                <li><strong>การแก้ปัญหา (Problem Solving):</strong> วางแผนเส้นทางรถยนต์หรือจัดตารางงานภายใต้ข้อจำกัด</li>
+              </ul>
+              <p class="answer-key">AI = ระบบที่แสดงพฤติกรรมอัจฉริยะ ซึ่งมนุษย์สร้างขึ้น ไม่ได้หมายความว่ามีจิตสำนึกหรือเข้าใจเหมือนมนุษย์</p>
+              <p class="answer-note">เกณฑ์ตรวจ: ต้องแยกความหมายของสองคำได้ และยกตัวอย่างที่แสดงความสามารถต่างกัน ไม่ใช่ตัวอย่างประเภทเดียวกันทั้งหมด</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-2" data-ex="ch1-02" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">02</span>
+              <p class="exercise-topic">นิยามสี่แนวทาง</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงเปรียบเทียบนิยาม AI 4 แนวทางของ Russell และ Norvig พร้อมระบุเกณฑ์ตัดสินและข้อจำกัดของแต่ละแนวทาง</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">แนวทาง</th><th scope="col">เกณฑ์ตัดสิน</th><th scope="col">ข้อจำกัด</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Thinking humanly</strong><br>Cognitive modeling</td><td>กลไกภายในเหมือนมนุษย์ ผ่านการทบทวนตนเอง การทดลองจิตวิทยา และการสังเกตสมอง</td><td>วัดยากและต้องรู้ว่ามนุษย์คิดอย่างไรจริง ๆ</td></tr>
+                    <tr><td><strong>Thinking rationally</strong><br>Laws of thought</td><td>ใช้ตรรกะและกฎแห่งความคิดได้ถูกต้อง เช่น ตรรกบท</td><td>โลกจริงมีความไม่แน่นอน ตรรกะอย่างเดียวไม่พอ</td></tr>
+                    <tr><td><strong>Acting humanly</strong><br>Turing Test</td><td>ผู้ซักถามแยกไม่ออกว่าคำตอบมาจากมนุษย์หรือเครื่อง</td><td>ผ่านการทดสอบไม่ได้แปลว่าเข้าใจหรือมีจิตสำนึก</td></tr>
+                    <tr><td><strong>Acting rationally</strong><br>Rational agent</td><td>เลือกการกระทำที่คาดว่าจะให้ผลลัพธ์ดีที่สุดตามตัววัดสมรรถนะ</td><td>ต้องนิยามตัววัดและความน่าจะเป็นให้เหมาะสม</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>แนวทางที่นิยมใช้ใน AI ปัจจุบันคือ <strong>Acting rationally</strong> เพราะนิยามได้ชัดในรูปคณิตศาสตร์ ครอบคลุมหลายกลไกตั้งแต่กฎง่าย ๆ ไปจนถึงการเรียนรู้ และไม่บังคับว่าระบบต้องคิดเหมือนมนุษย์</p>
+              <p class="answer-note">เกณฑ์ตรวจ: ต้องแยกแกน “คิด/กระทำ” กับ “เหมือนมนุษย์/มีเหตุผล” ได้ และระบุได้ว่าแนวทางใดเป็นกรอบหลักของ AI ปัจจุบัน</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-3" data-ex="ch1-03" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">03</span>
+              <p class="exercise-topic">ประวัติและวิวัฒนาการ</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงเรียงลำดับเหตุการณ์สำคัญต่อไปนี้ให้ถูกต้อง และอธิบายความสำคัญของแต่ละเหตุการณ์: Dartmouth Conference, McCulloch &amp; Pitts, ELIZA, Turing’s Imitation Game, AlexNet, Deep Blue, ChatGPT, Perceptrons</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <ol>
+                <li><strong>1943 — McCulloch &amp; Pitts:</strong> เสนอแบบจำลองเซลล์ประสาทเทียมสองระดับ เป็นรากฐานของโครงข่ายประสาทเทียม</li>
+                <li><strong>1950 — Turing’s Imitation Game:</strong> เสนอการทดสอบที่ต่อมาเรียกว่า Turing Test เพื่อถามว่าเครื่องจักรคิดได้หรือไม่</li>
+                <li><strong>1956 — Dartmouth Conference:</strong> John McCarthy บัญญัติคำว่า “Artificial Intelligence” เป็นครั้งแรกในฐานะสาขาวิชาการ</li>
+                <li><strong>1966 — ELIZA:</strong> แชตบอตแรกที่จำลองนักจิตบำบัดด้วยการจับรูปแบบข้อความ</li>
+                <li><strong>1969 — Perceptrons:</strong> Minsky และ Papert ชี้ข้อจำกัดของโครงข่ายประสาทยุคแรก ทำให้การวิจัยชะงัก</li>
+                <li><strong>1997 — Deep Blue:</strong> IBM Deep Blue เอาชนะ Garry Kasparov แชมป์หมากรุกโลก</li>
+                <li><strong>2012 — AlexNet:</strong> ชนะการแข่งขัน ImageNet แสดงพลังของ Deep Learning ในการจำแนกภาพ</li>
+                <li><strong>2022 — ChatGPT:</strong> ทำให้การสนทนากับ AI แพร่หลายและเร่งการพัฒนาโมเดลภาษา</li>
+              </ol>
+              <p class="answer-note">หมายเหตุ: ลำดับของ ELIZA (1966) อยู่หลัง Dartmouth (1956) และก่อน Perceptrons (1969) — อย่าสลับกับ SNARC ที่อยู่ในช่วงทศวรรษ 1950</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-4" data-ex="ch1-04" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">04</span>
+              <p class="exercise-topic">ห้ายุคของ AI</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงจับคู่ห้ายุคของ AI กับแนวคิดหลัก ตัวอย่างเทคโนโลยี และข้อจำกัดของแต่ละยุค</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">ยุค</th><th scope="col">แนวคิดหลัก</th><th scope="col">ตัวอย่าง</th><th scope="col">ข้อจำกัด</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Symbolic AI</strong><br>1950–1980s</td><td>เขียนความรู้เป็นกฎและตรรกะ ใช้การค้นหาและการอนุมาน</td><td>Logic Theorist, MYCIN</td><td>เก็บความรู้ด้วยมือแพง ไม่ปรับตัวเมื่อมีข้อมูลใหม่</td></tr>
+                    <tr><td><strong>Machine Learning</strong><br>1990–2000s</td><td>เรียนรู้รูปแบบจากข้อมูลด้วยสถิติและความน่าจะเป็น</td><td>Decision Tree, SVM, Naive Bayes</td><td>ยังต้องออกแบบคุณลักษณะด้วยมือ</td></tr>
+                    <tr><td><strong>Deep Learning</strong><br>2012–2017</td><td>โครงข่ายประสาทหลายชั้นเรียนรู้ Representation เอง</td><td>AlexNet, AlphaGo</td><td>ต้องใช้ข้อมูลมีป้ายจำนวนมาก เก่งงานเดียว</td></tr>
+                    <tr><td><strong>Foundation Models / LLM</strong><br>2017–ปัจจุบัน</td><td>ฝึกล่วงหน้าขนาดใหญ่ด้วย Transformer แล้วปรับใช้ผ่าน Prompting</td><td>GPT, Gemini, Claude, Diffusion</td><td>ภาพหลอน อคติ ต้นทุนฝึกและใช้งานสูง</td></tr>
+                    <tr><td><strong>AI Agents</strong><br>2023–ปัจจุบัน</td><td>LLM + เครื่องมือ + ความจำ + วงจรวางแผน–ลงมือ–ตรวจสอบ</td><td>ตัวแทนเขียนโค้ด ตัวแทนค้นคว้า</td><td>ข้อผิดพลาดสะสม ความปลอดภัย และความรับผิดชอบ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-key">แต่ละยุคไม่ได้แทนที่กันทั้งหมด แต่เกิดขึ้นเพื่อแก้ข้อจำกัดของยุคก่อนหน้า</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-5" data-ex="ch1-05" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">05</span>
+              <p class="exercise-topic">Turing Test</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงอธิบายการทดสอบของทัวริง บทบาทของผู้เล่น A, B, C ความสามารถสี่ด้านที่ระบบต้องมี และความแตกต่างระหว่าง Turing Test กับ Total Turing Test</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>Turing (1950) เสนอ “เกมเลียนแบบ” โดยมีผู้เล่นสามบทบาท:</p>
+              <ul>
+                <li><strong>C</strong> = ผู้ซักถามซึ่งเป็นมนุษย์ อยู่ในห้องแยก</li>
+                <li><strong>B</strong> = มนุษย์ผู้ตอบ</li>
+                <li><strong>A</strong> = ระบบคอมพิวเตอร์ที่ถูกทดสอบ</li>
+              </ul>
+              <p>C ถามคำถามผ่านข้อความโดยไม่รู้ว่าผู้ตอบคือ A หรือ B หากแยกไม่ออกว่าคำตอบใดมาจากมนุษย์ ระบบ A ถือว่าผ่านการทดสอบ</p>
+              <p>ความสามารถสี่ด้านที่ระบบต้องมี:</p>
+              <ol>
+                <li>การประมวลผลภาษาธรรมชาติ (NLP)</li>
+                <li>การแทนความรู้ (Knowledge Representation)</li>
+                <li>การให้เหตุผลโดยอัตโนมัติ (Automated Reasoning)</li>
+                <li>การเรียนรู้ของเครื่อง (Machine Learning)</li>
+              </ol>
+              <p><strong>Total Turing Test</strong> เพิ่มการปฏิสัมพันธ์กับโลกจริงผ่านกล้องและหุ่นยนต์ จึงต้องใช้คอมพิวเตอร์วิทัศน์ การรู้จำเสียง และหุ่นยนต์เพิ่มเติม</p>
+              <p class="answer-note">ข้อควรจำ: Turing Test วัดพฤติกรรมที่สังเกตได้ ไม่ได้วัดความเข้าใจหรือจิตสำนึก — นี่คือประเด็นที่ห้องจีนของ Searle โต้แย้ง</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-6" data-ex="ch1-06" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">06</span>
+              <p class="exercise-topic">วิเคราะห์ Turing Test กับ LLM</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">งานศึกษาในปี 2025 (เช่น Jones &amp; Bergen) รายงานว่า LLM บางรุ่นทำให้ผู้ซักถามแยกไม่ออกในบางเงื่อนไข นักศึกษาคิดว่าป่านนี้ AI “ผ่าน” Turing Test หรือยัง? การผ่านแสดงอะไร และไม่แสดงอะไร?</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p><strong>ตอบอย่างมีเงื่อนไข:</strong> LLM อาจ “ผ่าน” ในความหมายเชิงพฤติกรรมภายใต้เงื่อนไขที่งานศึกษากำหนด เช่น บทสนทนาความยาวจำกัด ผู้ซักถามทั่วไป และคำถามที่ไม่ต้องตรวจสอบข้อเท็จจริงซับซ้อน แต่ยังสรุปไม่ได้ว่าผ่านทุกเงื่อนไขหรือในการสนทนาระยะยาว</p>
+              <p><strong>สิ่งที่การผ่านแสดง:</strong> ความสามารถทางภาษา การเลียนแบบน้ำเสียงและรูปแบบการสนทนา และความสามารถทำให้ผู้ประเมินแยกไม่ออกในช่วงเวลาหนึ่ง</p>
+              <p><strong>สิ่งที่การผ่านไม่แสดง:</strong></p>
+              <ul>
+                <li>ความเข้าใจเชิงความหมายหรือจิตสำนึก (ดูข้อโต้แย้งห้องจีน)</li>
+                <li>ความสามารถตรวจสอบความจริง — โมเดลอาจสร้างภาพหลอนได้</li>
+                <li>ความสม่ำเสมอในงานหลายขั้นตอนหรือการสนทนายาว</li>
+                <li>ความสามารถทั่วไปนอกเงื่อนไขที่ทดสอบ</li>
+              </ul>
+              <p>ดังนั้นคำตอบที่ดีควรระบุ <strong>เงื่อนไขของการทดสอบ</strong> และแยก “ผ่านการทดสอบพฤติกรรม” ออกจาก “มีความเข้าใจ” อย่างชัดเจน พร้อมอ้างอิงงานต้นฉบับ ไม่สรุปเกินหลักฐาน</p>
+              <p class="answer-note">หมายเหตุ: รายละเอียดของงานศึกษา Jones &amp; Bergen (2025) ไม่อยู่ในเอกสารประกอบการสอนฉบับนี้ ควรตรวจสอบบทคัดย่อและวิธีการทดลองจากต้นฉบับก่อนอ้างอิงในงานวิชาการ</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-7" data-ex="ch1-07" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">07</span>
+              <p class="exercise-topic">แนวคิดตัวแทน</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงอธิบายความหมายของ Agent, Percept, Percept Sequence, Agent Function และ Agent Program พร้อมยกตัวอย่าง Sensors และ Actuators ของมนุษย์ หุ่นยนต์ และซอฟต์แวร์เอเจนต์</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <ul>
+                <li><strong>Agent</strong> = สิ่งที่รับรู้สภาพแวดล้อมผ่านเซนเซอร์และกระทำต่อสภาพแวดล้อมผ่านตัวกระทำ</li>
+                <li><strong>Percept</strong> = สิ่งที่ตัวแทนรับรู้ในขณะหนึ่ง</li>
+                <li><strong>Percept Sequence</strong> = ประวัติการรับรู้ทั้งหมดจนถึงปัจจุบัน</li>
+                <li><strong>Agent Function</strong> = ฟังก์ชันที่จับคู่ลำดับการรับรู้กับการกระทำ เป็นนามธรรม</li>
+                <li><strong>Agent Program</strong> = โปรแกรมที่ทำให้ฟังก์ชันนั้นทำงานบนสถาปัตยกรรมจริง</li>
+              </ul>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">ประเภท</th><th scope="col">Sensors</th><th scope="col">Actuators</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>มนุษย์</td><td>ตา หู จมูก ผิวหนัง</td><td>มือ เท้า เสียง</td></tr>
+                    <tr><td>หุ่นยนต์</td><td>กล้อง LiDAR เซนเซอร์ระยะ</td><td>มอเตอร์ ล้อ แขนกล</td></tr>
+                    <tr><td>ซอฟต์แวร์เอเจนต์</td><td>ข้อความ ไฟล์ ผลลัพธ์ API</td><td>ตอบข้อความ เรียก API เครื่องมือ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-note">จุดสำคัญ: Agent Function เป็นคำอธิบายเชิงนามธรรมว่าตัวแทน “ควร” ทำอะไร ส่วน Agent Program คือ implementation จริงบนเครื่อง</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-8" data-ex="ch1-08" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">08</span>
+              <p class="exercise-topic">PEAS</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงกำหนด PEAS สำหรับ (ก) ระบบช่วยวินิจฉัยโรคจากภาพรังสี และ (ข) ระบบนำทางภายในมหาวิทยาลัย</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">ตัวแทน</th><th scope="col">Performance</th><th scope="col">Environment</th><th scope="col">Actuators</th><th scope="col">Sensors</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>ระบบช่วยวินิจฉัยจากภาพรังสี</td>
+                      <td>วินิจฉัยถูกต้อง ความไว/ความจำเพาะสูง ลดผลลบลวงและบวกลวง ปลอดภัยต่อผู้ป่วย ใช้งานได้รวดเร็ว</td>
+                      <td>ผู้ป่วย แพทย์ ระบบสารสนเทศโรงพยาบาล ภาพรังสีที่มีคุณภาพต่างกัน</td>
+                      <td>แสดงผลวินิจฉัยและระดับความมั่นใจ แจ้งเตือนแพทย์ บันทึกผล</td>
+                      <td>ภาพรังสี ประวัติผู้ป่วย ผลตรวจอื่น ๆ</td>
+                    </tr>
+                    <tr>
+                      <td>ระบบนำทางในมหาวิทยาลัย</td>
+                      <td>ถึงจุดหมายเร็ว เส้นทางปลอดภัยและเหมาะสม ผู้ใช้พึงพอใจ รองรับทางลาด/เส้นทางaccessible</td>
+                      <td>ถนนในมหาวิทยาลัย คนเดินเท้า ยานพาหนะ สภาพอากาศ งานก่อสร้าง</td>
+                      <td>แสดงเส้นทางบนแผนที่ เสียงนำทาง ปรับเส้นทางใหม่</td>
+                      <td>GPS แผนที่ ข้อมูลสภาพจราจร กล้อง/เซนเซอร์</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-note">เกณฑ์ตรวจ: Performance ต้องวัดผลลัพธ์ที่ต้องการจริง ไม่ใช่วัดสิ่งที่ทำได้ง่าย เช่น จำนวนครั้งที่แจ้งเตือน โดยไม่สนใจว่าถูกต้องหรือไม่</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-9" data-ex="ch1-09" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">09</span>
+              <p class="exercise-topic">ชนิดของสภาพแวดล้อม</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงจำแนกสภาพแวดล้อมของงานต่อไปนี้ตามคุณสมบัติ Fully/Partially Observable, Single/Multi-agent, Deterministic/Stochastic, Episodic/Sequential, Static/Dynamic และ Discrete/Continuous: หมากรุกมีนาฬิกา, โป๊กเกอร์, เครื่องดูดฝุ่นสองห้อง, การขับรถ, การวินิจฉัยโรค, การวิเคราะห์ภาพ</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">งาน</th><th scope="col">Observable</th><th scope="col">Agents</th><th scope="col">Deterministic</th><th scope="col">Episodic</th><th scope="col">Static</th><th scope="col">Discrete</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>หมากรุก (มีนาฬิกา)</td><td>Fully</td><td>Multi</td><td>Deterministic</td><td>Sequential</td><td>Semi</td><td>Discrete</td></tr>
+                    <tr><td>โป๊กเกอร์</td><td>Partially</td><td>Multi</td><td>Stochastic</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+                    <tr><td>เครื่องดูดฝุ่นสองห้อง</td><td>Partially</td><td>Single</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+                    <tr><td>การขับรถ</td><td>Partially</td><td>Multi</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+                    <tr><td>การวินิจฉัยโรค</td><td>Partially</td><td>Single</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+                    <tr><td>การวิเคราะห์ภาพ</td><td>Fully</td><td>Single</td><td>Deterministic</td><td>Episodic</td><td>Semi</td><td>Continuous</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>ตัวอย่างการให้เหตุผล: การขับรถเป็น Partially Observable เพราะมีจุดอับสายตา เป็น Stochastic เพราะพฤติกรรมของผู้ใช้ถนนคนอื่นคาดเดาไม่ได้ทั้งหมด เป็น Dynamic เพราะสภาพแวดล้อมเปลี่ยนระหว่างที่ตัวแทนตัดสินใจ และเป็น Continuous เพราะตำแหน่ง ความเร็ว และเวลาต่อเนื่อง</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-10" data-ex="ch1-10" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">10</span>
+              <p class="exercise-topic">โครงสร้างตัวแทน</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงอธิบายตัวแทน 5 ชนิดพร้อมข้อจำกัด และจับคู่ตัวอย่างต่อไปนี้กับชนิดที่เหมาะสม: เทอร์โมสตัท, เครื่องดูดฝุ่นที่จำแผนที่ห้อง, ระบบนำทาง, ระบบเลือกเส้นทางที่สมดุลเวลา–ค่าใช้จ่าย–ความปลอดภัย, AlphaZero</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">ชนิด</th><th scope="col">หลักการ</th><th scope="col">ข้อจำกัด</th><th scope="col">ตัวอย่างที่จับคู่</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Simple Reflex</td><td>ใช้กฎเงื่อนไข–การกระทำจากการรับรู้ปัจจุบัน</td><td>ไม่มีความจำ ต้องสังเกตได้เต็มที่</td><td>เทอร์โมสตัท</td></tr>
+                    <tr><td>Model-based Reflex</td><td>เก็บสถานะภายใน/แบบจำลองโลกเพื่อประมาณส่วนที่มองไม่เห็น</td><td>ต้องมีแบบจำลองถูกต้อง ไม่มีเป้าหมายระยะยาว</td><td>เครื่องดูดฝุ่นที่จำแผนที่ห้อง</td></tr>
+                    <tr><td>Goal-based</td><td>ค้นหาและวางแผนเพื่อไปสู่เป้าหมาย</td><td>ไม่แยกคุณภาพของเส้นทางที่ดีกว่า</td><td>ระบบนำทาง</td></tr>
+                    <tr><td>Utility-based</td><td>ใช้ฟังก์ชันอรรถประโยชน์ชั่งน้ำหนักทางเลือก</td><td>ต้องนิยาม utility และความน่าจะเป็นให้ดี</td><td>ระบบเลือกเส้นทางสมดุลเวลา–ค่าใช้จ่าย–ความปลอดภัย</td></tr>
+                    <tr><td>Learning Agent</td><td>ปรับปรุงสมรรถนะจากประสบการณ์</td><td>ต้องการข้อมูลและสัญญาณป้อนกลับที่ดี</td><td>AlphaZero</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-note">ELIZA จัดเป็น Simple Reflex เพราะจับรูปแบบข้อความแล้วตอบตามกฎ โดยไม่มีความจำหรือเป้าหมายระยะยาว</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-11" data-ex="ch1-11" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">11</span>
+              <p class="exercise-topic">อคติและความเป็นธรรม</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">เลือกกรณีศึกษา Gender Shades หรือ COMPAS มาวิเคราะห์ 5 ประเด็น: เหตุการณ์, ผู้ได้รับผลกระทบ, สาเหตุของอคติ, หลักจริยธรรมที่เกี่ยวข้อง และแนวทางป้องกันหรือแก้ไข</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ (ตัวอย่าง Gender Shades)</summary>
+            <div class="answer-body">
+              <h4>1) เหตุการณ์</h4>
+              <p>Gender Shades ตรวจระบบวิเคราะห์ใบหน้าเชิงพาณิชย์พบว่าอัตราความผิดพลาดในการจำแนกเพศของผู้หญิงผิวสีเข้มสูงกว่ากลุ่มผู้ชายผิวสีอ่อนอย่างมาก (สูงสุดราวร้อยละ 34.7 เทียบกับต่ำกว่าร้อยละ 1)</p>
+              <h4>2) ผู้ได้รับผลกระทบ</h4>
+              <p>กลุ่มที่ระบบจำแนกผิด โดยเฉพาะผู้หญิงผิวสีเข้ม อาจเสียโอกาสในการเข้าถึงบริการ การยืนยันตัวตน หรือการได้รับบริการที่ไม่เหมาะสม รวมถึงองค์กรที่นำระบบไปใช้และสูญเสียความเชื่อมั่น</p>
+              <h4>3) สาเหตุของอคติ</h4>
+              <ul>
+                <li><strong>ข้อมูล:</strong> ชุดข้อมูลฝึกมีตัวแทนของกลุ่มผู้หญิงผิวสีเข้มน้อย (sampling bias)</li>
+                <li><strong>การออกแบบ:</strong> ตัวชี้วัดและป้ายกำกับอาจไม่สะท้อนความหลากหลายของกลุ่ม</li>
+                <li><strong>การนำไปใช้:</strong> ประเมินผลรวมโดยไม่แยกตามกลุ่มย่อย ทำให้มองไม่เห็นช่องว่าง</li>
+              </ul>
+              <h4>4) หลักจริยธรรม</h4>
+              <p>ความเป็นธรรมและไม่เลือกปฏิบัติ ความโปร่งใสและอธิบายได้ ความรับผิดชอบและตรวจสอบได้ และการกำกับดูแลโดยมนุษย์</p>
+              <h4>5) แนวทางแก้ไข</h4>
+              <ul>
+                <li>เพิ่มและตรวจสอบความเป็นตัวแทนของข้อมูลในกลุ่มที่ขาด</li>
+                <li>ประเมินสมรรถนะแยกตามกลุ่มย่อย และกำหนด fairness metrics ที่เหมาะกับบริบท</li>
+                <li>จัดทำ Datasheets และ Model Cards เปิดเผยข้อจำกัดของโมเดล</li>
+                <li>ให้มนุษย์ตรวจสอบการตัดสินใจที่มีผลกระทบสูง และเปิดช่องทางอุทธรณ์</li>
+              </ul>
+              <p class="answer-note">ถ้าเลือก COMPAS ให้เน้นว่าผลบวกลวงในจำเลยผิวดำสูงกว่า และการถกเถียงนิยาม “ความเป็นธรรม” ระหว่างกลุ่มที่ใช้ตัวชี้วัดต่างกัน</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-12" data-ex="ch1-12" data-chapter="1">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">12</span>
+              <p class="exercise-topic">Hallucination, PDPA, Deepfake และนโยบาย GenAI</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">สถานการณ์: นิสิตใช้ ChatGPT สรุปบทความ แล้วอ้างอิงเอกสารที่ AI แต่งขึ้น 1 รายการ และแนบภาพ Deepfake ของอาจารย์ในสไลด์นำเสนอ จงวิเคราะห์ความเสี่ยงและเสนอแนวทางแก้ไข พร้อมระบุสิ่งที่ต้องแจ้งตามนโยบายการใช้ GenAI ของรายวิชา</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <h4>ความเสี่ยงที่พบ</h4>
+              <ul>
+                <li><strong>Hallucination:</strong> เอกสารอ้างอิงอาจไม่มีอยู่จริง ทำให้งานผิดหลักวิชาการและเสียความน่าเชื่อถือ</li>
+                <li><strong>PDPA:</strong> หากพิมพ์ข้อมูลส่วนบุคคลของผู้อื่นลงในเครื่องมือสาธารณะ อาจเกิดการรั่วไหลและผิดหลักการประมวลผลข้อมูล</li>
+                <li><strong>Deepfake:</strong> การสร้างภาพอาจารย์โดยไม่ได้รับความยินยอมกระทบชื่อเสียง อาจเข้าข่ายความผิดทางกฎหมายและจริยธรรม</li>
+                <li><strong>ลิขสิทธิ์:</strong> การนำข้อความหรือภาพของผู้อื่นมาใช้โดยไม่อ้างอิงหรือไม่ได้รับอนุญาต</li>
+                <li><strong>ความซื่อสัตย์ทางวิชาการ:</strong> การไม่เปิดเผยการใช้ GenAI และการนำผลงาน AI มาแสดงเป็นของตน</li>
+              </ul>
+
+              <h4>แนวทางแก้ไข</h4>
+              <ol>
+                <li>ตรวจสอบเอกสารอ้างอิงกับต้นฉบับทุกครั้ง ลบรายการที่ไม่มีอยู่จริง และใช้แหล่งที่ตรวจสอบได้</li>
+                <li>ไม่กรอกข้อมูลส่วนบุคคล ข้อมูลลับ ข้อสอบ หรืองานวิจัยที่ยังไม่เผยแพร่ลงในเครื่องมือสาธารณะ</li>
+                <li>ไม่สร้างหรือเผยแพร่ Deepfake ของบุคคลอื่น ใช้ภาพที่มีสิทธิ์หรือขออนุญาตก่อน</li>
+                <li>เปิดเผยการใช้ GenAI ตามแบบแจ้งของรายวิชา และรับผิดชอบต่อความถูกต้องของงานทั้งหมด</li>
+                <li>ปรึกษาผู้สอนเมื่อไม่แน่ใจ และยึดหลักความเป็นธรรม ความเป็นส่วนตัว ความโปร่งใส และความรับผิดชอบ</li>
+              </ol>
+
+              <h4>สิ่งที่ต้องแจ้งตามนโยบาย GenAI</h4>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">รายการ</th><th scope="col">ตัวอย่างการกรอก</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>เครื่องมือและรุ่น</td><td>ChatGPT (รุ่นที่ใช้) โดย OpenAI</td></tr>
+                    <tr><td>วันที่ใช้งาน</td><td>วันที่ เดือน ปี ที่ใช้</td></tr>
+                    <tr><td>วัตถุประสงค์</td><td>สรุปบทความและร่างโครงสไลด์</td></tr>
+                    <tr><td>สรุปคำสั่ง (Prompt)</td><td>“สรุปบทความนี้เป็น 5 ประเด็น พร้อมอ้างอิง”</td></tr>
+                    <tr><td>ส่วนที่ได้รับผลกระทบ</td><td>ระบุส่วนของงานที่นำผลลัพธ์ไปใช้และปรับแก้อย่างไร</td></tr>
+                    <tr><td>การตรวจสอบ</td><td>ตรวจกับต้นฉบับ/ตำรา/การทดลอง และระบุผู้ตรวจ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-key">หลักคิด: ใช้ GenAI ได้ แต่ต้องเปิดเผย ตรวจสอบ และรับผิดชอบด้วยตนเอง</p>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <div class="exercise-nav">
+        <a class="btn btn--ghost" href="exercises.html">← กลับหน้าชุดแบบฝึกหัด</a>
+        <a class="btn btn--accent" href="exercises-chapter2.html">ไปชุดบทที่ 2 · 13 ข้อ →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" fill="#102a2a"/>
+            <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+            <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+            <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-code">AI 1204307</span>
+            <span class="brand-name">ปัญญาประดิษฐ์</span>
+          </span>
+        </a>
+        <p class="footer-about">สรุปเนื้อหาวิชา 1204307 ปัญญาประดิษฐ์ บทที่ 1–2 สำหรับการทบทวนและการฝึกฝน<br>แนวคำตอบเป็นข้อเสนอแนะเพื่อการตรวจทาน ไม่ใช่คำตอบเดียวที่ถูกต้อง</p>
+      </div>
+      <div>
+        <h2 class="footer-title">ไปต่อ</h2>
+        <ul class="footer-links">
+          <li><a href="chapter1.html">บทที่ 1 · พื้นฐาน AI</a></li>
+          <li><a href="chapter2.html">บทที่ 2 · การค้นหา</a></li>
+          <li><a href="exercises.html">แบบฝึกหัดทั้งหมด</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">หมายเหตุ</h2>
+        <p class="footer-note">เนื้อหาสรุปจากเอกสารประกอบการสอน 1204307 บทที่ 1–2 · ตัวเลขและระยะทางในตัวอย่างบางส่วนเป็นค่าสมมติเพื่อการสอน</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>จัดทำเพื่อการเรียนรู้ · 1204307 Artificial Intelligence</p>
+      <p class="footer-mark">EX.01 / 12</p>
+    </div>
+  </footer>
+
+  <script src="assets/site.js?v=2" defer></script>
+</body>
+</html>

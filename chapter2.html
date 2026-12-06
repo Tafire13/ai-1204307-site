@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 2 · ปริภูมิสถานะ การแก้ปัญหา และการค้นหา | AI 1204307</title>
+  <meta name="description" content="สรุปบทที่ 2 ปริภูมิสถานะ การกำหนดปัญหา ต้นไม้และกราฟ ตัวอย่าง 8-puzzle Vacuum world Missionaries and Cannibals TSP พร้อม BFS DFS DLS IDS UCS และ Search Lab">
+  <meta name="theme-color" content="#102a2a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#102a2a"/>
+          <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+          <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+          <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-code">AI 1204307</span>
+          <span class="brand-name">ปัญญาประดิษฐ์</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>เมนู</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <a href="index.html">ภาพรวม</a>
+        <a href="chapter1.html">บทที่ 1</a>
+        <a href="chapter2.html" class="is-active" aria-current="page">บทที่ 2</a>
+        <a href="exercises.html">แบบฝึกหัด</a>
+      </nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" data-chapter="02">
+      <div class="wrap page-hero__grid">
+        <div>
+          <nav class="breadcrumb" aria-label="เส้นทางนำทาง">
+            <a href="index.html">ภาพรวม</a><span aria-hidden="true">/</span><span>บทที่ 2</span>
+          </nav>
+          <span class="chapter-label">บทที่ 02 · 1204307</span>
+          <h1>ปริภูมิสถานะ การแก้ปัญหา และการค้นหา</h1>
+          <p class="page-hero__en">State Space, Problem Solving and Search</p>
+          <p class="page-hero__lede">แปลงปัญหาในโลกจริงให้เป็นกราฟของสถานะและการกระทำ แล้วเลือกอัลกอริทึมค้นหาที่เหมาะกับโครงสร้าง ต้นทุน และข้อจำกัดของทรัพยากร พร้อม Search Lab ให้ทดลองด้วยตัวเอง</p>
+
+          <dl class="page-meta">
+            <div><dt>หัวข้อ</dt><dd>9 หัวข้อ</dd></div>
+            <div><dt>แบบฝึกหัด</dt><dd>13 ข้อ</dd></div>
+            <div><dt>เวลาอ่าน</dt><dd>ประมาณ 50 นาที</dd></div>
+          </dl>
+
+          <div class="page-hero__actions">
+            <a class="btn btn--primary" href="#problem-solving">เริ่มอ่าน</a>
+            <a class="btn btn--ghost" href="exercises-chapter2.html">ไปที่แบบฝึกหัดบทที่ 2</a>
+          </div>
+        </div>
+
+        <div class="page-hero__visual">
+          <span class="field-stamp" aria-hidden="true">FIELD NOTES<br>AI · 1204307</span>
+          <figure class="search-tree-figure">
+            <svg viewBox="0 0 520 330" role="img" aria-label="ต้นไม้ค้นหาตั้งแต่ A ถึง K โดยมี K เป็นเป้าหมาย">
+              <g aria-hidden="true">
+                <path class="tree-edge" d="M260 40 L150 105"/>
+                <path class="tree-edge tree-edge--path" d="M260 40 L150 105"/>
+                <path class="tree-edge" d="M260 40 L370 105"/>
+                <path class="tree-edge" d="M150 105 L80 185"/>
+                <path class="tree-edge" d="M150 105 L220 185"/>
+                <path class="tree-edge tree-edge--path" d="M150 105 L220 185"/>
+                <path class="tree-edge" d="M370 105 L330 185"/>
+                <path class="tree-edge" d="M370 105 L440 185"/>
+                <path class="tree-edge" d="M80 185 L45 270"/>
+                <path class="tree-edge" d="M80 185 L115 270"/>
+                <path class="tree-edge" d="M220 185 L180 270"/>
+                <path class="tree-edge tree-edge--path" d="M220 185 L250 270"/>
+              </g>
+
+              <g class="tree-node">
+                <circle cx="260" cy="40" r="17"/>
+                <text x="260" y="44">A</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="150" cy="105" r="17"/>
+                <text x="150" y="109">B</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="370" cy="105" r="17"/>
+                <text x="370" y="109">C</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="80" cy="185" r="17"/>
+                <text x="80" y="189">D</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="220" cy="185" r="17"/>
+                <text x="220" y="189">E</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="330" cy="185" r="17"/>
+                <text x="330" y="189">F</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="440" cy="185" r="17"/>
+                <text x="440" y="189">G</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="45" cy="270" r="17"/>
+                <text x="45" y="274">H</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="115" cy="270" r="17"/>
+                <text x="115" y="274">I</text>
+              </g>
+              <g class="tree-node">
+                <circle cx="180" cy="270" r="17"/>
+                <text x="180" y="274">J</text>
+              </g>
+              <g class="tree-node tree-node--goal">
+                <circle cx="250" cy="270" r="19"/>
+                <text x="250" y="274">K</text>
+              </g>
+
+              <text class="tree-layer-label" x="16" y="44">ระดับ 0</text>
+              <text class="tree-layer-label" x="16" y="109">ระดับ 1</text>
+              <text class="tree-layer-label" x="16" y="189">ระดับ 2</text>
+              <text class="tree-layer-label" x="16" y="274">ระดับ 3</text>
+            </svg>
+            <figcaption>
+              <span>ต้นไม้ค้นหา A–K</span>
+              <span>เป้าหมาย K · เส้นทางหนึ่งคือ A → B → E → K</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap chapter-shell">
+      <aside class="toc" aria-label="สารบัญบทที่ 2">
+        <p class="toc-title">ในบทนี้</p>
+        <nav>
+          <a href="#problem-solving"><span class="toc-num">01</span><span>การแก้ปัญหา</span></a>
+          <a href="#problem-formulation"><span class="toc-num">02</span><span>การกำหนดปัญหา</span></a>
+          <a href="#representation"><span class="toc-num">03</span><span>การแทนปัญหา</span></a>
+          <a href="#examples"><span class="toc-num">04</span><span>ตัวอย่างปัญหามาตรฐาน</span></a>
+          <a href="#searching"><span class="toc-num">05</span><span>การค้นหาคำตอบ</span></a>
+          <a href="#uninformed"><span class="toc-num">06</span><span>การค้นหาแบบไม่มีข้อมูล</span></a>
+          <a href="#search-today"><span class="toc-num">07</span><span>การค้นหาใน AI ปัจจุบัน</span></a>
+          <a href="#python"><span class="toc-num">08</span><span>Python Search</span></a>
+          <a href="#summary"><span class="toc-num">09</span><span>สรุป</span></a>
+        </nav>
+        <a class="toc-back" href="index.html">← กลับหน้าภาพรวม</a>
+      </aside>
+
+      <article>
+        <details class="mobile-toc">
+          <summary>สารบัญบทที่ 2 · 9 หัวข้อ</summary>
+          <nav aria-label="สารบัญบทที่ 2 (มือถือ)">
+            <a href="#problem-solving">01 · การแก้ปัญหา</a>
+            <a href="#problem-formulation">02 · การกำหนดปัญหา</a>
+            <a href="#representation">03 · การแทนปัญหา</a>
+            <a href="#examples">04 · ตัวอย่างปัญหามาตรฐาน</a>
+            <a href="#searching">05 · การค้นหาคำตอบ</a>
+            <a href="#uninformed">06 · การค้นหาแบบไม่มีข้อมูล</a>
+            <a href="#search-today">07 · การค้นหาใน AI ปัจจุบัน</a>
+            <a href="#python">08 · Python Search</a>
+            <a href="#summary">09 · สรุป</a>
+          </nav>
+        </details>
+
+        <section class="chapter-section" id="problem-solving">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <h2>การแก้ปัญหา <a class="anchor" href="#problem-solving" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p class="lead">การแก้ปัญหา (Problem Solving) เป็นกระบวนการพื้นฐานที่อยู่เบื้องหลังความสามารถของระบบ AI ทุกประเภท ไม่ว่าจะเป็นการวางแผน การให้เหตุผล การเรียนรู้ หรือการตัดสินใจ ระบบอัจฉริยะต้องระบุปัญหาให้ชัด ค้นหาวิธีแก้ที่เป็นไปได้ และเลือกวิธีที่มีประสิทธิภาพที่สุด</p>
+
+            <p>วิธีแก้ปัญหาแบบดั้งเดิมวิธีหนึ่งคือ <strong>การสร้างและทดสอบ (Generate and test)</strong> ซึ่งสร้างคำตอบที่เป็นไปได้ขึ้นมาแล้วตรวจสอบว่าเป็นคำตอบที่ต้องการหรือไม่ วิธีนี้ใช้ได้ดีกับปัญหาขนาดเล็ก แต่เมื่อจำนวนคำตอบที่เป็นไปได้เพิ่มขึ้นแบบทวีคูณ การลองทุกกรณีโดยไม่มีโครงสร้างจะใช้ทรัพยากรเกินกว่าที่ทำได้จริง</p>
+          </div>
+
+          <ol class="process">
+            <li>
+              <span class="process__num">ขั้นที่ 1</span>
+              <strong>กำหนดเป้าหมาย</strong>
+              <p>Goal formulation — ระบุว่าอะไรคือสภาวะที่ถือว่าสำเร็จ และเป้าหมายช่วยจัดระเบียบการแก้ปัญหาอย่างไร</p>
+            </li>
+            <li>
+              <span class="process__num">ขั้นที่ 2</span>
+              <strong>กำหนดปัญหา</strong>
+              <p>Problem formulation — สร้างแบบจำลองเชิงนามธรรมของสถานะ การกระทำ และเงื่อนไขให้อยู่ในรูปแบบมาตรฐาน</p>
+            </li>
+            <li>
+              <span class="process__num">ขั้นที่ 3</span>
+              <strong>ค้นหาคำตอบ</strong>
+              <p>Search for solution — จำลองลำดับการกระทำที่เป็นไปได้ เพื่อหาลำดับที่นำไปสู่สถานะเป้าหมาย</p>
+            </li>
+            <li>
+              <span class="process__num">ขั้นที่ 4</span>
+              <strong>ดำเนินการ</strong>
+              <p>Execution — นำลำดับการกระทำที่พบไปปฏิบัติทีละขั้น หรือเขียนโปรแกรมประยุกต์ใช้งานจริง</p>
+            </li>
+          </ol>
+
+          <div class="prose">
+            <p>ทั้งสี่ขั้นตอนล้วนสำคัญ แต่ขั้นตอนที่สำคัญที่สุดคือ <strong>การกำหนดปัญหา</strong> เพราะหากกำหนดปัญหาได้ละเอียดและถูกต้อง การค้นหาและการแก้ปัญหาจะง่ายและตรงจุดมากที่สุด</p>
+
+            <h3>นามธรรม (Abstraction)</h3>
+            <p>การกำหนดปัญหาต้องตัดรายละเอียดที่ไม่เกี่ยวข้องออก เช่น การหาเส้นทางระหว่างเมืองไม่จำเป็นต้องจำลองสภาพจราจร สภาพอากาศ หรือเพลงที่เปิดในรถ หากสิ่งเหล่านั้นไม่มีผลต่อการเลือกเส้นทาง แบบจำลองที่ดียิ่งต้องเป็นไปตามเกณฑ์สองข้อ:</p>
+            <ol>
+              <li>แบบจำลองต้องง่ายกว่าโลกจริงเพียงพอให้ค้นหาได้</li>
+              <li>คำตอบในแบบจำลองต้องนำไปปฏิบัติในโลกจริงได้</li>
+            </ol>
+          </div>
+
+          <div class="note note--warn">
+            <span class="note-label">กับดักที่พบบ่อย</span>
+            <p>แบบจำลองที่ละเอียดเกินไปจะทำให้ปริภูมิสถานะระเบิดจนค้นหาไม่ไหว แต่แบบจำลองที่หยาบเกินไปอาจให้คำตอบที่นำไปใช้จริงไม่ได้ การเลือกนามธรรมจึงเป็นการแลกเปลี่ยนที่ต้องออกแบบอย่างตั้งใจ</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="problem-formulation">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <h2>การกำหนดปัญหา <a class="anchor" href="#problem-formulation" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>การกำหนดปัญหามาตรฐาน (Russell &amp; Norvig, 2022) ประกอบด้วยองค์ประกอบหลักที่ต้องระบุให้ครบ เพื่อให้ระบบสร้างปริภูมิสถานะและค้นหาได้อย่างเป็นระบบ</p>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-card">
+              <span class="def-card__label">State</span>
+              <h3>สถานะ</h3>
+              <p>เหตุการณ์หรือสถานการณ์ของปัญหาที่เป็นไปได้ เช่น ตำแหน่งของนิสิตขณะเดินทาง หรือการจัดเรียงตัวเลขบนกระดาน</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">State space</span>
+              <h3>ปริภูมิสถานะ</h3>
+              <p>เซตของสถานการณ์ทั้งหมดที่เข้าถึงได้จากสถานะเริ่มต้นด้วยลำดับการกระทำใด ๆ แทนได้ด้วยกราฟที่โหนดคือสถานะและเส้นเชื่อมคือการกระทำ</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Initial state</span>
+              <h3>สถานะเริ่มต้น</h3>
+              <p>จุดเริ่มต้นของปัญหา เช่น “อยู่ที่จังหวัดมหาสารคาม” การกำหนดให้ชัดมีผลต่อการเริ่มต้นค้นหา</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Goal state</span>
+              <h3>สถานะเป้าหมาย</h3>
+              <p>สถานะสุดท้ายที่ต้องการ หรือเซตของสถานะที่ตรงเงื่อนไข ตรวจสอบด้วยฟังก์ชัน <code>IS-GOAL(s)</code></p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Actions</span>
+              <h3>การกระทำ</h3>
+              <p>เซตของการกระทำที่ทำได้ในแต่ละสถานะ เขียนแทนด้วย <code>ACTIONS(s)</code> เช่น จากมหาสารคามไปขอนแก่น กาฬสินธุ์ หรือร้อยเอ็ด</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Transition model</span>
+              <h3>แบบจำลองการเปลี่ยนสถานะ</h3>
+              <p>กฎหรือฟังก์ชันที่ระบุสถานะใหม่หลังทำการกระทำ <code>RESULT(s, a) = s′</code></p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <p>นอกจากนี้ยังมี <strong>ต้นทุนเส้นทาง (Path cost)</strong> ซึ่งเป็นผลรวมของต้นทุนการกระทำทุกขั้นตามเส้นทาง ต้นทุนของการกระทำเดี่ยวเขียนแทนด้วย <code>ACTION-COST(s, a, s′)</code> ยิ่งต้นทุนต่ำ เส้นทางนั้นยิ่งมีประสิทธิภาพมากกว่า</p>
+            <div class="formula">PATH-COST = Σ ACTION-COST(sᵢ, aᵢ, sᵢ₊₁)
+
+Solution      = ลำดับการกระทำจากสถานะเริ่มต้นถึงสถานะเป้าหมาย
+Optimal       = คำตอบที่มีต้นทุนเส้นทางต่ำที่สุด</div>
+
+            <h3>ตัวอย่าง: การหาเส้นทางจากมหาสารคามไปอุดรธานี</h3>
+            <p>แทนเครือข่ายถนนด้วยกราฟขนาดเล็ก ตัวเลขบนเส้นเชื่อมคือระยะทางโดยประมาณ (กิโลเมตร) ซึ่งกำหนดขึ้นเพื่อการสอน</p>
+          </div>
+
+          <figure class="figure">
+            <svg viewBox="0 0 440 360" role="img" aria-label="กราฟเครือข่ายถนนมหาสารคาม ขอนแก่น กาฬสินธุ์ ร้อยเอ็ด อุดรธานี และสกลนคร">
+              <g aria-hidden="true">
+                <path class="diagram-edge" d="M70 180 L185 85"/>
+                <path class="diagram-edge" d="M70 180 L195 265"/>
+                <path class="diagram-edge" d="M70 180 L70 310"/>
+                <path class="diagram-edge" d="M185 85 L340 80"/>
+                <path class="diagram-edge" d="M185 85 L195 265"/>
+                <path class="diagram-edge" d="M195 265 L350 260"/>
+                <path class="diagram-edge" d="M340 80 L350 260"/>
+              </g>
+
+              <circle class="graph-start-ring" cx="70" cy="180" r="31"/>
+              <circle class="graph-goal-ring" cx="340" cy="80" r="31"/>
+
+              <g class="diagram-node">
+                <circle cx="70" cy="180" r="24"/>
+                <text class="diagram-label" x="70" y="184">MS</text>
+                <text class="diagram-sub" x="70" y="216">มหาสารคาม</text>
+              </g>
+              <g class="diagram-node">
+                <circle cx="185" cy="85" r="24"/>
+                <text class="diagram-label" x="185" y="89">KK</text>
+                <text class="diagram-sub" x="185" y="121">ขอนแก่น</text>
+              </g>
+              <g class="diagram-node">
+                <circle cx="195" cy="265" r="24"/>
+                <text class="diagram-label" x="195" y="269">KS</text>
+                <text class="diagram-sub" x="195" y="301">กาฬสินธุ์</text>
+              </g>
+              <g class="diagram-node">
+                <circle cx="70" cy="310" r="24"/>
+                <text class="diagram-label" x="70" y="314">RE</text>
+                <text class="diagram-sub" x="70" y="346">ร้อยเอ็ด</text>
+              </g>
+              <g class="diagram-node diagram-node--accent">
+                <circle cx="340" cy="80" r="24"/>
+                <text class="diagram-label" x="340" y="84">UT</text>
+                <text class="diagram-sub" x="340" y="116">อุดรธานี</text>
+              </g>
+              <g class="diagram-node">
+                <circle cx="350" cy="260" r="24"/>
+                <text class="diagram-label" x="350" y="264">SN</text>
+                <text class="diagram-sub" x="350" y="296">สกลนคร</text>
+              </g>
+
+              <text class="graph-weight" x="120" y="120">75</text>
+              <text class="graph-weight" x="126" y="238">70</text>
+              <text class="graph-weight" x="86" y="248">70</text>
+              <text class="graph-weight" x="260" y="72">115</text>
+              <text class="graph-weight" x="210" y="172">120</text>
+              <text class="graph-weight" x="272" y="250">85</text>
+              <text class="graph-weight" x="362" y="168">150</text>
+            </svg>
+            <figcaption>ภาพจำลองเครือข่ายถนน 6 จังหวัด · MS = มหาสารคาม, KK = ขอนแก่น, KS = กาฬสินธุ์, RE = ร้อยเอ็ด, UT = อุดรธานี, SN = สกลนคร</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table>
+              <caption>สรุปองค์ประกอบปัญหาการหาเส้นทาง</caption>
+              <thead>
+                <tr><th scope="col">องค์ประกอบ</th><th scope="col">คำอธิบายโดยย่อ</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">สถานะ</th><td>เมืองที่ตัวแทนอยู่ในปัจจุบัน เช่น มหาสารคาม ขอนแก่น</td></tr>
+                <tr><th scope="row">สถานะเริ่มต้น</th><td>มหาสารคาม</td></tr>
+                <tr><th scope="row">การทดสอบเป้าหมาย</th><td><code>IS-GOAL(s)</code> เป็นจริงเมื่อ s = อุดรธานี</td></tr>
+                <tr><th scope="row">การกระทำ</th><td>เดินทางไปยังเมืองที่มีถนนเชื่อมต่อโดยตรง</td></tr>
+                <tr><th scope="row">แบบจำลองการเปลี่ยนสถานะ</th><td><code>RESULT(มหาสารคาม, ไปขอนแก่น) = ขอนแก่น</code></td></tr>
+                <tr><th scope="row">ต้นทุนการกระทำ</th><td>ระยะทางของถนนระหว่างสองเมือง (กิโลเมตร)</td></tr>
+                <tr><th scope="row">คำตอบที่เหมาะสมที่สุด</th><td>มหาสารคาม → ขอนแก่น → อุดรธานี ต้นทุนรวม 75 + 115 = 190 กิโลเมตร</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <span class="note-label">สังเกต</span>
+            <p>เส้นทางที่สั้นที่สุดในแง่ “จำนวนขั้น” ไม่จำเป็นต้องมีต้นทุนต่ำที่สุดเสมอไป นี่คือเหตุผลที่ภายหลังเราต้องมี UCS สำหรับกราฟที่มีน้ำหนักต่างกัน</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="representation">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <h2>การแทนปัญหา <a class="anchor" href="#representation" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>กุญแจสำคัญในการแก้ปัญหาที่ซับซ้อนคือการนำเสนอปัญหา โดยปกติใช้โครงสร้างข้อมูลต้นไม้หรือกราฟ ซึ่งช่วยแยกแนวคิดที่ซับซ้อนออกเป็นองค์ประกอบที่ชัดเจน ทำให้เห็นรูปแบบและความสัมพันธ์ได้ง่ายขึ้น</p>
+
+            <h3>ต้นไม้ (Tree)</h3>
+            <p>ต้นไม้มีโหนดรากหนึ่งโหนดเป็นจุดเริ่มต้น โหนดที่เชื่อมต่อกับรากคือกิ่งหรือใบ โหนดใบเป็นจุดสิ้นสุด ส่วนโหนดสาขารองรับกิ่งหรือใบอื่น ๆ เส้นเชื่อมระหว่างโหนดพ่อแม่และโหนดลูกมีทิศทางเดียว และโครงสร้างต้นไม้ไม่มีการวนซ้ำ ต้นไม้ที่แต่ละโหนดมีลูกไม่เกินสองโหนดเรียกว่าไบนารีทรี ส่วนต้นไม้ที่มีลูกได้หลายโหนดเรียกว่า N-ary tree</p>
+
+            <h3>กราฟ (Graph)</h3>
+            <p>กราฟประกอบด้วยเซตของโหนดและเส้นเชื่อม ต้นไม้เป็นกรณีพิเศษของกราฟที่เชื่อมโยงกันทั้งหมดและไม่มีวงจร ขณะที่กราฟทั่วไปอนุญาตให้โหนดหนึ่งเชื่อมกับหลายโหนดและมีวงจรได้ กราฟอาจมีทิศทางหรือไม่มีทิศทาง และอาจมีน้ำหนักบนเส้นเชื่อมเพื่อแทนต้นทุนของการกระทำ</p>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-card">
+              <span class="def-card__label">State-space graph</span>
+              <h3>ปริภูมิสถานะคือกราฟ</h3>
+              <p>โหนดคือสถานะทั้งหมดที่เข้าถึงได้ เส้นเชื่อมคือการกระทำ สถานะเดียวกันอาจเข้าถึงได้จากหลายเส้นทาง เช่น การสลับตัวเลขใน 8-puzzle แล้วกลับมาสถานะเดิม</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Search tree</span>
+              <h3>ต้นไม้ค้นหาคือสิ่งที่อัลกอริทึมสร้าง</h3>
+              <p>เริ่มจากรากคือสถานะเริ่มต้น แล้วแตกโหนดลูกตามการกระทำ ต้นไม้นี้อาจมีสถานะซ้ำหลายโหนดหากมีเส้นทางซ้ำ (redundant paths)</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <p>ความแตกต่างที่สำคัญคือ <strong>สถานะ</strong> เป็นการจัดวางของโลกของปัญหา ส่วน <strong>โหนด</strong> เป็นโครงสร้างข้อมูลของการค้นหาที่บันทึกสถานะ พร้อมโหนดพ่อแม่ การกระทำที่ใช้ ต้นทุนเส้นทาง และความลึก โหนดหนึ่งจึงมีข้อมูลมากกว่าสถานะหนึ่งสถานะ</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table--compact">
+              <caption>ข้อมูลที่เก็บในโหนด n ของต้นไม้ค้นหา</caption>
+              <thead>
+                <tr><th scope="col">ฟิลด์</th><th scope="col">ความหมาย</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>n.STATE</code></td><td>สถานะที่โหนดนี้แทน</td></tr>
+                <tr><td><code>n.PARENT</code></td><td>โหนดพ่อแม่ที่สร้างโหนดนี้ขึ้นมา</td></tr>
+                <tr><td><code>n.ACTION</code></td><td>การกระทำที่ใช้กับโหนดพ่อแม่เพื่อให้ได้โหนดนี้</td></tr>
+                <tr><td><code>n.PATH-COST</code></td><td>ต้นทุนเส้นทางจากรากถึงโหนดนี้ เขียนแทนด้วย <code>g(n)</code></td></tr>
+                <tr><td><code>n.DEPTH</code></td><td>จำนวนขั้นจากรากถึงโหนดนี้</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note note--tip">
+            <span class="note-label">ทำไมต้องแยกให้ชัด</span>
+            <p>อัลกอริทึมค้นหาทำงานบน “โหนด” ไม่ใช่ “สถานะ” การเข้าใจความต่างนี้ช่วยให้อ่านโค้ดที่เก็บ <code>parent</code>, <code>action</code> และ <code>path_cost</code> ได้ และช่วยอธิบายว่าทำไมสถานะเดิมจึงปรากฏหลายครั้งในต้นไม้ค้นหาได้</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="examples">
+          <div class="section-head">
+            <span class="section-num">04</span>
+            <h2>ตัวอย่างปัญหามาตรฐาน <a class="anchor" href="#examples" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>ปัญหามาตรฐานแบ่งเป็นสองกลุ่ม คือ <strong>ปัญหาจำลอง (Toy problem)</strong> ซึ่งมีคำอธิบายกระชับและใช้เปรียบเทียบอัลกอริทึมได้ กับ <strong>ปัญหาในโลกจริง (Real-world problem)</strong> ซึ่งต้องการคำตอบที่ใช้งานได้จริง สี่ตัวอย่างต่อไปนี้เป็นฐานสำหรับการฝึกกำหนดปัญหาและการเขียนโปรแกรม</p>
+          </div>
+
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="ตัวอย่างปัญหามาตรฐาน">
+              <button type="button" role="tab" id="tab-8puzzle" aria-controls="panel-8puzzle">8-Puzzle</button>
+              <button type="button" role="tab" id="tab-vacuum" aria-controls="panel-vacuum">Vacuum world</button>
+              <button type="button" role="tab" id="tab-mc" aria-controls="panel-mc">Missionaries &amp; Cannibals</button>
+              <button type="button" role="tab" id="tab-tsp" aria-controls="panel-tsp">TSP</button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-8puzzle" aria-labelledby="tab-8puzzle">
+              <p><strong>สถานะ</strong> คือการจัดเรียงแผ่นตัวเลข 1–8 และช่องว่าง (แทนด้วย 0) ในตาราง 3×3 · <strong>การกระทำ</strong> คือการเลื่อนช่องว่าง Left, Right, Up, Down · <strong>ต้นทุน</strong> ต่อการกระทำเท่ากับ 1 · <strong>เป้าหมาย</strong> คือการจัดเรียงตามที่กำหนด</p>
+
+              <div class="puzzle-row">
+                <div>
+                  <div class="puzzle" aria-label="สถานะเริ่มต้น 2 5 3 1 ว่าง 6 4 7 8">
+                    <span>2</span><span>5</span><span>3</span>
+                    <span>1</span><span class="is-blank">0</span><span>6</span>
+                    <span>4</span><span>7</span><span>8</span>
+                  </div>
+                  <p class="puzzle-caption">สถานะเริ่มต้น</p>
+                </div>
+                <span class="puzzle-arrow" aria-hidden="true">→</span>
+                <div>
+                  <div class="puzzle" aria-label="สถานะเป้าหมาย 1 2 3 4 5 6 7 ว่าง 8">
+                    <span>1</span><span>2</span><span>3</span>
+                    <span>4</span><span>5</span><span>6</span>
+                    <span>7</span><span class="is-blank">0</span><span>8</span>
+                  </div>
+                  <p class="puzzle-caption">สถานะเป้าหมาย</p>
+                </div>
+              </div>
+
+              <p>ขนาดของปริภูมิสถานะคือ <code>9! = 362,880</code> การจัดเรียง แต่มีเพียงครึ่งหนึ่งคือ <code>181,440</code> สถานะที่เข้าถึงได้จากสถานะเริ่มต้นหนึ่ง ๆ คำตอบที่เหมาะสมที่สุดของปัญหานี้ยาวที่สุด 31 ขั้น ส่วน 15-puzzle มีสถานะประมาณ <code>10¹³</code> สถานะ แสดงให้เห็นว่าปริภูมิสถานะขยายอย่างรวดเร็วตามขนาดปัญหา</p>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-vacuum" aria-labelledby="tab-vacuum">
+              <p><strong>สถานะ</strong> ประกอบด้วยตำแหน่งของตัวแทน (A หรือ B) และความสะอาดของแต่ละห้อง (Dirty/Clean) รวม <code>2³ = 8</code> สถานะ เช่น <code>(A, Dirty, Clean)</code> หมายถึงตัวแทนอยู่ห้อง A ห้อง A สกปรก และห้อง B สะอาด</p>
+              <p><strong>การกระทำ</strong> มีสามแบบ คือ <code>SUCK</code> ดูดฝุ่นในห้องปัจจุบัน, <code>LEFT</code> ไปห้อง A และ <code>RIGHT</code> ไปห้อง B · <strong>เป้าหมาย</strong> คือทั้งสองห้องสะอาด โดยตำแหน่งสุดท้ายของตัวแทนไม่ถูกกำหนด · <strong>ต้นทุน</strong> ต่อการกระทำเท่ากับ 1</p>
+              <p>ตัวอย่างการเปลี่ยนสถานะ: <code>RESULT((A, Dirty, Dirty), SUCK) = (A, Clean, Dirty)</code> ส่วนการเคลื่อนที่ไปห้องที่อยู่แล้วหรือดูดห้องที่สะอาดแล้วไม่ทำให้สถานะเปลี่ยน</p>
+              <div class="note">
+                <span class="note-label">แนวคิดสำคัญ</span>
+                <p>ปัญหาเล็ก ๆ นี้ใช้แสดงว่าตัวแทนต้องรู้ตำแหน่งของตัวเองและสถานะของสภาพแวดล้อม ซึ่งนำไปสู่แนวคิด Model-based Agent และการประมาณสถานะที่สังเกตไม่ได้</p>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-mc" aria-labelledby="tab-mc">
+              <p>มีมิชชันนารี 3 คนและคนกินคน 3 คน ต้องข้ามแม่น้ำด้วยเรือที่บรรทุกได้ครั้งละไม่เกิน 2 คน เงื่อนไขคือหากฝั่งใดมีมิชชันนารีอยู่ จำนวนมิชชันนารีต้องไม่น้อยกว่าจำนวนคนกินคนในฝั่งนั้น</p>
+              <p><strong>สถานะ</strong> แทนด้วย <code>(M, C, B)</code> โดย M และ C คือจำนวนมิชชันนารีและคนกินคนที่ฝั่งซ้าย และ B = 1 เมื่อเรืออยู่ฝั่งซ้าย, 0 เมื่ออยู่ฝั่งขวา · <strong>เริ่มต้น</strong> <code>(3, 3, 1)</code> · <strong>เป้าหมาย</strong> <code>(0, 0, 0)</code> · <strong>การกระทำ</strong> เลือก <code>(m, c)</code> จาก {(1,0), (2,0), (0,1), (0,2), (1,1)} โดยสถานะผลลัพธ์ต้องปลอดภัย</p>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <caption>คำตอบที่เหมาะสมที่สุด 11 ครั้ง</caption>
+                  <thead>
+                    <tr><th scope="col">ครั้ง</th><th scope="col">(M, C)</th><th scope="col">ทิศทาง</th><th scope="col">สถานะหลังข้าม</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1</td><td>(0, 2)</td><td>ซ้าย → ขวา</td><td>(3, 1, 0)</td></tr>
+                    <tr><td>2</td><td>(0, 1)</td><td>ขวา → ซ้าย</td><td>(3, 2, 1)</td></tr>
+                    <tr><td>3</td><td>(0, 2)</td><td>ซ้าย → ขวา</td><td>(3, 0, 0)</td></tr>
+                    <tr><td>4</td><td>(0, 1)</td><td>ขวา → ซ้าย</td><td>(3, 1, 1)</td></tr>
+                    <tr><td>5</td><td>(2, 0)</td><td>ซ้าย → ขวา</td><td>(1, 1, 0)</td></tr>
+                    <tr><td>6</td><td>(1, 1)</td><td>ขวา → ซ้าย</td><td>(2, 2, 1)</td></tr>
+                    <tr><td>7</td><td>(2, 0)</td><td>ซ้าย → ขวา</td><td>(0, 2, 0)</td></tr>
+                    <tr><td>8</td><td>(0, 1)</td><td>ขวา → ซ้าย</td><td>(0, 3, 1)</td></tr>
+                    <tr><td>9</td><td>(0, 2)</td><td>ซ้าย → ขวา</td><td>(0, 1, 0)</td></tr>
+                    <tr><td>10</td><td>(1, 0)</td><td>ขวา → ซ้าย</td><td>(1, 1, 1)</td></tr>
+                    <tr><td>11</td><td>(1, 1)</td><td>ซ้าย → ขวา</td><td>(0, 0, 0)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-tsp" aria-labelledby="tab-tsp">
+              <p><strong>TSP (Traveling Salesperson Problem)</strong> คือการหาเส้นทางที่สั้นที่สุดซึ่งเยี่ยมชมทุกเมืองเพียงครั้งเดียวและกลับมายังเมืองเริ่มต้น ใช้ในการขนส่งและการจัดเส้นทางพนักงาน</p>
+              <p><strong>สถานะ</strong> แทนด้วย <code>({เมืองที่เยี่ยมแล้ว}, เมืองปัจจุบัน)</code> เช่น <code>({A, B, C}, C)</code> · <strong>เริ่มต้น</strong> <code>({A}, A)</code> · <strong>เป้าหมาย</strong> <code>({A, B, C, D}, A)</code> · <strong>การกระทำ</strong> <code>GoTo(Next city)</code> ไปยังเมืองที่ยังไม่เยี่ยม หรือกลับเมืองเริ่มต้นเมื่อครบทุกเมือง · <strong>ต้นทุน</strong> คือผลรวมระยะทางทุกขา</p>
+              <p>จำนวนเส้นทางที่เป็นไปได้เพิ่มแบบแฟกทอเรียลตามจำนวนเมือง จึงเป็นปัญหาที่ปริภูมิสถานะใหญ่มาก แม้จะกำหนดปัญหาได้ง่าย</p>
+            </div>
+          </div>
+
+          <div class="note note--warn">
+            <span class="note-label">หมายเหตุเรื่องภาพในเอกสาร</span>
+            <p>แบบฝึกหัดข้อ 10 ในเอกสารอ้าง “ภาพที่ 2.11” แต่ต้นไม้ A–K ที่ใช้จริงตรงกับภาพที่ 2.12 (ภาพเปรียบเทียบ BFS/DFS) หน้าแบบฝึกหัดของเว็บนี้จึงอ้างอิงต้นไม้ A–K โดยตรงเพื่อไม่ให้สับสน</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="searching">
+          <div class="section-head">
+            <span class="section-num">05</span>
+            <h2>การค้นหาคำตอบในปริภูมิสถานะ <a class="anchor" href="#searching" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>เมื่อกำหนดปัญหาแล้ว ขั้นตอนต่อไปคือการค้นหาคำตอบ (Search) ซึ่งเป็นพื้นฐานของวิธีการแก้ปัญหาใน AI ปัญหาส่วนใหญ่ในโลกจริงสามารถมองได้ว่าเป็นการหาเส้นทางหรือชุดการกระทำที่นำจากสถานะเริ่มต้นไปสู่สถานะเป้าหมายอย่างมีประสิทธิภาพ</p>
+            <p>อัลกอริทึมค้นหาแบ่งเป็นสองกลุ่มหลัก คือ <strong>การค้นหาแบบไม่มีข้อมูล (Uninformed search)</strong> ซึ่งไม่มีข้อมูลเพิ่มเติมเกี่ยวกับความใกล้ไกลของเป้าหมาย และ <strong>การค้นหาแบบมีข้อมูล (Informed search)</strong> ซึ่งใช้ฟังก์ชันฮิวริสติกช่วยประเมินเส้นทาง เช่น Greedy Best-First และ A* (จะกล่าวในบทถัดไป)</p>
+
+            <h3>ลำดับการทำงานของการค้นหา</h3>
+            <p>อัลกอริทึมสร้างต้นไม้ค้นหาจากสถานะเริ่มต้น ในแต่ละรอบจะเลือกโหนดหนึ่งจาก <strong>Frontier</strong> (ชายขอบ) มาขยาย (Expand) โดยใช้ <code>ACTIONS</code> และ <code>RESULT</code> สร้างโหนดลูกทุกโหนด แล้วนำโหนดลูกเข้าสู่ Frontier จนกระทั่งพบโหนดที่ผ่านการทดสอบเป้าหมาย</p>
+          </div>
+
+          <ol class="process">
+            <li>
+              <span class="process__num">รอบที่ 1</span>
+              <strong>เริ่ม Frontier</strong>
+              <p>ใส่โหนดรากซึ่งแทนสถานะเริ่มต้นลงใน Frontier และเตรียมตาราง Reached สำหรับกันสถานะซ้ำ</p>
+            </li>
+            <li>
+              <span class="process__num">รอบที่ 2</span>
+              <strong>เลือกโหนด</strong>
+              <p>เลือกโหนดจาก Frontier ตามนโยบายของอัลกอริทึม เช่น FIFO สำหรับ BFS, LIFO สำหรับ DFS หรือ priority queue สำหรับ UCS</p>
+            </li>
+            <li>
+              <span class="process__num">รอบที่ 3</span>
+              <strong>ทดสอบเป้าหมาย</strong>
+              <p>ตรวจว่าโหนดที่เลือกเป็นเป้าหมายหรือไม่ ตำแหน่งของการทดสอบ (ตอนสร้างหรือตอนขยาย) ส่งผลต่อความเหมาะสมที่สุด</p>
+            </li>
+            <li>
+              <span class="process__num">รอบที่ 4</span>
+              <strong>ขยายโหนด</strong>
+              <p>สร้างโหนดลูกทุกโหนดจากการกระทำที่เป็นไปได้ คำนวณต้นทุน และเพิ่มเข้าสู่ Frontier ตามเงื่อนไขของอัลกอริทึม</p>
+            </li>
+          </ol>
+
+          <div class="prose">
+            <h3>โครงสร้างข้อมูลของโหนด</h3>
+            <p>แต่ละโหนด n เก็บ <code>STATE</code>, <code>PARENT</code>, <code>ACTION</code>, <code>PATH-COST</code> (หรือ <code>g(n)</code>) และความลึก ส่วน Frontier เก็บโหนดที่สร้างแล้วแต่ยังไม่ถูกขยาย และตาราง <strong>Reached</strong> เก็บสถานะที่เคยพบเพื่อไม่ให้ขยายซ้ำ ชนิดของโครงสร้างที่ใช้เป็นชายขอบเป็นตัวกำหนดพฤติกรรมของอัลกอริทึม</p>
+
+            <h3>เกณฑ์การประเมินประสิทธิภาพ</h3>
+            <ul>
+              <li><strong>ความสมบูรณ์ (Completeness)</strong> รับประกันว่าจะพบคำตอบเมื่อมีคำตอบอยู่</li>
+              <li><strong>ความเหมาะสมที่สุด (Optimality)</strong> คำตอบที่พบมีต้นทุนเส้นทางต่ำที่สุดในปริภูมิสถานะ</li>
+              <li><strong>ความซับซ้อนด้านเวลา (Time complexity)</strong> จำนวนโหนดที่สร้างหรือขยาย</li>
+              <li><strong>ความซับซ้อนด้านหน่วยความจำ (Space complexity)</strong> จำนวนโหนดสูงสุดที่ต้องเก็บไว้ในหน่วยความจำ</li>
+            </ul>
+            <p>ตัวแปรที่ใช้วิเคราะห์ ได้แก่ <strong>b</strong> = แฟกเตอร์การแตกกิ่ง, <strong>d</strong> = ความลึกของคำตอบที่ตื้นที่สุด, <strong>m</strong> = ความลึกสูงสุดของปริภูมิสถานะ และ <strong>l</strong> = ขีดจำกัดความลึก</p>
+          </div>
+
+          <div class="note note--tip">
+            <span class="note-label">หัวใจของอัลกอริทึม</span>
+            <p>อัลกอริทึมค้นหาแบบไม่มีข้อมูลแตกต่างกันเพียง <strong>ลำดับการเลือกโหนดจาก Frontier</strong> เท่านั้น การเปลี่ยนจากคิวเป็นสแตกหรือคิวลำดับความสำคัญทำให้พฤติกรรมเปลี่ยนทั้งหมด</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="uninformed">
+          <div class="section-head">
+            <span class="section-num">06</span>
+            <h2>การค้นหาแบบไม่มีข้อมูล <a class="anchor" href="#uninformed" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>การค้นหาแบบไม่มีข้อมูลหรือการค้นหาแบบตาบอด (Blind search) หมายถึงอัลกอริทึมที่ไม่มีข้อมูลเพิ่มเติมเกี่ยวกับปัญหานอกจากนิยามของปัญหาเอง จึงแยกไม่ได้ว่าสถานะใดอยู่ใกล้เป้าหมายมากกว่ากัน อัลกอริทึมห้าชนิดต่อไปนี้ต่างกันที่ลำดับการเลือกโหนดจากชายขอบ</p>
+
+            <h3>6.1 Breadth-First Search (BFS)</h3>
+            <p>BFS ขยายโหนดรากก่อน จากนั้นขยายโหนดลูกทั้งหมดของราก แล้วจึงขยายโหนดในระดับถัดไปตามลำดับ ใช้คิวแบบ FIFO เป็นชายขอบ หากทดสอบเป้าหมายตั้งแต่ตอนสร้างโหนด จะพบโหนดเป้าหมายที่ตื้นที่สุดก่อนเสมอ BFS สมบูรณ์เมื่อ b มีค่าจำกัด และให้คำตอบที่เหมาะสมที่สุดเมื่อทุกการกระทำมีต้นทุนเท่ากัน ข้อเสียคือใช้เวลาและหน่วยความจำ <code>O(b<sup>d</sup>)</code> ซึ่งปัญหาด้านหน่วยความจำมักจำกัดการใช้งานก่อนปัญหาด้านเวลา</p>
+
+            <h3>6.2 Depth-First Search (DFS)</h3>
+            <p>DFS ขยายโหนดที่ลึกที่สุดในชายขอบก่อน โดยใช้สแตกแบบ LIFO เมื่อถึงใบที่ไม่ใช่เป้าหมายจะย้อนกลับ (Backtrack) ไปขยายโหนดทางเลือกอื่น ข้อดีคือใช้หน่วยความจำเพียง <code>O(bm)</code> เพราะเก็บเฉพาะเส้นทางปัจจุบันและโหนดพี่น้องที่ยังไม่ขยาย แต่ไม่รับประกันความเหมาะสมที่สุด และไม่สมบูรณ์ในปริภูมิที่มีวงจรหรือความลึกไม่จำกัด เว้นแต่จะตรวจสอบสถานะซ้ำ เวลาที่ใช้เป็น <code>O(b<sup>m</sup>)</code> ซึ่งอาจสูงกว่า <code>b<sup>d</sup></code> มากเมื่อ m ≫ d</p>
+
+            <h3>6.3 Depth-Limited Search (DLS)</h3>
+            <p>DLS คือ DFS ที่กำหนดขีดจำกัดความลึก l ไว้ล่วงหน้า โหนดที่ลึกถึง l จะถือว่าไม่มีโหนดลูก ช่วยป้องกันการค้นหาลงลึกไม่สิ้นสุด ถ้า l &lt; d จะไม่พบคำตอบ (ไม่สมบูรณ์) และหาก l ≥ d คำตอบที่พบอาจไม่เหมาะสมที่สุด เวลาในการประมวลผลเท่ากับ <code>O(b<sup>l</sup>)</code> และหน่วยความจำเท่ากับ <code>O(b × l)</code> ทั้งนี้ DFS คือ DLS ที่ l = ∞</p>
+
+            <h3>6.4 Iterative Deepening Search (IDS)</h3>
+            <p>IDS เรียก DLS ซ้ำโดยเพิ่มขีดจำกัดความลึกทีละหนึ่งจาก 0, 1, 2, … จนกว่าจะพบเป้าหมาย จึงรวมข้อดีของ BFS (สมบูรณ์และเหมาะสมที่สุดเมื่อต้นทุนเท่ากัน) กับข้อดีของ DFS (หน่วยความจำ <code>O(bd)</code>) แม้จะสร้างโหนดซ้ำในระดับบน แต่ค่าใช้จ่ายส่วนเกินน้อย เพราะโหนดส่วนใหญ่อยู่ในระดับล่างสุด ตัวอย่างเมื่อ b = 10 และ d = 5 IDS สร้าง 6 + 50 + 400 + 3,000 + 20,000 + 100,000 = 123,456 โหนด เทียบกับ BFS ที่สร้าง 111,111 โหนด</p>
+
+            <h3>6.5 Uniform-Cost Search (UCS)</h3>
+            <p>เมื่อต้นทุนของการกระทำไม่เท่ากัน BFS ซึ่งหาคำตอบที่มีจำนวนขั้นน้อยที่สุดอาจไม่ได้คำตอบที่ต้นทุนต่ำที่สุด UCS แก้ปัญหานี้โดยขยายโหนดที่มีต้นทุนเส้นทาง g(n) ต่ำที่สุดใน Frontier ก่อน ใช้คิวลำดับความสำคัญ และทดสอบเป้าหมายเมื่อขยายโหนด ไม่ใช่ตอนสร้างโหนด เพื่อรับประกันความเหมาะสมที่สุด UCS สมบูรณ์เมื่อต้นทุนทุกการกระทำมีค่าอย่างน้อย ε &gt; 0 และให้คำตอบที่เหมาะสมที่สุด เวลาและหน่วยความจำเป็น <code>O(b<sup>1+⌊C*/ε⌋</sup>)</code> เมื่อ C* คือต้นทุนของคำตอบที่เหมาะสมที่สุด</p>
+          </div>
+
+          <div class="note">
+            <span class="note-label">ตัวอย่างเปรียบเทียบ BFS กับ UCS</span>
+            <p>กราฟมีเส้นเชื่อม S–A (1), A–G (99), S–B (5) และ B–G (5) โดย S เป็นเริ่มต้นและ G เป็นเป้าหมาย BFS จะได้ S → A → G ซึ่งมี 2 ขั้นแต่ต้นทุนรวม 100 ขณะที่ UCS ขยาย S (0), A (1), B (5) แล้วได้ S → B → G ซึ่งมี 2 ขั้นเช่นกันแต่ต้นทุนรวมเพียง 10</p>
+          </div>
+
+          <h3>6.6 Search Lab: ลองเองกับกราฟ 6 จังหวัด</h3>
+          <p>เลือกอัลกอริทึมแล้วกด “ก้าวถัดไป” เพื่อดูว่า Frontier, โหนดที่ขยาย และเส้นทางเปลี่ยนไปอย่างไร เป้าหมายคือเดินทางจากมหาสารคาม (MS) ไปสกลนคร (SN) — สังเกตว่า DFS อาจพบเส้นทางที่แพงกว่า และ UCS ให้ต้นทุนต่ำที่สุด</p>
+
+          <div class="search-lab" data-search-lab>
+            <div class="lab-head">
+              <div>
+                <span class="lab-kicker">INTERACTIVE · UNINFORMED SEARCH</span>
+                <h3>Search Lab: MS → SN</h3>
+              </div>
+              <div class="segmented" role="group" aria-label="เลือกอัลกอริทึมค้นหา">
+                <button type="button" data-algo="bfs" aria-pressed="true">BFS</button>
+                <button type="button" data-algo="dfs" aria-pressed="false">DFS</button>
+                <button type="button" data-algo="ucs" aria-pressed="false">UCS</button>
+              </div>
+            </div>
+
+            <div class="lab-grid">
+              <div class="lab-map">
+                <svg viewBox="0 0 440 340" role="img" aria-label="กราฟค้นหา MS KK KS RE UT SN พร้อมน้ำหนักเส้นเชื่อม">
+                  <g aria-hidden="true">
+                    <path class="graph-edge" data-a="MS" data-b="KK" d="M70 170 L185 80"/>
+                    <path class="graph-edge" data-a="MS" data-b="KS" d="M70 170 L195 255"/>
+                    <path class="graph-edge" data-a="MS" data-b="RE" d="M70 170 L70 300"/>
+                    <path class="graph-edge" data-a="KK" data-b="UT" d="M185 80 L335 75"/>
+                    <path class="graph-edge" data-a="KK" data-b="KS" d="M185 80 L195 255"/>
+                    <path class="graph-edge" data-a="KS" data-b="SN" d="M195 255 L345 250"/>
+                    <path class="graph-edge" data-a="UT" data-b="SN" d="M335 75 L345 250"/>
+                  </g>
+
+                  <circle class="graph-start-ring" cx="70" cy="170" r="30"/>
+                  <circle class="graph-goal-ring" cx="345" cy="250" r="30"/>
+
+                  <g class="graph-node" data-node="MS">
+                    <title>MS · มหาสารคาม (เริ่มต้น)</title>
+                    <circle cx="70" cy="170" r="22"/>
+                    <text x="70" y="174">MS</text>
+                  </g>
+                  <g class="graph-node" data-node="KK">
+                    <title>KK · ขอนแก่น</title>
+                    <circle cx="185" cy="80" r="22"/>
+                    <text x="185" y="84">KK</text>
+                  </g>
+                  <g class="graph-node" data-node="KS">
+                    <title>KS · กาฬสินธุ์</title>
+                    <circle cx="195" cy="255" r="22"/>
+                    <text x="195" y="259">KS</text>
+                  </g>
+                  <g class="graph-node" data-node="RE">
+                    <title>RE · ร้อยเอ็ด</title>
+                    <circle cx="70" cy="300" r="22"/>
+                    <text x="70" y="304">RE</text>
+                  </g>
+                  <g class="graph-node" data-node="UT">
+                    <title>UT · อุดรธานี</title>
+                    <circle cx="335" cy="75" r="22"/>
+                    <text x="335" y="79">UT</text>
+                  </g>
+                  <g class="graph-node" data-node="SN">
+                    <title>SN · สกลนคร (เป้าหมาย)</title>
+                    <circle cx="345" cy="250" r="22"/>
+                    <text x="345" y="254">SN</text>
+                  </g>
+
+                  <text class="graph-weight" x="120" y="118">75</text>
+                  <text class="graph-weight" x="128" y="220">70</text>
+                  <text class="graph-weight" x="86" y="238">70</text>
+                  <text class="graph-weight" x="260" y="68">115</text>
+                  <text class="graph-weight" x="207" y="168">120</text>
+                  <text class="graph-weight" x="270" y="244">85</text>
+                  <text class="graph-weight" x="356" y="163">150</text>
+                </svg>
+              </div>
+
+              <div class="lab-panel">
+                <div class="lab-stat"><span>สถานะ</span><strong data-lab-status>พร้อมเริ่ม</strong></div>
+                <div class="lab-stat"><span>โหนดที่ขยาย</span><strong data-lab-expanded>0</strong></div>
+                <div class="lab-stat"><span>ต้นทุน</span><strong data-lab-cost>0</strong></div>
+                <div class="lab-stat"><span>เส้นทาง</span><strong data-lab-path>MS</strong></div>
+
+                <div>
+                  <span class="lab-kicker">Frontier</span>
+                  <div class="lab-frontier" data-lab-frontier></div>
+                </div>
+
+                <div>
+                  <span class="lab-kicker">บันทึกการค้นหา</span>
+                  <div class="lab-log" data-lab-log></div>
+                </div>
+
+                <div class="city-grid">
+                  <span><strong>MS</strong> มหาสารคาม</span>
+                  <span><strong>KK</strong> ขอนแก่น</span>
+                  <span><strong>KS</strong> กาฬสินธุ์</span>
+                  <span><strong>RE</strong> ร้อยเอ็ด</span>
+                  <span><strong>UT</strong> อุดรธานี</span>
+                  <span><strong>SN</strong> สกลนคร</span>
+                </div>
+
+                <div class="lab-controls">
+                  <button class="btn btn--small" type="button" data-lab-step>ก้าวถัดไป</button>
+                  <button class="btn btn--small" type="button" data-lab-auto>เล่นอัตโนมัติ</button>
+                  <button class="btn btn--small" type="button" data-lab-reset>เริ่มใหม่</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note note--tip">
+            <span class="note-label">สิ่งที่ควรสังเกต</span>
+            <p>BFS พบ MS → KS → SN ต้นทุน 155, UCS พบเส้นทางเดียวกันเพราะเป็นต้นทุนต่ำสุด ส่วน DFS ลงลึกทาง KK → UT → SN ได้ต้นทุน 340 ซึ่งแสดงว่า DFS ไม่รับประกันความเหมาะสมที่สุด</p>
+          </div>
+
+          <h3>6.7 สรุปการเปรียบเทียบ</h3>
+
+          <div class="table-wrap">
+            <table class="table--compact">
+              <caption>เปรียบเทียบคุณสมบัติของอัลกอริทึมการค้นหาแบบไม่มีข้อมูล</caption>
+              <thead>
+                <tr>
+                  <th scope="col">เกณฑ์</th>
+                  <th scope="col">BFS</th>
+                  <th scope="col">DFS</th>
+                  <th scope="col">DLS</th>
+                  <th scope="col">IDS</th>
+                  <th scope="col">UCS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ความสมบูรณ์</th>
+                  <td>ใช่ (b จำกัด)</td>
+                  <td>ไม่ (มีวงจร/ลึกไม่จำกัด)</td>
+                  <td>ไม่ (ถ้า l &lt; d)</td>
+                  <td>ใช่ (b จำกัด)</td>
+                  <td>ใช่ (ε &gt; 0)</td>
+                </tr>
+                <tr>
+                  <th scope="row">ความเหมาะสมที่สุด</th>
+                  <td>ใช่ (ต้นทุนเท่ากัน)</td>
+                  <td>ไม่</td>
+                  <td>ไม่</td>
+                  <td>ใช่ (ต้นทุนเท่ากัน)</td>
+                  <td>ใช่</td>
+                </tr>
+                <tr>
+                  <th scope="row">เวลา</th>
+                  <td><code>O(b<sup>d</sup>)</code></td>
+                  <td><code>O(b<sup>m</sup>)</code></td>
+                  <td><code>O(b<sup>l</sup>)</code></td>
+                  <td><code>O(b<sup>d</sup>)</code></td>
+                  <td><code>O(b<sup>1+⌊C*/ε⌋</sup>)</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">หน่วยความจำ</th>
+                  <td><code>O(b<sup>d</sup>)</code></td>
+                  <td><code>O(bm)</code></td>
+                  <td><code>O(bl)</code></td>
+                  <td><code>O(bd)</code></td>
+                  <td><code>O(b<sup>1+⌊C*/ε⌋</sup>)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <ul>
+              <li><strong>BFS</strong> ดีที่สุดด้านความสมบูรณ์และคำตอบที่ดีที่สุด แต่ใช้หน่วยความจำมาก</li>
+              <li><strong>DFS</strong> ประหยัดหน่วยความจำมากที่สุด แต่ไม่สมบูรณ์และไม่ได้คำตอบที่ดีที่สุด</li>
+              <li><strong>DLS</strong> ควบคุม DFS ให้มีประสิทธิภาพดีขึ้นด้วยขีดจำกัด แต่ยังไม่ได้คำตอบที่ดีที่สุด</li>
+              <li><strong>IDS</strong> รวมข้อดีของ BFS และ DFS ใช้หน่วยความจำน้อย เหมาะกับปริภูมิขนาดใหญ่ที่ไม่ทราบความลึก</li>
+              <li><strong>UCS</strong> เหมาะเมื่อต้นทุนการกระทำไม่เท่ากัน และให้คำตอบที่เหมาะสมที่สุด</li>
+            </ul>
+            <p>การเลือกอัลกอริทึมขึ้นกับลักษณะปัญหา: ถ้าต้นทุนเท่ากันและหน่วยความจำเพียงพอใช้ BFS, ถ้าต้นทุนไม่เท่ากันใช้ UCS, ถ้าปริภูมิใหญ่และไม่ทราบความลึกใช้ IDS</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="search-today">
+          <div class="section-head">
+            <span class="section-num">07</span>
+            <h2>การค้นหาในระบบ AI ปัจจุบัน <a class="anchor" href="#search-today" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>แม้อัลกอริทึมแบบไม่มีข้อมูลจะเป็นพื้นฐาน แต่หลักการเดียวกันยังเป็นแกนกลางของระบบ AI ปัจจุบัน ตั้งแต่การวางแผนของหุ่นยนต์ไปจนถึงตัวแทนที่ใช้ LLM</p>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-card">
+              <span class="def-card__label">Planning</span>
+              <h3>การวางแผน</h3>
+              <p>ตัวแทนวางแผนในหุ่นยนต์และระบบอัตโนมัติแปลงปัญหาเป็นปริภูมิสถานะ แล้วค้นหาลำดับการกระทำไปสู่เป้าหมาย</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Game AI</span>
+              <h3>ปัญญาประดิษฐ์ในเกม</h3>
+              <p>ใช้ค้นหาเส้นทางของตัวละครและค้นหาแบบต้นไม้ในการตัดสินใจ เช่น Monte Carlo Tree Search ที่ใช้ใน AlphaGo</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">LLM Agents</span>
+              <h3>Tree of Thoughts</h3>
+              <p>ให้โมเดลสร้างและประเมินทางเลือกของ “ความคิด” หลายสาย แล้วค้นหาในต้นไม้นั้น เป็นการประยุกต์ BFS/DFS กับปริภูมิของข้อความ</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Navigation</span>
+              <h3>ระบบนำทางและโลจิสติกส์</h3>
+              <p>ค้นหาบนกราฟเครือข่ายถนนเพื่อหาเส้นทางต้นทุนต่ำสุด เป็นการขยายแนวคิด UCS ไปยังข้อมูลถนนจริง</p>
+            </div>
+          </div>
+
+          <div class="note note--dark">
+            <span class="note-label">เชื่อมโยงกับบทถัดไป</span>
+            <p>เมื่อปริภูมิสถานะใหญ่ขึ้น การค้นหาแบบไม่มีข้อมูลจะช้าเกินไป บทถัดไปจึงเพิ่มฮิวริสติกเพื่อ guiding การค้นหาให้เข้าใกล้เป้าหมายเร็วขึ้น</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="python">
+          <div class="section-head">
+            <span class="section-num">08</span>
+            <h2>การสร้างแบบจำลองด้วย Python <a class="anchor" href="#python" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>แนวทางของ AIMA แยกแบบจำลองปัญหาออกเป็นคลาส <code>Problem</code> และโครงสร้าง <code>Node</code> ที่นำกลับมาใช้ซ้ำได้กับทุกปัญหาและทุกอัลกอริทึม เมื่อต้องการแก้ปัญหาใหม่ จึงเขียนเพียงคลาสย่อยที่กำหนด <code>actions</code>, <code>result</code> และ <code>is_goal</code></p>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-title">problem.py · คลาส Problem, Node และฟังก์ชันช่วย</span>
+              <button class="copy-btn" type="button">คัดลอก</button>
+            </div>
+            <pre><code data-lang="python">from collections import deque
+import heapq, itertools
+
+class Problem:
+    """แบบจำลองปัญหาตามแนว AIMA"""
+    def __init__(self, initial, goal=None):
+        self.initial, self.goal = initial, goal
+
+    def actions(self, state):
+        raise NotImplementedError
+
+    def result(self, state, action):
+        raise NotImplementedError
+
+    def is_goal(self, state):
+        return state == self.goal
+
+    def action_cost(self, s, a, s1):
+        return 1
+
+class Node:
+    def __init__(self, state, parent=None, action=None, path_cost=0):
+        self.state, self.parent, self.action = state, parent, action
+        self.path_cost = path_cost
+        self.depth = 0 if parent is None else parent.depth + 1
+
+    def __lt__(self, other):
+        return self.path_cost &lt; other.path_cost
+
+def expand(problem, node):
+    s = node.state
+    for a in problem.actions(s):
+        s1 = problem.result(s, a)
+        cost = node.path_cost + problem.action_cost(s, a, s1)
+        yield Node(s1, node, a, cost)
+
+def solution(node):
+    acts = []
+    while node.parent is not None:
+        acts.append(node.action)
+        node = node.parent
+    return acts[::-1]</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-title">search.py · BFS และ DFS</span>
+              <button class="copy-btn" type="button">คัดลอก</button>
+            </div>
+            <pre><code data-lang="python">def bfs(problem):
+    node = Node(problem.initial)
+    if problem.is_goal(node.state):
+        return node, 0
+    frontier, reached, n = deque([node]), {node.state}, 0
+    while frontier:
+        node = frontier.popleft(); n += 1
+        for child in expand(problem, node):
+            if problem.is_goal(child.state):
+                return child, n
+            if child.state not in reached:
+                reached.add(child.state)
+                frontier.append(child)
+    return None, n
+
+def dfs(problem):
+    """DFS ตรวจวงจรเฉพาะบนเส้นทางปัจจุบัน จึงใช้หน่วยความจำเชิงเส้น"""
+    frontier, n = [Node(problem.initial)], 0
+    while frontier:
+        node = frontier.pop(); n += 1
+        if problem.is_goal(node.state):
+            return node, n
+        path = set(); p = node
+        while p:
+            path.add(p.state); p = p.parent
+        for child in reversed(list(expand(problem, node))):
+            if child.state not in path:
+                frontier.append(child)
+    return None, n</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-title">search.py · DLS และ IDS</span>
+              <button class="copy-btn" type="button">คัดลอก</button>
+            </div>
+            <pre><code data-lang="python">def depth_limited(problem, limit):
+    frontier, n, cutoff = [Node(problem.initial)], 0, False
+    while frontier:
+        node = frontier.pop(); n += 1
+        if problem.is_goal(node.state):
+            return node, n
+        if node.depth &gt;= limit:
+            cutoff = True; continue
+        path = set(); p = node
+        while p:
+            path.add(p.state); p = p.parent
+        for child in reversed(list(expand(problem, node))):
+            if child.state not in path:
+                frontier.append(child)
+    return ("cutoff" if cutoff else None), n
+
+def ids(problem, max_depth=50):
+    total = 0
+    for limit in range(max_depth + 1):
+        res, n = depth_limited(problem, limit)
+        total += n
+        if res != "cutoff":
+            return res, total
+    return None, total</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-title">search.py · Uniform-Cost Search</span>
+              <button class="copy-btn" type="button">คัดลอก</button>
+            </div>
+            <pre><code data-lang="python">def ucs(problem):
+    c = itertools.count()
+    frontier = [(0, next(c), Node(problem.initial))]
+    best, n = {problem.initial: 0}, 0
+    while frontier:
+        _, _, node = heapq.heappop(frontier)
+        if problem.is_goal(node.state):
+            return node, n
+        if node.path_cost &gt; best.get(node.state, float("inf")):
+            continue
+        n += 1
+        for child in expand(problem, node):
+            if child.path_cost &lt; best.get(child.state, float("inf")):
+                best[child.state] = child.path_cost
+                heapq.heappush(frontier, (child.path_cost, next(c), child))
+    return None, n</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-title">problems.py · 8-Puzzle และ RouteProblem</span>
+              <button class="copy-btn" type="button">คัดลอก</button>
+            </div>
+            <pre><code data-lang="python">class EightPuzzle(Problem):
+    def __init__(self, initial, goal=(1, 2, 3, 4, 5, 6, 7, 8, 0)):
+        super().__init__(initial, goal)
+
+    def actions(self, s):
+        i = s.index(0); r, c = divmod(i, 3); acts = []
+        if r &gt; 0: acts.append("Up")
+        if r &lt; 2: acts.append("Down")
+        if c &gt; 0: acts.append("Left")
+        if c &lt; 2: acts.append("Right")
+        return acts
+
+    def result(self, s, a):
+        i = s.index(0)
+        j = i + {"Up": -3, "Down": 3, "Left": -1, "Right": 1}[a]
+        l = list(s); l[i], l[j] = l[j], l[i]
+        return tuple(l)
+
+class RouteProblem(Problem):
+    def __init__(self, graph, initial, goal):
+        super().__init__(initial, goal); self.graph = graph
+
+    def actions(self, s):
+        return list(self.graph[s])
+
+    def result(self, s, a):
+        return a
+
+    def action_cost(self, s, a, s1):
+        return self.graph[s][a]</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span class="code-title">main.py · เรียกใช้งาน</span>
+              <button class="copy-btn" type="button">คัดลอก</button>
+            </div>
+            <pre><code data-lang="python">p = EightPuzzle((2, 5, 3, 1, 0, 6, 4, 7, 8))
+node, expanded = bfs(p)
+print(solution(node), expanded)
+# ['Up', 'Left', 'Down', 'Down', 'Right', 'Right'] 38
+
+graph = {
+    "MS": {"KK": 75, "KS": 70, "RE": 70},
+    "KK": {"MS": 75, "UT": 115, "KS": 120},
+    "KS": {"MS": 70, "KK": 120, "SN": 85},
+    "RE": {"MS": 70},
+    "UT": {"KK": 115, "SN": 150},
+    "SN": {"KS": 85, "UT": 150},
+}
+node, expanded = ucs(RouteProblem(graph, "MS", "UT"))
+print(solution(node), node.path_cost)
+# ['KK', 'UT'] 190</code></pre>
+          </div>
+
+          <div class="prose">
+            <p>ผลการทดลองกับสถานะเริ่มต้นของ 8-puzzle แสดงในตารางต่อไปนี้ ทุกอัลกอริทึมพบคำตอบที่เหมาะสมที่สุดความยาว 6 ขั้นเท่ากัน แต่จำนวนโหนดที่ขยายต่างกัน ส่วน DFS ไม่แสดงผล เพราะในปริภูมิสถานะของ 8-puzzle ที่มีวงจรจำนวนมาก DFS อาจค้นหาลงลึกจนได้คำตอบที่ยาวมากหรือใช้เวลานานโดยไม่จำเป็น</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table--compact">
+              <caption>ผลการทดลองค้นหาคำตอบของ 8-Puzzle</caption>
+              <thead>
+                <tr><th scope="col">อัลกอริทึม</th><th scope="col">ความยาวคำตอบ (ขั้น)</th><th scope="col">จำนวนโหนดที่ขยาย</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>BFS</td><td>6</td><td>38</td></tr>
+                <tr><td>IDS</td><td>6</td><td>154</td></tr>
+                <tr><td>UCS</td><td>6</td><td>70</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <span class="note-label">หมายเหตุ</span>
+            <p>จำนวนโหนดที่ขยายขึ้นกับรายละเอียดของการเขียนโปรแกรม เช่น ลำดับการลองการกระทำและตำแหน่งที่ทดสอบเป้าหมาย ผู้เรียนควรทดลองเปลี่ยนสถานะเริ่มต้นและเปรียบเทียบเวลาหน่วยความจำ และจำนวนโหนดที่ขยายด้วย pandas และ matplotlib</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="summary">
+          <div class="section-head">
+            <span class="section-num">09</span>
+            <h2>สรุป <a class="anchor" href="#summary" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>การแก้ปัญหาด้วยตัวแทนเริ่มจากการกำหนดเป้าหมายและกำหนดปัญหาให้เป็นรูปแบบมาตรฐาน ได้แก่ สถานะเริ่มต้น การกระทำ แบบจำลองการเปลี่ยนสถานะ การทดสอบเป้าหมาย และต้นทุนเส้นทาง ซึ่งนิยามปริภูมิสถานะในรูปกราฟ จากนั้นอัลกอริทึมค้นหาจะสร้างต้นไม้ค้นหาเพื่อหาลำดับการกระทำที่เป็นคำตอบ</p>
+            <p>อัลกอริทึมการค้นหาแบบไม่มีข้อมูลทั้งห้าชนิดแตกต่างกันที่ลำดับการเลือกโหนดจากชายขอบ ซึ่งส่งผลต่อความสมบูรณ์ ความเหมาะสมที่สุด และทรัพยากรที่ใช้ ผู้เรียนควรเลือกอัลกอริทึมให้เหมาะกับลักษณะปัญหา และตระหนักว่าอัลกอริทึมเหล่านี้ยังมีข้อจำกัดเมื่อปริภูมิสถานะมีขนาดใหญ่ ซึ่งเป็นแรงจูงใจของการค้นหาแบบมีข้อมูลในบทถัดไป</p>
+          </div>
+
+          <div class="def-grid def-grid--3">
+            <div class="def-card">
+              <span class="def-card__label">Takeaway 01</span>
+              <h3>กำหนดปัญหาให้ดี</h3>
+              <p>สถานะ การกระทำ เป้าหมาย และต้นทุนที่ชัดเจนคือครึ่งหนึ่งของคำตอบ</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Takeaway 02</span>
+              <h3>โครงสร้างกำหนดพฤติกรรม</h3>
+              <p>คิว สแตก และคิวลำดับความสำคัญทำให้ BFS, DFS และ UCS ต่างกัน</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Takeaway 03</span>
+              <h3>ไม่มีอัลกอริทึมเดียวที่ดีที่สุด</h3>
+              <p>เลือกตามต้นทุน ขนาดปริภูมิ ความลึกของคำตอบ และหน่วยความจำที่มี</p>
+            </div>
+          </div>
+
+          <div class="source-note">
+            <p>เนื้อหาสรุปจากเอกสารประกอบการสอน 1204307 บทที่ 2 · ตัวอย่างกราฟและตัวเลขบางส่วนเป็นค่าสมมติเพื่อการสอน · ผลการทดลองขึ้นกับรายละเอียดการเขียนโปรแกรม</p>
+          </div>
+
+          <div class="exercise-nav">
+            <a class="btn btn--ghost" href="chapter1.html">← ทบทวนบทที่ 1</a>
+            <a class="btn btn--accent" href="exercises-chapter2.html">ทำแบบฝึกหัดบทที่ 2 · 13 ข้อ →</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" fill="#102a2a"/>
+            <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+            <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+            <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-code">AI 1204307</span>
+            <span class="brand-name">ปัญญาประดิษฐ์</span>
+          </span>
+        </a>
+        <p class="footer-about">สรุปเนื้อหาวิชา 1204307 ปัญญาประดิษฐ์ บทที่ 1–2 สำหรับการทบทวนและการฝึกฝน<br>แนวคำตอบเป็นข้อเสนอแนะเพื่อการตรวจทาน ไม่ใช่คำตอบเดียวที่ถูกต้อง</p>
+      </div>
+      <div>
+        <h2 class="footer-title">ไปต่อ</h2>
+        <ul class="footer-links">
+          <li><a href="chapter1.html">บทที่ 1 · พื้นฐาน AI</a></li>
+          <li><a href="chapter2.html">บทที่ 2 · การค้นหา</a></li>
+          <li><a href="exercises.html">แบบฝึกหัดทั้งหมด</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">หมายเหตุ</h2>
+        <p class="footer-note">เนื้อหาสรุปจากเอกสารประกอบการสอน 1204307 บทที่ 1–2 · ตัวเลขและระยะทางในตัวอย่างบางส่วนเป็นค่าสมมติเพื่อการสอน</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>จัดทำเพื่อการเรียนรู้ · 1204307 Artificial Intelligence</p>
+      <p class="footer-mark">CH.02 / SEARCH</p>
+    </div>
+  </footer>
+
+  <script src="assets/site.js?v=2" defer></script>
+</body>
+</html>

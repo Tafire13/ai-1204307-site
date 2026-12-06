@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบฝึกหัดบทที่ 2 · ปริภูมิสถานะและการค้นหา | AI 1204307</title>
+  <meta name="description" content="แบบฝึกหัดบทที่ 2 ปริภูมิสถานะและการค้นหา 13 ข้อ พร้อมแนวคำตอบเรื่องการกำหนดปัญหา Water Jug Grid Navigation Elevator Light Switch Frog Puzzle BFS DFS IDS UCS และ Python">
+  <meta name="theme-color" content="#102a2a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body data-exercise-page="ch2">
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#102a2a"/>
+          <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+          <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+          <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-code">AI 1204307</span>
+          <span class="brand-name">ปัญญาประดิษฐ์</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>เมนู</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <a href="index.html">ภาพรวม</a>
+        <a href="chapter1.html">บทที่ 1</a>
+        <a href="chapter2.html">บทที่ 2</a>
+        <a href="exercises.html" class="is-active" aria-current="page">แบบฝึกหัด</a>
+      </nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main">
+    <section class="exercise-hero">
+      <div class="wrap exercise-hero__grid">
+        <div>
+          <nav class="breadcrumb" aria-label="เส้นทางนำทาง">
+            <a href="index.html">ภาพรวม</a><span aria-hidden="true">/</span><a href="exercises.html">แบบฝึกหัด</a><span aria-hidden="true">/</span><span>บทที่ 2</span>
+          </nav>
+          <span class="chapter-label">ชุดที่ 02 · 13 ข้อ</span>
+          <h1>ปริภูมิสถานะและการค้นหา</h1>
+          <p>แบบฝึกหัดกำหนดปัญหาและแก้ปัญหาด้วยการค้นหา ตั้งแต่ Water Jug และ Frog Puzzle ไปจนถึง BFS, DFS, IDS, UCS และการเขียนโปรแกรม Python พร้อมแนวคำตอบที่แสดงขั้นตอนคำนวณ</p>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-card__head">
+            <span>ความคืบหน้า · บทที่ 2</span>
+            <strong data-progress-text>0 / 13 ข้อ</strong>
+          </div>
+          <div class="progress-bar"><span data-progress-bar></span></div>
+          <div class="progress-map" aria-label="ทางลัดไปยังแบบฝึกหัดแต่ละข้อ">
+            <a class="progress-cell" href="#ex-1" data-progress-cell="ch2-01">1</a>
+            <a class="progress-cell" href="#ex-2" data-progress-cell="ch2-02">2</a>
+            <a class="progress-cell" href="#ex-3" data-progress-cell="ch2-03">3</a>
+            <a class="progress-cell" href="#ex-4" data-progress-cell="ch2-04">4</a>
+            <a class="progress-cell" href="#ex-5" data-progress-cell="ch2-05">5</a>
+            <a class="progress-cell" href="#ex-6" data-progress-cell="ch2-06">6</a>
+            <a class="progress-cell" href="#ex-7" data-progress-cell="ch2-07">7</a>
+            <a class="progress-cell" href="#ex-8" data-progress-cell="ch2-08">8</a>
+            <a class="progress-cell" href="#ex-9" data-progress-cell="ch2-09">9</a>
+            <a class="progress-cell" href="#ex-10" data-progress-cell="ch2-10">10</a>
+            <a class="progress-cell" href="#ex-11" data-progress-cell="ch2-11">11</a>
+            <a class="progress-cell" href="#ex-12" data-progress-cell="ch2-12">12</a>
+            <a class="progress-cell" href="#ex-13" data-progress-cell="ch2-13">13</a>
+          </div>
+          <div class="progress-card__actions">
+            <button class="btn btn--small" type="button" data-random-exercise>สุ่มข้อที่ยังไม่ทำ</button>
+            <button class="btn btn--small" type="button" data-reset-progress>ล้างความคืบหน้า</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="exercise-toolbar">
+        <p>ลองกำหนดปัญหาและคำนวณด้วยตัวเองก่อน แล้วค่อยเปิดแนวคำตอบ — หลายข้อมีลำดับการขยายขึ้นกับลำดับการกระทำ</p>
+        <div class="exercise-toolbar__actions">
+          <a class="btn btn--small btn--ghost" href="chapter2.html">อ่านบทที่ 2</a>
+          <a class="btn btn--small btn--ghost" href="exercises-chapter1.html">← ชุดบทที่ 1</a>
+        </div>
+        <p class="exercise-toolbar__status" data-exercise-message aria-live="polite"></p>
+      </div>
+
+      <div class="exercise-list">
+        <article class="exercise-card" id="ex-1" data-ex="ch2-01" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">01</span>
+              <p class="exercise-topic">Generate and test</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงอธิบายการแก้ปัญหาด้วยวิธีสร้างและทดสอบ (Generate and test) พร้อมระบุข้อจำกัดของวิธีดังกล่าว</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p><strong>หลักการ</strong> มีสองขั้นตอนสลับกันไป:</p>
+              <ol>
+                <li><strong>Generate:</strong> สร้างคำตอบผู้สมัคร (candidate solution) ขึ้นมาหนึ่งชุดจากปริภูมิคำตอบ อาจสร้างแบบเป็นระบบ เช่น ไล่ตามลำดับ หรือสร้างแบบสุ่ม</li>
+                <li><strong>Test:</strong> ตรวจคำตอบนั้นด้วยการทดสอบเป้าหมาย (goal test) ถ้าผ่านก็หยุด ถ้าไม่ผ่านก็กลับไปสร้างชุดใหม่</li>
+              </ol>
+              <p>วิธีนี้ใช้ได้ดีกับปัญหาที่ปริภูมิคำตอบเล็กและตรวจคำตอบได้ง่าย เช่น การเดารหัส PIN 4 หลัก หรือการลองชุดค่าผสมในปัญหาของเล่นขนาดเล็ก</p>
+              <p><strong>ข้อจำกัดที่สำคัญ:</strong></p>
+              <ul>
+                <li><strong>จำนวนคำตอบเพิ่มแบบทวีคูณ:</strong> เมื่อขนาดปัญหาเพิ่มขึ้น จำนวนชุดที่ต้องลองอาจโตเร็วมากจนไม่สามารถไล่ครบได้</li>
+                <li><strong>ไม่มีข้อมูลนำทาง:</strong> วิธีนี้ไม่รู้ว่าคำตอบใด “ใกล้” เป้าหมาย จึงอาจตรวจคำตอบที่ไม่เกี่ยวข้องจำนวนมหาศาลก่อน</li>
+                <li><strong>สิ้นเปลืองและซ้ำซ้อน:</strong> คำตอบเดิมหรือคำตอบที่ผิดเงื่อนไขอาจถูกสร้างซ้ำ หากไม่มีกลไกตัดทิ้ง</li>
+                <li><strong>ไม่เหมาะกับปัญหาต่อเนื่องหรือปริภูมิอนันต์:</strong> การไล่ทุกค่าอาจไม่มีวันจบ</li>
+              </ul>
+              <p class="answer-key">Generate and test เป็นจุดเริ่มต้นแบบ brute force แต่การกำหนดปัญหาให้เป็นปริภูมิสถานะและการค้นหาอย่างมีโครงสร้างช่วยลดการลองผิดลองถูกได้มาก</p>
+              <p class="answer-note">เกณฑ์ตรวจ: ต้องอธิบายทั้ง generate และ test รวมถึงยกข้อจำกัดเรื่องการระเบิดของจำนวนคำตอบและการไม่มีข้อมูลนำทาง</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-2" data-ex="ch2-02" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">02</span>
+              <p class="exercise-topic">ตัวแทนแก้ปัญหา</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">ตัวแทนแก้ปัญหาประกอบด้วยขั้นตอนใดบ้าง และเพราะเหตุใดขั้นตอนการกำหนดปัญหาจึงมีความสำคัญ</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>ตัวแทนแก้ปัญหา (Problem-solving agent) เป็นตัวแทนแบบ goal-based ที่วางแผนล่วงหน้าโดยใช้ลำดับการกระทำที่ค้นพบ ขั้นตอนหลักมีสี่ขั้น:</p>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">ขั้น</th><th scope="col">ชื่อ</th><th scope="col">สิ่งที่ทำ</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1</td><td><strong>Goal formulation</strong></td><td>กำหนดเป้าหมายหรือสภาวะที่ถือว่าสำเร็จ และตัดสินว่าเป้าหมายใดควรเลือกทำ</td></tr>
+                    <tr><td>2</td><td><strong>Problem formulation</strong></td><td>สร้างแบบจำลองนามธรรมของสถานะ การกระทำ เงื่อนไขเป้าหมาย และต้นทุน</td></tr>
+                    <tr><td>3</td><td><strong>Search</strong></td><td>ค้นลำดับการกระทำจากสถานะเริ่มต้นไปยังสถานะเป้าหมาย</td></tr>
+                    <tr><td>4</td><td><strong>Execution</strong></td><td>นำลำดับการกระทำที่พบไปปฏิบัติทีละขั้น</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>เหตุใดการกำหนดปัญหาจึงสำคัญ:</strong> เพราะขั้นนี้เป็นตัวตัดสินว่าอะไรคือ “สถานะ” อะไรคือ “การกระทำ” และคำตอบแบบใดจึงถือว่าใช้ได้ หากกำหนดปัญหาหยาบเกินไป คำตอบอาจนำไปใช้จริงไม่ได้ แต่ถ้าละเอียดเกินไป ปริภูมิสถานะจะใหญ่จนค้นหาไม่ไหว การกำหนดปัญหาที่ดีจึงทำให้การค้นหามีทิศทาง ตรวจสอบได้ และคำตอบที่ได้สอดคล้องกับโลกจริง</p>
+              <p class="answer-key">ขั้นตอนที่สำคัญที่สุดคือการกำหนดปัญหา เพราะถ้ากำหนดปัญหาได้ถูกต้องและพอดี คำตอบจะง่ายและตรงจุดมากขึ้น</p>
+              <p class="answer-note">เกณฑ์ตรวจ: ต้องเรียงสี่ขั้นได้ และอธิบายการแลกเปลี่ยนระหว่างความละเอียดของแบบจำลองกับขนาดปริภูมิสถานะ</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-3" data-ex="ch2-03" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">03</span>
+              <p class="exercise-topic">สถานะ ปริภูมิสถานะ และโหนด</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงอธิบายความแตกต่างระหว่างสถานะ ปริภูมิสถานะ และโหนดในต้นไม้ค้นหา</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">แนวคิด</th><th scope="col">ความหมาย</th><th scope="col">ข้อมูลที่เกี่ยวข้อง</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>สถานะ (State)</strong></td><td>การจัดวางหรือสภาวการณ์หนึ่งของโลกของปัญหา</td><td>ค่าที่อธิบายโลก เช่น ตำแหน่งของหุ่นยนต์ หรือการเรียงตัวเลขบนกระดาน</td></tr>
+                    <tr><td><strong>ปริภูมิสถานะ (State space)</strong></td><td>เซตของสถานะทั้งหมดที่เข้าถึงได้จากสถานะเริ่มต้นด้วยการกระทำใด ๆ</td><td>กราฟที่โหนดคือสถานะ และเส้นเชื่อมคือการกระทำ</td></tr>
+                    <tr><td><strong>โหนด (Node)</strong></td><td>โครงสร้างข้อมูลในต้นไม้ค้นหาที่ใช้เก็บสถานะหนึ่งพร้อมข้อมูลการค้นหา</td><td><code>STATE</code>, <code>PARENT</code>, <code>ACTION</code>, <code>PATH-COST</code>, <code>DEPTH</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>ความต่างสำคัญคือ <strong>โหนดไม่ใช่สถานะ</strong> โหนดหนึ่งเก็บสถานะไว้ แต่ยังเก็บว่าโหนดนี้มาจากพ่อแม่ใด ใช้การกระทำใด ต้นทุนสะสมเท่าไร และอยู่ลึกเท่าไร สถานะเดียวกันจึงอาจปรากฏในหลายโหนดของต้นไม้ค้นหาได้ ถ้ามีเส้นทางที่ต่างกันมาถึงสถานะนั้น</p>
+              <p>ตัวอย่าง 8-puzzle: การเรียงตัวเลขแบบหนึ่งอาจเข้าถึงได้ด้วยการเลื่อนช่องว่างคนละลำดับ สองโหนดจึงมี <code>STATE</code> เหมือนกันแต่มี <code>PARENT</code> และ <code>PATH-COST</code> ต่างกัน ส่วนปริภูมิสถานะคือกราฟของสถานะที่เชื่อมกันด้วยการกระทำ ไม่ใช่ต้นไม้ค้นหาที่อัลกอริทึมสร้างขึ้นระหว่างทำงาน</p>
+              <p class="answer-note">ข้อควรจำ: ต้นไม้ค้นหาอาจมีสถานะซ้ำและอาจใหญ่เป็นอนันต์ได้ แม้ปริภูมิสถานะมีขนาดจำกัด หากไม่มีกลไกตรวจสถานะซ้ำหรือตรวจวงจร</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-4" data-ex="ch2-04" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">04</span>
+              <p class="exercise-topic">องค์ประกอบของการกำหนดปัญหา</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงระบุองค์ประกอบของการกำหนดปัญหามาตรฐานทั้งหมด พร้อมอธิบายหน้าที่ของแต่ละองค์ประกอบ</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>การกำหนดปัญหามาตรฐานมีห้าองค์ประกอบหลัก:</p>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">องค์ประกอบ</th><th scope="col">สัญลักษณ์/ฟังก์ชัน</th><th scope="col">หน้าที่</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>สถานะเริ่มต้น</strong></td><td><code>initial</code></td><td>กำหนดจุดเริ่มต้นของการค้นหา ต้องระบุให้ชัดเพราะมีผลต่อเส้นทางทั้งหมด</td></tr>
+                    <tr><td><strong>การกระทำ</strong></td><td><code>ACTIONS(s)</code></td><td>คืนเซตของการกระทำที่ทำได้ในสถานะ s เป็นตัวกำหนดว่าจากสถานะหนึ่งไปยังสถานะใดได้บ้าง</td></tr>
+                    <tr><td><strong>แบบจำลองการเปลี่ยนสถานะ</strong></td><td><code>RESULT(s, a) = s′</code></td><td>บอกสถานะใหม่หลังทำการกระทำ a ในสถานะ s ใช้สร้างโหนดลูกในต้นไม้ค้นหา</td></tr>
+                    <tr><td><strong>การทดสอบเป้าหมาย</strong></td><td><code>IS-GOAL(s)</code></td><td>ตรวจว่าสถานะ s เป็นเป้าหมายหรือไม่ อาจเป็นสถานะเดียวหรือเซตของสถานะที่ตรงเงื่อนไข</td></tr>
+                    <tr><td><strong>ต้นทุนเส้นทาง</strong></td><td><code>ACTION-COST(s, a, s′)</code></td><td>กำหนดค่าใช้จ่ายของการกระทำ ใช้เปรียบเทียบคุณภาพของคำตอบและคำนวณ <code>PATH-COST</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="formula">PATH-COST = Σ ACTION-COST(sᵢ, aᵢ, sᵢ₊₁)
+Solution  = ลำดับการกระทำจากสถานะเริ่มต้นถึงสถานะเป้าหมาย
+Optimal   = คำตอบที่มี PATH-COST ต่ำที่สุด</div>
+              <p>จากห้าองค์ประกอบนี้ ระบบสามารถสร้างปริภูมิสถานะและดำเนินการค้นหาได้ สถานะเริ่มต้นกับการทดสอบเป้าหมายเป็นตัวกำหนด “จุดเริ่ม” กับ “จุดจบ” ส่วนการกระทำ แบบจำลองการเปลี่ยนสถานะ และต้นทุนเป็นตัวกำหนดโครงสร้างของกราฟและการเปรียบเทียบเส้นทาง</p>
+              <p class="answer-key">ถ้าลืมองค์ประกอบใดองค์ประกอบหนึ่ง เช่น ไม่มี goal test หรือไม่นิยาม transition model การค้นหาจะไม่สามารถรู้ได้ว่าถึงเป้าหมายหรือสร้างสถานะถัดไปอย่างไร</p>
+              <p class="answer-note">เกณฑ์ตรวจ: ต้องครบทั้งห้าองค์ประกอบ และแยกความต่างระหว่าง <code>ACTION-COST</code> กับ <code>PATH-COST</code> ได้</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-5" data-ex="ch2-05" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">05</span>
+              <p class="exercise-topic">Water Jug Problem</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงกำหนดปัญหามาตรฐานสำหรับปัญหาเหยือกน้ำ 2 ใบ (Water Jug Problem) โดยเหยือก A จุน้ำได้ 4 ลิตร และเหยือก B จุน้ำได้ 3 ลิตร เป้าหมายคือให้มีน้ำ 2 ลิตรในเหยือกใดเหยือกหนึ่ง การกระทำที่ทำได้ ได้แก่ เติมน้ำให้เต็มเหยือก เทน้ำในเหยือกทิ้งจนหมด และเทน้ำจากเหยือกหนึ่งไปยังอีกเหยือกหนึ่งจนเหยือกต้นทางหมดหรือเหยือกปลายทางเต็ม</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p><strong>1) สถานะ:</strong> <code>(a, b)</code> โดย a คือปริมาณน้ำในเหยือก A และ b คือปริมาณน้ำในเหยือก B โดย <code>0 ≤ a ≤ 4</code> และ <code>0 ≤ b ≤ 3</code></p>
+              <p><strong>2) สถานะเริ่มต้น:</strong> <code>(0, 0)</code></p>
+              <p><strong>3) การทดสอบเป้าหมาย:</strong> <code>IS-GOAL(a, b)</code> เป็นจริงเมื่อ <code>a = 2</code> หรือ <code>b = 2</code></p>
+              <p><strong>4) การกระทำและแบบจำลองการเปลี่ยนสถานะ:</strong></p>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">Action</th><th scope="col">เงื่อนไข</th><th scope="col">ผลลัพธ์</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>FillA</code></td><td>a &lt; 4</td><td><code>(4, b)</code></td></tr>
+                    <tr><td><code>FillB</code></td><td>b &lt; 3</td><td><code>(a, 3)</code></td></tr>
+                    <tr><td><code>EmptyA</code></td><td>a &gt; 0</td><td><code>(0, b)</code></td></tr>
+                    <tr><td><code>EmptyB</code></td><td>b &gt; 0</td><td><code>(a, 0)</code></td></tr>
+                    <tr><td><code>PourAB</code></td><td>a &gt; 0 และ b &lt; 3</td><td>เท <code>t = min(a, 3 − b)</code> จาก A ไป B → <code>(a − t, b + t)</code></td></tr>
+                    <tr><td><code>PourBA</code></td><td>b &gt; 0 และ a &lt; 4</td><td>เท <code>t = min(b, 4 − a)</code> จาก B ไป A → <code>(a + t, b − t)</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>5) ต้นทุน:</strong> ทุกการกระทำมีต้นทุน 1</p>
+              <p><strong>คำตอบที่สั้นที่สุด 4 การกระทำ:</strong></p>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">ครั้ง</th><th scope="col">การกระทำ</th><th scope="col">สถานะ (A, B)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>0</td><td>เริ่มต้น</td><td>(0, 0)</td></tr>
+                    <tr><td>1</td><td><code>FillB</code></td><td>(0, 3)</td></tr>
+                    <tr><td>2</td><td><code>PourBA</code></td><td>(3, 0)</td></tr>
+                    <tr><td>3</td><td><code>FillB</code></td><td>(3, 3)</td></tr>
+                    <tr><td>4</td><td><code>PourBA</code></td><td>(4, 2) ← เหยือก B มี 2 ลิตร</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="answer-key">คำตอบคือ <code>FillB → PourBA → FillB → PourBA</code> รวม 4 การกระทำ และถึงเป้าหมายที่สถานะ (4, 2)</p>
+              <p class="answer-note">เกณฑ์ตรวจ: สถานะต้องเก็บปริมาณน้ำทั้งสองเหยือก การทดสอบเป้าหมายต้องยอมรับเหยือกใดเหยือกหนึ่งมี 2 ลิตร และการเทต้องจำกัดด้วยความจุที่เหลือของเหยือกปลายทาง</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-6" data-ex="ch2-06" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">06</span>
+              <p class="exercise-topic">Grid Navigation</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงกำหนดปัญหามาตรฐานสำหรับปัญหาการวางแผนเส้นทางของหุ่นยนต์ (Grid Navigation) บนตารางขนาด 5×5 ซึ่งบางช่องถูกปิดกั้น หุ่นยนต์ต้องเคลื่อนที่จากจุดเริ่มต้นไปยังจุดหมายด้วยจำนวนก้าวน้อยที่สุด</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>กำหนดตัวอย่าง: เริ่มต้นที่มุมบนซ้าย <code>(1, 1)</code> เป้าหมายที่มุมล่างขวา <code>(5, 5)</code> และมีช่องปิดกั้นที่ <code>(2, 3), (3, 3), (4, 2)</code> โดยแถวและคอลัมน์นับจาก 1</p>
+              <div class="formula">       1  2  3  4  5
+1      S  .  .  .  .
+2      .  .  X  .  .
+3      .  .  X  .  .
+4      .  X  .  .  .
+5      .  .  .  .  G
+
+S = start, G = goal, X = ช่องที่หุ่นยนต์เข้าไม่ได้</div>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">องค์ประกอบ</th><th scope="col">คำตอบ</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>สถานะ</strong></td><td><code>(r, c)</code> ตำแหน่งแถวและคอลัมน์ของหุ่นยนต์</td></tr>
+                    <tr><td><strong>สถานะเริ่มต้น</strong></td><td><code>(1, 1)</code></td></tr>
+                    <tr><td><strong>การกระทำ</strong></td><td><code>Up</code>, <code>Down</code>, <code>Left</code>, <code>Right</code> โดยเลื่อนหนึ่งช่อง</td></tr>
+                    <tr><td><strong>แบบจำลองการเปลี่ยนสถานะ</strong></td><td><code>RESULT((r, c), a)</code> คืนช่องที่อยู่ติดกันตามทิศทาง ถ้าอยู่นอกตารางหรือเป็นช่องปิดกั้น การกระทำนั้นใช้ไม่ได้</td></tr>
+                    <tr><td><strong>การทดสอบเป้าหมาย</strong></td><td><code>(r, c) = (5, 5)</code></td></tr>
+                    <tr><td><strong>ต้นทุนเส้นทาง</strong></td><td>1 ต่อหนึ่งก้าว ดังนั้นเส้นทางที่มีต้นทุนต่ำที่สุดคือเส้นทางที่ใช้จำนวนก้าวน้อยที่สุด</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>เส้นทางที่สั้นที่สุด 8 ก้าว:</strong></p>
+              <div class="formula">(1,1) → Right → (1,2) → Right → (1,3) → Right → (1,4)
+      → Down → (2,4) → Down → (3,4) → Down → (4,4) → Down → (5,4)
+      → Right → (5,5)</div>
+              <p>หรือเขียนเป็นลำดับการกระทำได้ว่า <code>R, R, R, D, D, D, D, R</code> ระยะแมนฮัตตันจาก (1,1) ถึง (5,5) คือ 8 ช่อง และเส้นทางนี้ไม่ต้องอ้อม จึงเป็นคำตอบที่สั้นที่สุด</p>
+              <p class="answer-note">ถ้าต้นทุนของแต่ละช่องไม่เท่ากัน เช่น มีโคลนหรือพื้นที่ต้องห้ามที่มีค่าใช้จ่ายสูง ควรใช้ UCS แทน BFS แม้โจทย์ข้อนี้จะใช้จำนวนก้าวเป็นตัววัด</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-7" data-ex="ch2-07" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">07</span>
+              <p class="exercise-topic">Elevator Control</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงกำหนดปัญหามาตรฐานสำหรับปัญหาการควบคุมลิฟต์ (Elevator Control) ของอาคาร 5 ชั้น ที่มีลิฟต์ 1 ตัว เริ่มต้นที่ชั้น 1 ลิฟต์ขึ้นหรือลงได้ครั้งละ 1 ชั้น และมีผู้โดยสารที่ต้องการไปยังชั้น 5</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>กำหนดให้ลิฟต์อยู่ที่ชั้น 1 และผู้โดยสารรออยู่ที่ชั้น 1 แล้วต้องการไปชั้น 5:</p>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">องค์ประกอบ</th><th scope="col">คำตอบ</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>สถานะ</strong></td><td><code>f ∈ {1, 2, 3, 4, 5}</code> คือชั้นที่ลิฟต์อยู่</td></tr>
+                    <tr><td><strong>สถานะเริ่มต้น</strong></td><td><code>f = 1</code></td></tr>
+                    <tr><td><strong>การกระทำ</strong></td><td><code>Up</code> ถ้า f &lt; 5 และ <code>Down</code> ถ้า f &gt; 1</td></tr>
+                    <tr><td><strong>แบบจำลองการเปลี่ยนสถานะ</strong></td><td><code>RESULT(f, Up) = f + 1</code> และ <code>RESULT(f, Down) = f − 1</code> ภายในขอบเขต 1–5</td></tr>
+                    <tr><td><strong>การทดสอบเป้าหมาย</strong></td><td><code>f = 5</code></td></tr>
+                    <tr><td><strong>ต้นทุนเส้นทาง</strong></td><td>1 ต่อการเลื่อนหนึ่งชั้น</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>คำตอบ:</strong> <code>Up, Up, Up, Up</code> จากชั้น 1 → 2 → 3 → 4 → 5 รวม 4 การกระทำ</p>
+              <p>ปริภูมิสถานะมี 5 สถานะเชื่อมกันเป็นเส้นตรง 1–2–3–4–5 ดังนั้น BFS, DFS และ UCS ที่มีต้นทุนเท่ากันจะพบคำตอบความยาว 4 ขั้น</p>
+              <p class="answer-note">ถ้าต้องรองรับผู้โดยสารหลายคน สถานะควรเพิ่มข้อมูล เช่น ชั้นที่ผู้โดยสารรอ สถานะประตู และรายการคำขอ เพื่อไม่ให้ลิฟต์ลืมผู้โดยสารที่ยังรออยู่</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-8" data-ex="ch2-08" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">08</span>
+              <p class="exercise-topic">Light Switch</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงกำหนดปัญหามาตรฐานสำหรับปัญหาการควบคุมหลอดไฟ (Light Switch) ที่มีหลอดไฟ 3 ดวง แต่ละดวงเปิด (1) หรือปิด (0) การกระทำหนึ่งครั้งสลับสถานะหลอดไฟได้ 1 ดวง โดยเริ่มจากทุกดวงปิดและต้องการให้ทุกดวงเปิด พร้อมระบุจำนวนสถานะทั้งหมด</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">องค์ประกอบ</th><th scope="col">คำตอบ</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>สถานะ</strong></td><td><code>(x₁, x₂, x₃)</code> โดย xᵢ ∈ {0, 1} แทนสถานะปิด/เปิดของหลอดที่ i</td></tr>
+                    <tr><td><strong>สถานะเริ่มต้น</strong></td><td><code>(0, 0, 0)</code> ทุกดวงปิด</td></tr>
+                    <tr><td><strong>การกระทำ</strong></td><td><code>Toggle1</code>, <code>Toggle2</code>, <code>Toggle3</code> สลับสถานะหลอดที่เลือกหนึ่งดวง</td></tr>
+                    <tr><td><strong>แบบจำลองการเปลี่ยนสถานะ</strong></td><td>สลับบิตของหลอดที่เลือก: <code>0 → 1</code> หรือ <code>1 → 0</code> ส่วนอีกสองดวงคงเดิม</td></tr>
+                    <tr><td><strong>การทดสอบเป้าหมาย</strong></td><td><code>(1, 1, 1)</code> ทุกดวงเปิด</td></tr>
+                    <tr><td><strong>ต้นทุนเส้นทาง</strong></td><td>1 ต่อการสลับหนึ่งครั้ง</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>จำนวนสถานะทั้งหมด:</strong> แต่ละดวงมี 2 สถานะ และมี 3 ดวง ดังนั้น <code>2³ = 8</code> สถานะ ได้แก่ 000, 001, 010, 011, 100, 101, 110 และ 111</p>
+              <p><strong>คำตอบ:</strong> สลับทั้งสามดวงคนละหนึ่งครั้ง เช่น <code>Toggle1 → Toggle2 → Toggle3</code> รวม 3 การกระทำ ถึงสถานะ 111</p>
+              <p class="answer-key">อย่างน้อยต้องใช้ 3 การกระทำ เพราะแต่ละครั้งเปลี่ยนได้เพียงหนึ่งบิต และต้องเปลี่ยนทั้งหมด 3 บิตจาก 0 เป็น 1</p>
+              <p class="answer-note">กราฟของปัญหานี้คือลูกบาศก์ 3 มิติ (3-cube) ระยะทางจาก 000 ถึง 111 เท่ากับจำนวนบิตที่ต่างกัน คือ 3</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-9" data-ex="ch2-09" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">09</span>
+              <p class="exercise-topic">Frog Puzzle</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">ปัญหา Frog Puzzle มีกบสีอ่อน (L) 2 ตัว กบสีเข้ม (D) 2 ตัว และช่องว่าง (?) 1 ช่อง ในแถว 5 ช่อง สถานะเริ่มต้นคือ LL?DD และสถานะเป้าหมายคือ DD?LL โดย L เคลื่อนที่ไปทางขวาเท่านั้น และ D เคลื่อนที่ไปทางซ้ายเท่านั้น กบเคลื่อนที่ได้โดยเลื่อนไปยังช่องว่างที่อยู่ติดกัน หรือกระโดดข้ามกบสีตรงข้ามหนึ่งตัวไปยังช่องว่าง จงกำหนดปัญหามาตรฐาน และหาจำนวนการเคลื่อนที่น้อยที่สุดที่ทำให้ถึงเป้าหมาย</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p><strong>สถานะ:</strong> สตริงความยาว 5 ที่มี L สองตัว, D สองตัว และ ? หนึ่งตัว เช่น <code>LL?DD</code></p>
+              <p><strong>สถานะเริ่มต้น:</strong> <code>LL?DD</code> · <strong>สถานะเป้าหมาย:</strong> <code>DD?LL</code></p>
+              <p><strong>การกระทำ:</strong></p>
+              <ul>
+                <li><strong>L เลื่อนขวา:</strong> L อยู่ติดกับ ? ทางขวา → สลับตำแหน่ง</li>
+                <li><strong>L กระโดดขวา:</strong> รูปแบบ <code>L D ?</code> → L กระโดดข้าม D ไปยัง ?</li>
+                <li><strong>D เลื่อนซ้าย:</strong> D อยู่ติดกับ ? ทางซ้าย → สลับตำแหน่ง</li>
+                <li><strong>D กระโดดซ้าย:</strong> รูปแบบ <code>? L D</code> → D กระโดดข้าม L ไปยัง ?</li>
+              </ul>
+              <p><strong>แบบจำลองการเปลี่ยนสถานะ:</strong> สลับตัวอักษรของกบกับ ? ตามรูปแบบที่อนุญาต · <strong>ต้นทุน:</strong> 1 ต่อการเคลื่อนที่หนึ่งครั้ง</p>
+              <p>จำนวนการจัดเรียงที่เป็นไปได้คือ <code>5! / (2! × 2! × 1!) = 30</code> สถานะ</p>
+              <p><strong>คำตอบที่สั้นที่สุด 8 การเคลื่อนที่:</strong></p>
+              <div class="formula">LL?DD → L?LDD → LDL?D → LDLD? → LD?DL
+      → ?DLDL → D?LDL → DDL?L → DD?LL</div>
+              <p>ตรวจด้วย BFS จะพบว่าคำตอบสั้นที่สุดคือ 8 ก้าว และลำดับข้างต้นเป็นหนึ่งในคำตอบที่สั้นที่สุด</p>
+              <p class="answer-note">กบแต่ละตัวต้องเคลื่อนที่มากกว่าหนึ่งครั้งในคำตอบนี้ ลำดับการเคลื่อนที่อาจต่างกันได้ แต่ความยาวสั้นที่สุดยังคงเป็น 8 ภายใต้กติกาที่กำหนด</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-10" data-ex="ch2-10" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">10</span>
+              <p class="exercise-topic">BFS, DFS และ IDS บนต้นไม้ A–K</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จากต้นไม้ในภาพที่ 2.11 จงเขียนลำดับการขยายโหนดของ BFS, DFS และ IDS เมื่อโหนดเป้าหมายคือ K</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>กำหนดให้ต้นไม้มีโครงสร้างและลำดับลูกจากซ้ายไปขวาดังนี้:</p>
+              <div class="formula">A
+├─ B
+│  ├─ D
+│  │  ├─ H
+│  │  └─ I
+│  └─ E
+│     ├─ J
+│     └─ K  ← goal
+└─ C
+   ├─ F
+   └─ G</div>
+              <p><strong>BFS</strong> ใช้คิว FIFO ขยายตามระดับ:</p>
+              <div class="formula">A, B, C, D, E, F, G, H, I, J, K</div>
+              <p><strong>DFS</strong> ใช้สแตก LIFO และขยายลูกซ้ายสุดก่อน:</p>
+              <div class="formula">A, B, D, H, I, E, J, K</div>
+              <p><strong>IDS</strong> เรียก DLS ซ้ำโดยเพิ่มขีดจำกัดความลึกทีละหนึ่ง:</p>
+              <div class="formula">limit 0: A
+limit 1: A, B, C
+limit 2: A, B, D, E, C, F, G
+limit 3: A, B, D, H, I, E, J, K   ← พบเป้าหมาย</div>
+              <p>K อยู่ที่ระดับความลึก 3 ดังนั้น IDS ต้องวนซ้ำถึง limit 3 จึงพบเป้าหมาย ส่วน DFS พบ K หลังสำรวจเส้นทาง B–D–H–I แล้วย้อนกลับมาที่ E</p>
+              <p class="answer-note">หมายเหตุ: เอกสารบางฉบับอ้าง “ภาพที่ 2.11” แต่ต้นไม้ A–K ตรงกับภาพที่ 2.12 ในเนื้อหา ลำดับการขยายของ DFS ขึ้นกับลำดับการหยิบโหนดลูก ถ้าใช้ลำดับขวาไปซ้าย ผลลัพธ์จะต่างจากนี้</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-11" data-ex="ch2-11" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">11</span>
+              <p class="exercise-topic">BFS กับ IDS เมื่อ b = 10, d = 4</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงคำนวณจำนวนโหนดทั้งหมดที่ BFS และ IDS สร้างขึ้น เมื่อ b = 10 และ d = 4 และอภิปรายว่าเหตุใด IDS จึงไม่สิ้นเปลืองมากอย่างที่คาดคิด</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>สมมติว่าต้องการนับโหนดที่สร้างขึ้นจนถึงระดับความลึก d = 4, เป้าหมายอยู่ที่ระดับลึกที่สุด และนับโหนดรากด้วย</p>
+              <p><strong>BFS</strong> สร้างโหนดครบทุกระดับ 0 ถึง 4:</p>
+              <div class="formula">1 + 10 + 10² + 10³ + 10⁴
+= 1 + 10 + 100 + 1,000 + 10,000
+= 11,111 โหนด</div>
+              <p><strong>IDS</strong> สร้างซ้ำในแต่ละรอบ ระดับที่ตื้นกว่าจะถูกสร้างหลายครั้ง:</p>
+              <div class="formula">ระดับ 0 ถูกสร้าง 5 ครั้ง: 5 × 1      = 5
+ระดับ 1 ถูกสร้าง 4 ครั้ง: 4 × 10     = 40
+ระดับ 2 ถูกสร้าง 3 ครั้ง: 3 × 100    = 300
+ระดับ 3 ถูกสร้าง 2 ครั้ง: 2 × 1,000  = 2,000
+ระดับ 4 ถูกสร้าง 1 ครั้ง: 1 × 10,000 = 10,000
+รวม                                  = 12,345 โหนด</div>
+              <p>ค่าใช้จ่ายส่วนเกินคือ <code>12,345 − 11,111 = 1,234</code> โหนด หรือประมาณ <code>11.1%</code> ของ BFS</p>
+              <p><strong>เหตุใดจึงไม่สิ้นเปลืองมาก:</strong> เพราะโหนดส่วนใหญ่ที่ถูกสร้างซ้ำอยู่ในระดับตื้นซึ่งมีจำนวนน้อย เมื่อเทียบกับระดับล่างสุดที่มีจำนวนมาก การวนซ้ำหลายรอบจึงเพิ่มงานเพียงสัดส่วนเล็กน้อย เมื่อ b มาก ค่าใช้จ่ายส่วนเกินมีแนวโน้มเป็นปัจจัยประมาณ <code>b / (b − 1)</code> ไม่ใช่หลายเท่า</p>
+              <p>ข้อได้เปรียบสำคัญของ IDS คือใช้หน่วยความจำ <code>O(bd)</code> ขณะที่ BFS ใช้ <code>O(b^d)</code> เมื่อ b = 10 และ d = 4 หน่วยความจำของ BFS จึงใหญ่กว่ามาก แม้จำนวนโหนดที่สร้างจะใกล้เคียงกัน</p>
+              <p class="answer-note">จำนวนอาจต่างกันได้ตามการนับ เช่น ไม่นับโหนดราก หรือทดสอบเป้าหมายตอนสร้างโหนดแทนตอนขยาย ควรระบุสมมติฐานทุกครั้ง</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-12" data-ex="ch2-12" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">12</span>
+              <p class="exercise-topic">UCS จากมหาสารคามถึงสกลนคร</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จากกราฟในภาพที่ 2.2 จงใช้ UCS หาเส้นทางที่มีต้นทุนต่ำที่สุดจากมหาสารคามไปสกลนคร โดยแสดงชายขอบการค้นหาในแต่ละรอบ และเปรียบเทียบกับเส้นทางที่ BFS พบ</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>เส้นเชื่อมที่มีน้ำหนัก: MS–KK 75, MS–KS 70, MS–RE 70, KK–UT 115, KK–KS 120, KS–SN 85 และ UT–SN 150 หน่วยเป็นกิโลเมตร</p>
+              <p>UCS เลือกโหนดที่มี <code>g(n)</code> ต่ำที่สุดจากชายขอบ และทดสอบเป้าหมายเมื่อขยายโหนด:</p>
+              <div class="table-wrap">
+                <table class="table--compact">
+                  <thead>
+                    <tr><th scope="col">รอบ</th><th scope="col">โหนดที่ขยาย</th><th scope="col">g</th><th scope="col">โหนดใหม่ที่เพิ่ม</th><th scope="col">ชายขอบหลังขยาย</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1</td><td>MS</td><td>0</td><td>KK 75, KS 70, RE 70</td><td>KS 70, RE 70, KK 75</td></tr>
+                    <tr><td>2</td><td>KS</td><td>70</td><td>SN 155 (KK 190 และ MS 140 แพงกว่า จึงไม่เก็บ)</td><td>RE 70, KK 75, SN 155</td></tr>
+                    <tr><td>3</td><td>RE</td><td>70</td><td>ไม่มีเส้นทางใหม่ที่ถูกกว่า</td><td>KK 75, SN 155</td></tr>
+                    <tr><td>4</td><td>KK</td><td>75</td><td>UT 190 (MS 150 และ KS 195 แพงกว่า)</td><td>SN 155, UT 190</td></tr>
+                    <tr><td>5</td><td>SN</td><td>155</td><td>เป้าหมาย — หยุด</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>เส้นทางที่เหมาะสมที่สุด:</strong> <code>MS → KS → SN</code> มีต้นทุน <code>70 + 85 = 155</code></p>
+              <p><strong>เปรียบเทียบกับ BFS:</strong> BFS พบ <code>MS → KS → SN</code> เช่นกัน เพราะเป็นเส้นทางที่มีจำนวนเส้นเชื่อมน้อยที่สุดเพียง 2 เส้น แต่ BFS ไม่ได้ดูน้ำหนักเส้นเชื่อม จึงไม่รับประกันต้นทุนต่ำที่สุดในกราฟทั่วไป หากมีเส้นทาง 2 เส้นเชื่อมที่มีต้นทุน 500 กับเส้นทาง 3 เส้นเชื่อมที่มีต้นทุน 155 BFS อาจเลือกเส้นทางแรก ขณะที่ UCS จะเลือกเส้นทางที่ถูกกว่า</p>
+              <p class="answer-key">UCS เหมาะกับกราฟที่น้ำหนักไม่เท่ากัน เพราะขยายตามต้นทุนสะสม <code>g(n)</code> และหยุดเมื่อเป้าหมายถูกขยาย ไม่ใช่เมื่อถูกสร้าง</p>
+              <p class="answer-note">ลำดับของโหนดที่มี g เท่ากันอาจสลับได้ตามโครงสร้างข้อมูล แต่คำตอบที่มีต้นทุน 155 ยังคงเป็นคำตอบที่เหมาะสมที่สุด</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="exercise-card" id="ex-13" data-ex="ch2-13" data-chapter="2">
+          <div class="exercise-head">
+            <div class="exercise-heading">
+              <span class="exercise-num">13</span>
+              <p class="exercise-topic">Python: Water Jug ด้วย BFS และ IDS</p>
+            </div>
+            <label class="done-toggle"><input type="checkbox" data-done><span>ทำแล้ว</span></label>
+          </div>
+          <p class="exercise-question">จงเขียนโปรแกรมภาษา Python กำหนดปัญหา Water Jug ในรูปคลาสย่อยของ Problem แล้วใช้ BFS และ IDS หาคำตอบ พร้อมเปรียบเทียบจำนวนโหนดที่ขยาย</p>
+          <details class="answer">
+            <summary>ดูแนวคำตอบ</summary>
+            <div class="answer-body">
+              <p>โค้ดต่อไปนี้ใช้โครงเดียวกับบทที่ 2 โดยให้ <code>WaterJug</code> สืบทอดจาก <code>Problem</code> และกำหนดเฉพาะ <code>actions</code>, <code>result</code> และ <code>is_goal</code></p>
+              <div class="code-block">
+                <div class="code-head"><span>water_jug.py</span><button class="copy-btn" type="button">คัดลอก</button></div>
+                <pre><code data-lang="python">from collections import deque
+
+class Problem:
+    def __init__(self, initial, goal=None):
+        self.initial = initial
+        self.goal = goal
+
+    def actions(self, state):
+        raise NotImplementedError
+
+    def result(self, state, action):
+        raise NotImplementedError
+
+    def is_goal(self, state):
+        return state == self.goal
+
+    def action_cost(self, s, a, s1):
+        return 1
+
+
+class Node:
+    def __init__(self, state, parent=None, action=None, path_cost=0):
+        self.state = state
+        self.parent = parent
+        self.action = action
+        self.path_cost = path_cost
+        self.depth = 0 if parent is None else parent.depth + 1
+
+
+def expand(problem, node):
+    for a in problem.actions(node.state):
+        s1 = problem.result(node.state, a)
+        yield Node(s1, node, a,
+                   node.path_cost + problem.action_cost(node.state, a, s1))
+
+
+def solution(node):
+    actions = []
+    while node.parent is not None:
+        actions.append(node.action)
+        node = node.parent
+    return actions[::-1]
+
+
+class WaterJug(Problem):
+    def __init__(self, cap_a=4, cap_b=3):
+        super().__init__((0, 0))
+        self.cap_a = cap_a
+        self.cap_b = cap_b
+
+    def is_goal(self, state):
+        return state[0] == 2 or state[1] == 2
+
+    def actions(self, state):
+        a, b = state
+        acts = []
+        if a &lt; self.cap_a: acts.append("FillA")
+        if b &lt; self.cap_b: acts.append("FillB")
+        if a &gt; 0: acts.append("EmptyA")
+        if b &gt; 0: acts.append("EmptyB")
+        if a &gt; 0 and b &lt; self.cap_b: acts.append("PourAB")
+        if b &gt; 0 and a &lt; self.cap_a: acts.append("PourBA")
+        return acts
+
+    def result(self, state, action):
+        a, b = state
+        if action == "FillA": return (self.cap_a, b)
+        if action == "FillB": return (a, self.cap_b)
+        if action == "EmptyA": return (0, b)
+        if action == "EmptyB": return (a, 0)
+        if action == "PourAB":
+            t = min(a, self.cap_b - b)
+            return (a - t, b + t)
+        if action == "PourBA":
+            t = min(b, self.cap_a - a)
+            return (a + t, b - t)
+
+
+def bfs(problem):
+    node = Node(problem.initial)
+    if problem.is_goal(node.state):
+        return node, 0
+    frontier = deque([node])
+    reached = {node.state}
+    expanded = 0
+    while frontier:
+        node = frontier.popleft()
+        expanded += 1
+        for child in expand(problem, node):
+            if problem.is_goal(child.state):
+                return child, expanded
+            if child.state not in reached:
+                reached.add(child.state)
+                frontier.append(child)
+    return None, expanded
+
+
+def depth_limited(problem, limit):
+    frontier = [(Node(problem.initial), {problem.initial})]
+    expanded = 0
+    cutoff = False
+    while frontier:
+        node, path = frontier.pop()
+        expanded += 1
+        if problem.is_goal(node.state):
+            return node, expanded, False
+        if node.depth &gt;= limit:
+            cutoff = True
+            continue
+        children = []
+        for child in expand(problem, node):
+            if child.state not in path:
+                children.append((child, path | {child.state}))
+        frontier.extend(reversed(children))
+    return None, expanded, cutoff
+
+
+def ids(problem, max_depth=20):
+    total = 0
+    for limit in range(max_depth + 1):
+        node, expanded, cutoff = depth_limited(problem, limit)
+        total += expanded
+        if node is not None:
+            return node, total
+        if not cutoff:
+            break
+    return None, total
+
+
+if __name__ == "__main__":
+    p = WaterJug()
+    node, n = bfs(p)
+    print("BFS", solution(node), node.path_cost, n)
+    node, n = ids(p)
+    print("IDS", solution(node), node.path_cost, n)</code></pre>
+              </div>
+              <p><strong>ผลลัพธ์:</strong></p>
+              <div class="formula">BFS ['FillB', 'PourBA', 'FillB', 'PourBA'] 4 8
+IDS ['FillB', 'PourBA', 'FillB', 'PourBA'] 4 49</div>
+              <p>ทั้งสองอัลกอริทึมพบคำตอบความยาว 4 การกระทำเหมือนกัน แต่ BFS ขยาย 8 โหนด ขณะที่ IDS ขยาย 49 โหนด เนื่องจากการวนซ้ำตั้งแต่ระดับ 0 ถึง 4 ทำให้โหนดระดับบนถูกสร้างซ้ำ อย่างไรก็ตาม IDS ใช้หน่วยความจำน้อยกว่า BFS มาก เพราะเก็บเฉพาะเส้นทางปัจจุบันและโหนดที่ยังไม่ขยาย</p>
+              <p class="answer-note">การนับ: BFS ในโค้ดนี้ตรวจเป้าหมายตอนสร้างโหนด จึงหยุดก่อนขยายโหนดเป้าหมาย (8 โหนดที่ขยาย) ส่วน IDS ตรวจเมื่อหยิบโหนดออกจากสแตก จึงนับโหนดเป้าหมายในรอบสุดท้ายด้วย (49 โหนด) จำนวนโหนดยังขึ้นกับลำดับการกระทำและการนับโหนดรากด้วย หากเปลี่ยนลำดับเป็น FillA ก่อน ตัวเลขอาจเปลี่ยน แต่คำตอบที่สั้นที่สุดยังคงเป็น 4 การกระทำ</p>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <div class="exercise-nav">
+        <a class="btn btn--ghost" href="exercises.html">← กลับหน้าชุดแบบฝึกหัด</a>
+        <a class="btn btn--accent" href="chapter2.html">อ่านบทที่ 2 อีกครั้ง →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" fill="#102a2a"/>
+            <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+            <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+            <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-code">AI 1204307</span>
+            <span class="brand-name">ปัญญาประดิษฐ์</span>
+          </span>
+        </a>
+        <p class="footer-about">สรุปเนื้อหาวิชา 1204307 ปัญญาประดิษฐ์ บทที่ 1–2 สำหรับการทบทวนและการฝึกฝน<br>แนวคำตอบเป็นข้อเสนอแนะเพื่อการตรวจทาน ไม่ใช่คำตอบเดียวที่ถูกต้อง</p>
+      </div>
+      <div>
+        <h2 class="footer-title">ไปต่อ</h2>
+        <ul class="footer-links">
+          <li><a href="chapter1.html">บทที่ 1 · พื้นฐาน AI</a></li>
+          <li><a href="chapter2.html">บทที่ 2 · การค้นหา</a></li>
+          <li><a href="exercises.html">แบบฝึกหัดทั้งหมด</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">หมายเหตุ</h2>
+        <p class="footer-note">เนื้อหาสรุปจากเอกสารประกอบการสอน 1204307 บทที่ 1–2 · ตัวเลขและระยะทางในตัวอย่างบางส่วนเป็นค่าสมมติเพื่อการสอน</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>จัดทำเพื่อการเรียนรู้ · 1204307 Artificial Intelligence</p>
+      <p class="footer-mark">EX.02 / 13</p>
+    </div>
+  </footer>
+
+  <script src="assets/site.js?v=2" defer></script>
+</body>
+</html>

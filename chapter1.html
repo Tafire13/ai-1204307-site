@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บทที่ 1 · พื้นฐานปัญญาประดิษฐ์ | AI 1204307</title>
+  <meta name="description" content="สรุปบทที่ 1 พื้นฐานปัญญาประดิษฐ์ ความหมาย ประวัติ ห้ายุค นิยามสี่แนวทาง Turing Test ตัวแทนอัจฉริยะ PEAS จริยธรรม และนโยบาย GenAI">
+  <meta name="theme-color" content="#102a2a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#102a2a"/>
+          <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+          <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+          <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+          <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-code">AI 1204307</span>
+          <span class="brand-name">ปัญญาประดิษฐ์</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>เมนู</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+        <a href="index.html">ภาพรวม</a>
+        <a href="chapter1.html" class="is-active" aria-current="page">บทที่ 1</a>
+        <a href="chapter2.html">บทที่ 2</a>
+        <a href="exercises.html">แบบฝึกหัด</a>
+      </nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" data-chapter="01">
+      <div class="wrap page-hero__grid">
+        <div>
+          <nav class="breadcrumb" aria-label="เส้นทางนำทาง">
+            <a href="index.html">ภาพรวม</a><span aria-hidden="true">/</span><span>บทที่ 1</span>
+          </nav>
+          <span class="chapter-label">บทที่ 01 · 1204307</span>
+          <h1>พื้นฐานปัญญาประดิษฐ์</h1>
+          <p class="page-hero__en">Fundamentals of Artificial Intelligence</p>
+          <p class="page-hero__lede">ทำความเข้าใจว่า AI คืออะไร ถูกนิยามอย่างไรในสี่แนวทาง ผ่านพัฒนาการห้ายุค ไปจนถึงตัวแทนอัจฉริยะ การทดสอบทางปัญญา และประเด็นจริยธรรมที่ต้องคิดควบคู่กับเทคโนโลยี</p>
+
+          <dl class="page-meta">
+            <div><dt>หัวข้อ</dt><dd>10 หัวข้อ</dd></div>
+            <div><dt>แบบฝึกหัด</dt><dd>12 ข้อ</dd></div>
+            <div><dt>เวลาอ่าน</dt><dd>ประมาณ 40 นาที</dd></div>
+          </dl>
+
+          <div class="page-hero__actions">
+            <a class="btn btn--primary" href="#what-is-ai">เริ่มอ่าน</a>
+            <a class="btn btn--ghost" href="exercises-chapter1.html">ไปที่แบบฝึกหัดบทที่ 1</a>
+          </div>
+        </div>
+
+        <div class="page-hero__visual">
+          <span class="field-stamp" aria-hidden="true">FIELD NOTES<br>AI · 1204307</span>
+          <div class="era-strata" role="img" aria-label="ห้ายุคของปัญญาประดิษฐ์ ตั้งแต่ Symbolic AI ถึง AI Agents">
+            <div class="era-stratum">
+              <span class="era-stratum__year">1950–1980s</span>
+              <span class="era-stratum__name">Symbolic AI<span>กฎ ตรรกะ และระบบผู้เชี่ยวชาญ</span></span>
+            </div>
+            <div class="era-stratum">
+              <span class="era-stratum__year">1990–2000s</span>
+              <span class="era-stratum__name">Machine Learning<span>เรียนรู้รูปแบบจากข้อมูล</span></span>
+            </div>
+            <div class="era-stratum">
+              <span class="era-stratum__year">2012–2017</span>
+              <span class="era-stratum__name">Deep Learning<span>โครงข่ายประสาทหลายชั้น</span></span>
+            </div>
+            <div class="era-stratum">
+              <span class="era-stratum__year">2017–ปัจจุบัน</span>
+              <span class="era-stratum__name">Foundation Models / LLM<span>Transformer และการฝึกล่วงหน้า</span></span>
+            </div>
+            <div class="era-stratum">
+              <span class="era-stratum__year">2023–ปัจจุบัน</span>
+              <span class="era-stratum__name">AI Agents<span>LLM + เครื่องมือ + ความจำ</span></span>
+            </div>
+          </div>
+          <div class="era-strata__caption">
+            <span>ห้ายุคของ AI</span>
+            <span>แต่ละยุคแก้ข้อจำกัดของยุคก่อน</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap chapter-shell">
+      <aside class="toc" aria-label="สารบัญบทที่ 1">
+        <p class="toc-title">ในบทนี้</p>
+        <nav>
+          <a href="#what-is-ai"><span class="toc-num">01</span><span>ปัญญาประดิษฐ์คืออะไร</span></a>
+          <a href="#history"><span class="toc-num">02</span><span>ประวัติและวิวัฒนาการ</span></a>
+          <a href="#eras"><span class="toc-num">03</span><span>ห้ายุคของ AI</span></a>
+          <a href="#definitions"><span class="toc-num">04</span><span>นิยาม AI สี่แนวทาง</span></a>
+          <a href="#capabilities"><span class="toc-num">05</span><span>ความสามารถหลัก</span></a>
+          <a href="#intelligence-tests"><span class="toc-num">06</span><span>การทดสอบทางปัญญา</span></a>
+          <a href="#agents"><span class="toc-num">07</span><span>ตัวแทนอัจฉริยะ</span></a>
+          <a href="#today"><span class="toc-num">08</span><span>AI ในปัจจุบัน</span></a>
+          <a href="#ethics"><span class="toc-num">09</span><span>จริยธรรมและการกำกับดูแล</span></a>
+          <a href="#summary"><span class="toc-num">10</span><span>สรุปและนโยบาย GenAI</span></a>
+        </nav>
+        <a class="toc-back" href="index.html">← กลับหน้าภาพรวม</a>
+      </aside>
+
+      <article>
+        <details class="mobile-toc">
+          <summary>สารบัญบทที่ 1 · 10 หัวข้อ</summary>
+          <nav aria-label="สารบัญบทที่ 1 (มือถือ)">
+            <a href="#what-is-ai">01 · ปัญญาประดิษฐ์คืออะไร</a>
+            <a href="#history">02 · ประวัติและวิวัฒนาการ</a>
+            <a href="#eras">03 · ห้ายุคของ AI</a>
+            <a href="#definitions">04 · นิยาม AI สี่แนวทาง</a>
+            <a href="#capabilities">05 · ความสามารถหลัก</a>
+            <a href="#intelligence-tests">06 · การทดสอบทางปัญญา</a>
+            <a href="#agents">07 · ตัวแทนอัจฉริยะ</a>
+            <a href="#today">08 · AI ในปัจจุบัน</a>
+            <a href="#ethics">09 · จริยธรรมและการกำกับดูแล</a>
+            <a href="#summary">10 · สรุปและนโยบาย GenAI</a>
+          </nav>
+        </details>
+
+        <section class="chapter-section" id="what-is-ai">
+          <div class="section-head">
+            <span class="section-num">01</span>
+            <h2>ปัญญาประดิษฐ์คืออะไร <a class="anchor" href="#what-is-ai" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p class="lead">ปัญญาประดิษฐ์ (Artificial Intelligence: AI) คือสาขาของวิทยาการคอมพิวเตอร์ที่มุ่งสร้างเครื่องจักรหรือระบบให้แสดงพฤติกรรมที่เรามองว่า “ฉลาด” ได้ เช่น การรับรู้ การให้เหตุผล การเรียนรู้ การเข้าใจภาษา และการแก้ปัญหา</p>
+
+            <p>คำว่า <strong>Artificial</strong> หมายถึงสิ่งที่มนุษย์สร้างขึ้น (man-made) ส่วน <strong>Intelligence</strong> หมายถึงพลังความคิด (thinking power) เมื่อรวมกัน AI จึงหมายถึง <strong>“พลังความคิดที่มนุษย์สร้างขึ้น”</strong> ไม่ใช่สิ่งมีชีวิตที่คิดเอง แต่เป็นระบบที่ถูกออกแบบให้รับข้อมูล ตีความ และเลือกการกระทำเพื่อบรรลุเป้าหมาย</p>
+
+            <div class="pullquote">
+              <p>AI ไม่ได้หมายถึงเครื่องจักรที่ “รู้ตัว” หากแต่เป็นระบบที่แสดงความสามารถซึ่งเราใช้เป็นเกณฑ์ตัดสินความฉลาดของมนุษย์</p>
+              <cite>แนวคิดหลักของบทที่ 1</cite>
+            </div>
+
+            <p>ปัจจุบัน AI ครอบคลุมงานหลายประเภท ตั้งแต่การรู้จำเสียงและภาพ การแปลภาษา การวินิจฉัยโรค การพิสูจน์ทฤษฎีบท ไปจนถึงการขับรถยนต์และการสร้างเนื้อหาใหม่ จึงเป็นสาขาที่เชื่อมโยงคณิตศาสตร์ สถิติ วิศวกรรม และวิทยาศาสตร์การรู้คิด (Cognitive Science) เข้าด้วยกัน</p>
+
+            <div class="def-grid def-grid--3">
+              <div class="def-card">
+                <span class="def-card__label">AI</span>
+                <h3>ปัญญาประดิษฐ์</h3>
+                <p>ระบบที่แสดงพฤติกรรมอัจฉริยะ เช่น รับรู้ ให้เหตุผล เรียนรู้ และตัดสินใจ เป็นกรอบกว้างที่สุด</p>
+              </div>
+              <div class="def-card">
+                <span class="def-card__label">ML</span>
+                <h3>Machine Learning</h3>
+                <p>สาขาย่อยที่ให้ระบบเรียนรู้รูปแบบจากข้อมูลแทนการเขียนกฎทุกข้อด้วยมือ</p>
+              </div>
+              <div class="def-card">
+                <span class="def-card__label">DL</span>
+                <h3>Deep Learning</h3>
+                <p>การเรียนรู้ของเครื่องด้วยโครงข่ายประสาทหลายชั้น ซึ่งเรียนรู้การแทนข้อมูลได้เองจากข้อมูลดิบ</p>
+              </div>
+            </div>
+
+            <div class="note note--tip">
+              <span class="note-label">จำให้แม่น</span>
+              <p>ความสัมพันธ์เชิงขอบเขตคือ <strong>AI ⊃ Machine Learning ⊃ Deep Learning</strong> — ทุกโมเดล Deep Learning เป็น Machine Learning และเป็น AI แต่ไม่ใช่ทุก AI ที่เรียนรู้จากข้อมูล</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="history">
+          <div class="section-head">
+            <span class="section-num">02</span>
+            <h2>ประวัติและวิวัฒนาการ <a class="anchor" href="#history" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>ประวัติของ AI ไม่ใช่เส้นตรงที่เติบโตตลอดเวลา แต่เป็นวัฏจักรของความหวัง การลงทุน และช่วง “ฤดูหนาวของ AI” ที่ความคาดหวังสูงกว่าความสามารถจริง การเข้าใจวัฏจักรนี้ช่วยให้เราไม่ตื่นเต้นเกินจริงกับเทคโนโลยีใหม่</p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item timeline-item--milestone">
+              <span class="timeline-year">1943</span>
+              <h3>แบบจำลองเซลล์ประสาทเทียม</h3>
+              <p>Warren McCulloch และ Walter Pitts เสนอแบบจำลองเซลล์ประสาทเทียมสองระดับ เป็นรากฐานของโครงข่ายประสาทเทียม (ANN)</p>
+            </div>
+            <div class="timeline-item timeline-item--milestone">
+              <span class="timeline-year">1950</span>
+              <h3>เกมเลียนแบบของทัวริง</h3>
+              <p>Alan Turing เสนอบทความ “Computing Machinery and Intelligence” และการทดสอบที่ต่อมาถูกเรียกว่า Turing Test</p>
+            </div>
+            <div class="timeline-item timeline-item--milestone">
+              <span class="timeline-year">1956</span>
+              <h3>กำเนิดคำว่า “Artificial Intelligence”</h3>
+              <p>การประชุมที่ Dartmouth College โดย John McCarthy เป็นครั้งแรกที่ AI ถูกบัญญัติเป็นสาขาวิชาการ</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">1957–1969</span>
+              <h3>ยุคเริ่มต้นของโครงข่ายประสาทและแชตบอต</h3>
+              <p>Marvin Minsky และ Dean Edmonds สร้าง SNARC ส่วน Joseph Weizenbaum สร้าง ELIZA (1966) แชตบอตแรกที่จำลองนักจิตบำบัด</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">1969–1979</span>
+              <h3>ข้อจำกัดของ Perceptrons</h3>
+              <p>หนังสือ <em>Perceptrons</em> ของ Minsky และ Papert ชี้ข้อจำกัดของโครงข่ายประสาทยุคแรก ทำให้การวิจัยชะงักลงชั่วคราว</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">1970s–1980s</span>
+              <h3>ระบบผู้เชี่ยวชาญ</h3>
+              <p>โครงการ Heuristic Programming Project (HPP) ที่ Stanford และระบบ MYCIN สำหรับวินิจฉัยโรคติดเชื้อ ทำให้ระบบผู้เชี่ยวชาญเป็นที่นิยม</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">1980</span>
+              <h3>การกลับมาของโครงข่ายประสาท</h3>
+              <p>David Rumelhart และ John Hopfield เผยแพร่งานเกี่ยวกับ Backpropagation และ Hopfield Network แสดงว่าคอมพิวเตอร์เรียนรู้จากประสบการณ์ได้</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">1987–1997</span>
+              <h3>ฤดูหนาวของ AI ครั้งที่สอง</h3>
+              <p>ฟองสบู่เทคโนโลยีแตก การลงทุนลดลง งานวิจัยขาดความต่อเนื่อง และระบบส่วนใหญ่ใช้ได้เฉพาะโดเมนแคบ ๆ</p>
+            </div>
+            <div class="timeline-item timeline-item--milestone">
+              <span class="timeline-year">1997–2006</span>
+              <h3>Deep Blue และความน่าจะเป็น</h3>
+              <p>IBM Deep Blue เอาชนะ Garry Kasparov แชมป์หมากรุกโลก และ Judea Pearl รวมความน่าจะเป็นกับทฤษฎีการตัดสินใจใน AI</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2007–2018</span>
+              <h3>คลาวด์และ Deep Learning</h3>
+              <p>พลังประมวลผลบนคลาวด์ ข้อมูลขนาดใหญ่ และ GPU ทำให้ Deep Learning เติบโต AlexNet ชนะ ImageNet (2012) และ AlphaZero เรียนรู้เกมด้วยตนเอง</p>
+            </div>
+            <div class="timeline-item timeline-item--milestone">
+              <span class="timeline-year">2022–ปัจจุบัน</span>
+              <h3>ยุคของ LLM และ AI Agents</h3>
+              <p>ChatGPT ทำให้การสนทนากับ AI เป็นเรื่องแพร่หลาย ตามด้วย Copilot และ Gemini ก่อนเข้าสู่ยุค Agentic AI ที่ระบบลงมือทำงานหลายขั้นตอนแทนมนุษย์</p>
+            </div>
+          </div>
+
+          <div class="note">
+            <span class="note-label">ข้อสังเกต</span>
+            <p>ความก้าวหน้าแต่ละครั้งมักเกิดจากปัจจัยสามอย่างพร้อมกัน คือ <strong>ข้อมูล</strong> ที่มากขึ้น <strong>พลังประมวลผล</strong> ที่สูงขึ้น และ<strong>อัลกอริทึม</strong>ที่ดีขึ้น ไม่ใช่ปัจจัยใดปัจจัยเดียว</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="eras">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <h2>ห้ายุคของ AI <a class="anchor" href="#eras" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>วิวัฒนาการของ AI แบ่งเป็นห้ายุคตามแนวคิดหลักที่ใช้สร้างความฉลาด แต่ละยุคเกิดขึ้นเพื่อแก้ข้อจำกัดของยุคก่อนหน้า จึงไม่ใช่การแทนที่กันทั้งหมด แต่เป็นการสะสมเครื่องมือและวิธีคิด</p>
+          </div>
+
+          <div class="era-track">
+            <div class="era-card">
+              <div class="era-card__top">
+                <span class="era-card__num">01</span>
+                <span class="era-card__years">1950–1980s</span>
+              </div>
+              <h3>Symbolic AI</h3>
+              <p>เขียนความรู้เป็นกฎและตรรกะ แล้วใช้การค้นหาและการอนุมานแก้ปัญหา</p>
+              <p class="era-card__limit">ข้อจำกัด: เก็บความรู้ด้วยมือแพง และไม่ปรับตัวเมื่อมีข้อมูลใหม่</p>
+            </div>
+            <div class="era-card">
+              <div class="era-card__top">
+                <span class="era-card__num">02</span>
+                <span class="era-card__years">1990–2000s</span>
+              </div>
+              <h3>Machine Learning</h3>
+              <p>ให้ระบบเรียนรู้รูปแบบจากข้อมูลด้วยวิธีเชิงสถิติและความน่าจะเป็น</p>
+              <p class="era-card__limit">ข้อจำกัด: ยังต้องออกแบบคุณลักษณะ (Feature Engineering) ด้วยมือ</p>
+            </div>
+            <div class="era-card">
+              <div class="era-card__top">
+                <span class="era-card__num">03</span>
+                <span class="era-card__years">2012–2017</span>
+              </div>
+              <h3>Deep Learning</h3>
+              <p>โครงข่ายประสาทหลายชั้นเรียนรู้การแทนข้อมูลได้เองจากข้อมูลดิบ</p>
+              <p class="era-card__limit">ข้อจำกัด: ต้องใช้ข้อมูลมีป้ายจำนวนมาก และโมเดลมักเก่งงานเดียว</p>
+            </div>
+            <div class="era-card era-card--current">
+              <div class="era-card__top">
+                <span class="era-card__num">04</span>
+                <span class="era-card__years">2017–ปัจจุบัน</span>
+              </div>
+              <h3>Foundation Models / LLM</h3>
+              <p>ฝึกโมเดลขนาดใหญ่ล่วงหน้าด้วย Transformer แล้วปรับใช้กับงานหลากหลายผ่าน prompting</p>
+              <p class="era-card__limit">ข้อจำกัด: ภาพหลอน อคติจากข้อมูลฝึก และต้นทุนการฝึก/ใช้งานสูง</p>
+            </div>
+            <div class="era-card">
+              <div class="era-card__top">
+                <span class="era-card__num">05</span>
+                <span class="era-card__years">2023–ปัจจุบัน</span>
+              </div>
+              <h3>AI Agents</h3>
+              <p>ใช้ LLM เป็นแกนให้เหตุผล ต่อกับเครื่องมือ ความจำ และวงจรวางแผน–ลงมือ–ตรวจสอบ</p>
+              <p class="era-card__limit">ข้อจำกัด: ข้อผิดพลาดสะสม ความปลอดภัย และความรับผิดชอบเมื่อกระทำแทนมนุษย์</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <p>ตัวอย่างที่เห็นการเปลี่ยนยุคได้ชัดคือแชตบอต: ELIZA ใช้การจับรูปแบบข้อความ (Simple Reflex) → Siri/Alexa จำแนกเจตนาและเรียกบริการ (Goal-based) → ChatGPT ใช้ Transformer และข้อมูลขนาดใหญ่ (Learning-based) → ผู้ช่วยที่ใช้ LLM ร่วมกับเครื่องมือและความจำ (Goal-based + Learning Agent)</p>
+          </div>
+
+          <div class="note note--warn">
+            <span class="note-label">อย่าสับสน</span>
+            <p>“ยุค” ในที่นี้เป็นภาพรวมเชิงแนวคิด ไม่ใช่ปีที่เทคโนโลยีเก่าหายไปทั้งหมด ระบบ Symbolic AI ยังถูกใช้ในระบบกฎทางธุรกิจ และ Machine Learning แบบดั้งเดิมยังมีประสิทธิภาพในงานตารางข้อมูลขนาดเล็ก</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="definitions">
+          <div class="section-head">
+            <span class="section-num">04</span>
+            <h2>นิยาม AI สี่แนวทาง <a class="anchor" href="#definitions" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>Russell และ Norvig (2022) จัดนิยามของ AI เป็นสองแกน คือ <strong>คิด/กระทำ</strong> กับ <strong>เหมือนมนุษย์/มีเหตุผล</strong> ทำให้ได้สี่แนวทาง ซึ่งแตกต่างกันที่คำถามว่า “อะไรคือหลักฐานว่าปัญญาประดิษฐ์ทำงานได้”</p>
+          </div>
+
+          <div class="matrix" role="table" aria-label="นิยาม AI สี่แนวทางของ Russell และ Norvig">
+            <div class="matrix__corner" role="presentation"></div>
+            <div class="matrix__axis" role="columnheader">เหมือนมนุษย์<br>(Human)</div>
+            <div class="matrix__axis" role="columnheader">มีเหตุผล<br>(Rational)</div>
+
+            <div class="matrix__axis matrix__axis--vertical" role="rowheader">คิด<br>(Think)</div>
+            <div class="matrix__cell" role="cell">
+              <span class="cell-axis">คิดเหมือนมนุษย์</span>
+              <h3>Thinking humanly</h3>
+              <span class="matrix-en">Cognitive modeling</span>
+              <p>สร้างแบบจำลองคอมพิวเตอร์ที่สะท้อนกลไกการคิดของมนุษย์ ต้องรู้ว่ามนุษย์คิดอย่างไรผ่านการทบทวนตนเอง การทดลองทางจิตวิทยา และการสังเกตสมอง</p>
+            </div>
+            <div class="matrix__cell" role="cell">
+              <span class="cell-axis">คิดอย่างมีเหตุผล</span>
+              <h3>Thinking rationally</h3>
+              <span class="matrix-en">Laws of thought</span>
+              <p>ใช้ตรรกะและกฎแห่งความคิด เช่น ตรรกบทของอริสโตเติล เพื่อให้ได้ข้อสรุปที่ถูกต้อง ต่อมาจึงเพิ่มความน่าจะเป็นเพื่อรับมือความไม่แน่นอน</p>
+            </div>
+
+            <div class="matrix__axis matrix__axis--vertical" role="rowheader">กระทำ<br>(Act)</div>
+            <div class="matrix__cell" role="cell">
+              <span class="cell-axis">กระทำเหมือนมนุษย์</span>
+              <h3>Acting humanly</h3>
+              <span class="matrix-en">Turing Test</span>
+              <p>ตัดสินจากพฤติกรรมภายนอก หากผู้ซักถามแยกไม่ออกว่าตอบมาจากมนุษย์หรือเครื่อง ถือว่าผ่านการทดสอบ ต้องมี NLP, Knowledge Representation, Automated Reasoning และ Machine Learning</p>
+            </div>
+            <div class="matrix__cell matrix__cell--current" role="cell">
+              <span class="cell-axis">กระทำอย่างมีเหตุผล</span>
+              <h3>Acting rationally</h3>
+              <span class="matrix-en">Rational agent</span>
+              <p>มุ่งที่ตัวแทนที่เลือกการกระทำซึ่งคาดว่าจะให้ผลลัพธ์ดีที่สุดตามตัววัดสมรรถนะ เป็นกรอบหลักที่ใช้ใน AI ปัจจุบัน เพราะนิยามทางคณิตศาสตร์ได้และครอบคลุมหลายกลไก</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <p>ทั้งสี่แนวทางไม่ได้ขัดกัน แต่ตอบคำถามต่างกัน: <strong>Thinking humanly</strong> สนใจว่ากลไกภายในเหมือนมนุษย์หรือไม่, <strong>Thinking rationally</strong> สนใจความถูกต้องของเหตุผล, <strong>Acting humanly</strong> สนใจพฤติกรรมที่สังเกตได้ และ <strong>Acting rationally</strong> สนใจคุณภาพของการตัดสินใจภายใต้ข้อจำกัด</p>
+            <p>ในทางปฏิบัติ กรอบ <strong>Rational Agent</strong> ได้รับความนิยมมากที่สุด เพราะไม่บังคับว่าระบบต้องคิดเหมือนมนุษย์ และยอมรับวิธีที่หลากหลายตั้งแต่กฎง่าย ๆ ไปจนถึงการเรียนรู้เชิงลึก ขอเพียงเลือกการกระทำที่สมเหตุสมผลที่สุดจากข้อมูลที่มี</p>
+          </div>
+
+          <div class="note">
+            <span class="note-label">ความมีเหตุผล ≠ ความรอบรู้</span>
+            <p>ตัวแทนที่มีเหตุผลไม่ได้รู้ทุกอย่าง (omniscience) และอาจตัดสินใจผิดได้เมื่อข้อมูลไม่ครบ สิ่งที่ต้องการคือการเลือกการกระทำที่ดีที่สุดเท่าที่หลักฐานและความรู้ปัจจุบันเอื้ออำนวย</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="capabilities">
+          <div class="section-head">
+            <span class="section-num">05</span>
+            <h2>ความสามารถหลักของระบบ AI <a class="anchor" href="#capabilities" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>ความฉลาดไม่ได้เกิดจากความสามารถเดียว แต่เป็นการทำงานร่วมกันของความสามารถหลายด้าน ตารางต่อไปนี้สรุปความหมาย เทคนิคที่เกี่ยวข้อง และตัวอย่างการใช้งานของแต่ละด้าน</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>ตารางสรุปความสามารถหลักของระบบปัญญาประดิษฐ์</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ความสามารถ</th>
+                  <th scope="col">ความหมาย</th>
+                  <th scope="col">เทคนิคที่เกี่ยวข้อง</th>
+                  <th scope="col">ตัวอย่าง</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">การรับรู้<br><small>Perception</small></th>
+                  <td>รับข้อมูลจากเซนเซอร์ แล้วตีความและจัดระเบียบให้มีความหมาย</td>
+                  <td>คอมพิวเตอร์วิทัศน์ การรู้จำเสียง CNN</td>
+                  <td>ปลดล็อกด้วยใบหน้า วิเคราะห์ภาพทางการแพทย์</td>
+                </tr>
+                <tr>
+                  <th scope="row">การให้เหตุผล<br><small>Reasoning</small></th>
+                  <td>อนุมานข้อสรุปจากความรู้หรือหลักฐาน ทั้งแบบแน่นอนและความน่าจะเป็น</td>
+                  <td>ตรรกศาสตร์ ระบบผู้เชี่ยวชาญ Reasoning Models</td>
+                  <td>วินิจฉัยโรค พิสูจน์ทฤษฎีบท</td>
+                </tr>
+                <tr>
+                  <th scope="row">การเรียนรู้<br><small>Learning</small></th>
+                  <td>ปรับปรุงสมรรถนะจากข้อมูลหรือประสบการณ์</td>
+                  <td>การเรียนรู้แบบมีผู้สอน ไม่มีผู้สอน เสริมกำลัง และกำกับตนเอง</td>
+                  <td>กรองสแปม ระบบแนะนำ AlphaGo</td>
+                </tr>
+                <tr>
+                  <th scope="row">การแก้ปัญหา<br><small>Problem Solving</small></th>
+                  <td>เลือกลำดับการกระทำเพื่อบรรลุเป้าหมายภายใต้ข้อจำกัดและความไม่แน่นอน</td>
+                  <td>การค้นหา การวางแผน การหาค่าเหมาะที่สุด</td>
+                  <td>วางแผนเส้นทาง จัดตารางงาน</td>
+                </tr>
+                <tr>
+                  <th scope="row">ความฉลาดทางภาษา<br><small>Linguistic Intelligence</small></th>
+                  <td>เข้าใจ พูด และเขียนภาษามนุษย์</td>
+                  <td>NLP โมเดลภาษาขนาดใหญ่</td>
+                  <td>แปลภาษา แชตบอต ผู้ช่วยเขียนโปรแกรม</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note note--tip">
+            <span class="note-label">เชื่อมโยง</span>
+            <p>เมื่อนำความสามารถเหล่านี้มารวมกัน ระบบเดียวจึงรับภาพและเสียง ตีความคำสั่ง วางแผน และลงมือทำได้ เช่น หุ่นยนต์ช่วยพยาบาลหรือผู้ช่วยส่วนตัวที่จัดการนัดหมายแทนผู้ใช้</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="intelligence-tests">
+          <div class="section-head">
+            <span class="section-num">06</span>
+            <h2>การทดสอบทางปัญญา <a class="anchor" href="#intelligence-tests" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <h3>6.1 Turing Test</h3>
+            <p>Alan Turing (1950) เสนอ “เกมเลียนแบบ” (Imitation Game) เพื่อถามว่าเครื่องจักรสามารถคิดได้หรือไม่ โดยมีผู้เล่นสามบทบาท: ผู้ซักถาม C ซึ่งเป็นมนุษย์, ผู้ตอบ B ซึ่งเป็นมนุษย์ และระบบคอมพิวเตอร์ A ผู้ซักถามถูกแยกอยู่ในอีกห้องและถามผ่านข้อความโดยไม่รู้ว่าคำตอบมาจากใคร หากแยกไม่ออกว่าระบบใดเป็นมนุษย์ ระบบนั้นถือว่าผ่านการทดสอบ</p>
+          </div>
+
+          <div class="turing-diagram" role="img" aria-label="แผนภาพการทดสอบของทัวริง ผู้ซักถาม C แยกห้องกับผู้ตอบ A และ B">
+            <div class="turing-room turing-room--judge">
+              <strong>C</strong>
+              <span>ผู้ซักถาม (มนุษย์)</span>
+            </div>
+            <div class="turing-rooms">
+              <div class="turing-room">
+                <strong>A</strong>
+                <span>ระบบคอมพิวเตอร์</span>
+              </div>
+              <div class="turing-room">
+                <strong>B</strong>
+                <span>มนุษย์</span>
+              </div>
+            </div>
+            <p class="turing-caption">C ถามคำถามผ่านข้อความ หากแยก A กับ B ไม่ออก ถือว่า A ผ่านการทดสอบ</p>
+          </div>
+
+          <div class="prose">
+            <p>เพื่อให้ผ่านการทดสอบ ระบบต้องมีความสามารถอย่างน้อยสี่ด้าน ได้แก่</p>
+            <ol>
+              <li><strong>การประมวลผลภาษาธรรมชาติ</strong> เพื่อสื่อสารด้วยภาษามนุษย์</li>
+              <li><strong>การแทนความรู้</strong> เพื่อจัดเก็บสิ่งที่ได้รับมา</li>
+              <li><strong>การให้เหตุผลโดยอัตโนมัติ</strong> เพื่อตอบคำถามและหาข้อสรุป</li>
+              <li><strong>การเรียนรู้ของเครื่อง</strong> เพื่อปรับตัวและคาดการณ์รูปแบบ</li>
+            </ol>
+            <p>Turing เชื่อว่าการจำลองร่างกายไม่จำเป็นต่อการแสดงปัญญา แต่ภายหลังมีผู้เสนอ <strong>Total Turing Test</strong> ที่ให้หุ่นยนต์มีปฏิสัมพันธ์กับโลกจริง ซึ่งต้องใช้คอมพิวเตอร์วิทัศน์ การรู้จำเสียง และหุ่นยนต์เพิ่มเติม</p>
+
+            <h3>6.2 ห้องจีน (Chinese Room)</h3>
+            <p>John Searle (1980) เสนอการทดลองทางความคิดเพื่อโต้แย้งว่า “ผ่าน Turing Test” ไม่ได้แปลว่า “เข้าใจ” สมมติว่า Searle ถูกขังในห้อง มีคู่มือภาษาอังกฤษที่บอกวิธีจับคู่ตัวอักษรจีนกับคำตอบ เขารับกระดาษคำถามภาษาจีนและใช้คู่มือสร้างคำตอบภาษาจีนที่ถูกต้องได้ โดยไม่เข้าใจภาษาจีนเลย</p>
+          </div>
+
+          <div class="chinese-room" role="img" aria-label="แผนภาพห้องจีน Searle ใช้คู่มือสร้างคำตอบภาษาจีนโดยไม่เข้าใจภาษา">
+            <div class="chinese-room__box">คำถาม<br>ภาษาจีน</div>
+            <div class="chinese-room__room">
+              <strong>Searle ในห้อง</strong>
+              <span>เปิดคู่มือภาษาอังกฤษ แล้วจับคู่สัญลักษณ์ตามกฎ</span>
+            </div>
+            <div class="chinese-room__box">คำตอบ<br>ภาษาจีน</div>
+            <p class="chinese-room__caption">พฤติกรรมภายนอกดูเหมือนเข้าใจ แต่ภายในไม่มีความเข้าใจภาษาจีน — Searle จึงสรุปว่า “AI แบบเข้ม” ไม่มีอยู่จริง</p>
+          </div>
+
+          <div class="prose">
+            <p>ข้อโต้แย้งนี้ชี้ว่า การทดสอบพฤติกรรมไม่สามารถยืนยันความเข้าใจหรือจิตสำนึกได้ อย่างไรก็ตาม นักวิจัยจำนวนมากให้ความสำคัญกับการสร้างระบบที่ทำงานได้จริงมากกว่าการถกเถียงว่ามัน “คิด” หรือไม่ และมองว่าคำถามเรื่องจิตสำนึกเป็นคนละระดับกับคำถามทางวิศวกรรม</p>
+          </div>
+
+          <div class="note note--warn">
+            <span class="note-label">ข้อควรระวังในการตีความ</span>
+            <p>การที่ LLM สนทนาได้อย่างน่าเชื่อถือเป็นหลักฐานของความสามารถทางภาษาและการเลียนแบบพฤติกรรม แต่ไม่ใช่หลักฐานว่ามีความเข้าใจหรือประสบการณ์ภายในแบบมนุษย์</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="agents">
+          <div class="section-head">
+            <span class="section-num">07</span>
+            <h2>ตัวแทนอัจฉริยะ <a class="anchor" href="#agents" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p><strong>ตัวแทน (Agent)</strong> คือสิ่งที่รับรู้สภาพแวดล้อมผ่านเซนเซอร์ และกระทำต่อสภาพแวดล้อมผ่านตัวกระทำ การรับรู้ในขณะหนึ่งเรียกว่า <strong>Percept</strong> ส่วนประวัติการรับรู้ทั้งหมดเรียกว่า <strong>Percept Sequence</strong> พฤติกรรมของตัวแทนอธิบายได้ด้วย <strong>Agent Function</strong> ซึ่งจับคู่ลำดับการรับรู้กับการกระทำ และ <strong>Agent Program</strong> คือโปรแกรมที่ทำให้ฟังก์ชันนั้นทำงานบนสถาปัตยกรรมจริง</p>
+          </div>
+
+          <div class="agent-loop" role="img" aria-label="วงจรของตัวแทน สภาพแวดล้อม ตัวแทน และตัวกระทำ">
+            <div class="agent-box">
+              <strong>สภาพแวดล้อม</strong>
+              <span>Environment</span>
+            </div>
+            <span class="agent-arrow" aria-hidden="true">→</span>
+            <div class="agent-box agent-box--agent">
+              <strong>ตัวแทน</strong>
+              <span>รับรู้ผ่าน Sensors · ตัดสินใจด้วย Agent Program</span>
+            </div>
+            <span class="agent-arrow" aria-hidden="true">→</span>
+            <div class="agent-box">
+              <strong>ตัวกระทำ</strong>
+              <span>Actuators เปลี่ยนสภาพแวดล้อม</span>
+            </div>
+            <p class="agent-loop-note">มนุษย์ใช้ตาและหูเป็นเซนเซอร์ มือและเท้าเป็นตัวกระทำ · หุ่นยนต์ใช้กล้องและมอเตอร์ · ซอฟต์แวร์เอเจนต์รับข้อความ/ไฟล์/API และตอบกลับหรือเรียกเครื่องมือ</p>
+          </div>
+
+          <div class="prose">
+            <h3>7.1 ตัวแทนที่มีเหตุผล</h3>
+            <p><strong>Rational Agent</strong> คือตัวแทนที่สำหรับลำดับการรับรู้แต่ละแบบ เลือกการกระทำที่คาดว่าจะทำให้ตัววัดสมรรถนะ (Performance Measure) มีค่าสูงสุด โดยอาศัยหลักฐานจากลำดับการรับรู้และความรู้ที่มี ความมีเหตุผลในขณะหนึ่งขึ้นกับสี่ปัจจัย:</p>
+            <ol>
+              <li>ตัววัดสมรรถนะที่กำหนดความสำเร็จ</li>
+              <li>ความรู้เดิมของตัวแทนเกี่ยวกับสภาพแวดล้อม</li>
+              <li>การกระทำที่ตัวแทนเลือกได้</li>
+              <li>ลำดับการรับรู้จนถึงปัจจุบัน</li>
+            </ol>
+            <p>การออกแบบตัววัดสมรรถนะต้องวัดผลลัพธ์ที่ต้องการจริง เช่น เครื่องดูดฝุ่นควรวัดความสะอาดของพื้นตลอดช่วงเวลา ไม่ใช่วัดปริมาณฝุ่นที่ดูดได้ เพราะอาจทำให้ตัวแทนเทฝุ่นทิ้งแล้วดูดซ้ำเพื่อเพิ่มคะแนน</p>
+
+            <h3>7.2 การกำหนดงานด้วย PEAS</h3>
+            <p>ก่อนออกแบบตัวแทน ต้องระบุสภาพแวดล้อมของงานให้ชัดเจนด้วยกรอบ PEAS ได้แก่ Performance Measure, Environment, Actuators และ Sensors</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>ตัวอย่างการวิเคราะห์ PEAS</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ตัวแทน</th>
+                  <th scope="col">Performance</th>
+                  <th scope="col">Environment</th>
+                  <th scope="col">Actuators</th>
+                  <th scope="col">Sensors</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">เครื่องดูดฝุ่นอัตโนมัติ</th>
+                  <td>พื้นสะอาด ใช้พลังงานน้อย ใช้เวลาน้อย</td>
+                  <td>ห้อง เฟอร์นิเจอร์ ฝุ่น</td>
+                  <td>ล้อ แปรง ระบบดูด</td>
+                  <td>เซนเซอร์ฝุ่น กันตก กันชน</td>
+                </tr>
+                <tr>
+                  <th scope="row">รถยนต์ขับเคลื่อนอัตโนมัติ</th>
+                  <td>ปลอดภัย ถึงจุดหมาย ถูกกฎจราจร สบาย</td>
+                  <td>ถนน ผู้ใช้ถนนอื่น คนเดินเท้า สภาพอากาศ</td>
+                  <td>พวงมาลัย คันเร่ง เบรก สัญญาณไฟ</td>
+                  <td>กล้อง เรดาร์ LiDAR GPS</td>
+                </tr>
+                <tr>
+                  <th scope="row">ระบบช่วยวินิจฉัยจากภาพรังสี</th>
+                  <td>วินิจฉัยถูกต้อง ลดผลลบลวง/บวกลวง ปลอดภัยต่อผู้ป่วย</td>
+                  <td>ผู้ป่วย แพทย์ ระบบสารสนเทศโรงพยาบาล</td>
+                  <td>แสดงผลวินิจฉัยและระดับความมั่นใจ แจ้งเตือนแพทย์</td>
+                  <td>ภาพรังสี ประวัติผู้ป่วย</td>
+                </tr>
+                <tr>
+                  <th scope="row">ระบบให้น้ำอัจฉริยะในแปลงเกษตร</th>
+                  <td>ผลผลิตสูง ใช้น้ำคุ้มค่า ต้นทุนต่ำ</td>
+                  <td>แปลงเพาะปลูก ดิน พืช สภาพอากาศ</td>
+                  <td>วาล์ว ปั๊มน้ำ</td>
+                  <td>เซนเซอร์ความชื้นดิน สถานีอากาศ ภาพดาวเทียม</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI Agent ผู้ช่วยตอบคำถามด้วย LLM</th>
+                  <td>คำตอบถูกต้อง เป็นประโยชน์ ปลอดภัย ผู้ใช้พึงพอใจ</td>
+                  <td>ผู้ใช้ เอกสารองค์กร ระบบภายนอก อินเทอร์เน็ต</td>
+                  <td>ข้อความตอบ การเรียก API และเครื่องมือ</td>
+                  <td>ข้อความผู้ใช้ ไฟล์ ผลลัพธ์จากเครื่องมือ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <h3>7.3 ชนิดของสภาพแวดล้อม</h3>
+            <p>คุณสมบัติของสภาพแวดล้อมมีผลโดยตรงต่อการเลือกเทคนิคของตัวแทน ได้แก่ การสังเกตได้เต็มที่/บางส่วน ตัวแทนเดี่ยว/หลายตัวแทน กำหนดแน่นอน/สุ่ม ตอนเดี่ยว/ต่อเนื่อง คงที่/เปลี่ยนแปลง ไม่ต่อเนื่อง/ต่อเนื่อง และทราบกฎ/ไม่ทราบกฎ</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table--compact">
+              <caption>ตัวอย่างการจำแนกชนิดของสภาพแวดล้อม</caption>
+              <thead>
+                <tr>
+                  <th scope="col">งาน</th>
+                  <th scope="col">Observable</th>
+                  <th scope="col">Agents</th>
+                  <th scope="col">Deterministic</th>
+                  <th scope="col">Episodic</th>
+                  <th scope="col">Static</th>
+                  <th scope="col">Discrete</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">หมากรุก (มีนาฬิกา)</th><td>Fully</td><td>Multi</td><td>Deterministic</td><td>Sequential</td><td>Semi</td><td>Discrete</td></tr>
+                <tr><th scope="row">โป๊กเกอร์</th><td>Partially</td><td>Multi</td><td>Stochastic</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+                <tr><th scope="row">เครื่องดูดฝุ่นสองช่อง</th><td>Partially</td><td>Single</td><td>Deterministic</td><td>Sequential</td><td>Static</td><td>Discrete</td></tr>
+                <tr><th scope="row">การขับรถ</th><td>Partially</td><td>Multi</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+                <tr><th scope="row">การวินิจฉัยโรค</th><td>Partially</td><td>Single</td><td>Stochastic</td><td>Sequential</td><td>Dynamic</td><td>Continuous</td></tr>
+                <tr><th scope="row">การวิเคราะห์ภาพ</th><td>Fully</td><td>Single</td><td>Deterministic</td><td>Episodic</td><td>Semi</td><td>Continuous</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <h3>7.4 โครงสร้างของตัวแทนห้าชนิด</h3>
+            <p>ตัวแทนแบ่งตามความซับซ้อนของโปรแกรมได้ห้าชนิด ตั้งแต่การตอบสนองตามกฎ ไปจนถึงการเรียนรู้จากประสบการณ์</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>ชนิดของโครงสร้างตัวแทน</caption>
+              <thead>
+                <tr>
+                  <th scope="col">ชนิด</th>
+                  <th scope="col">หลักการทำงาน</th>
+                  <th scope="col">ข้อจำกัด</th>
+                  <th scope="col">ตัวอย่าง</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Simple Reflex Agent</th>
+                  <td>เลือกการกระทำจากการรับรู้ปัจจุบันตามกฎ “ถ้าเงื่อนไข ให้ทำการกระทำ”</td>
+                  <td>ไม่มีความจำ ใช้ได้ดีเมื่อสังเกตสภาพแวดล้อมได้เต็มที่</td>
+                  <td>เทอร์โมสตัท ELIZA เครื่องดูดฝุ่นแบบกฎง่าย</td>
+                </tr>
+                <tr>
+                  <th scope="row">Model-based Reflex Agent</th>
+                  <td>เก็บสถานะภายในหรือแบบจำลองโลก เพื่อประมาณส่วนที่สังเกตไม่ได้</td>
+                  <td>ต้องมีแบบจำลองที่ถูกต้อง ยังไม่มีเป้าหมายระยะยาวชัดเจน</td>
+                  <td>เครื่องดูดฝุ่นที่จำแผนที่ห้อง ระบบเตือนการชน</td>
+                </tr>
+                <tr>
+                  <th scope="row">Goal-based Agent</th>
+                  <td>เลือกการกระทำโดยพิจารณาว่าจะนำไปสู่เป้าหมายหรือไม่ ด้วยการค้นหาและวางแผน</td>
+                  <td>ไม่แยกแยะว่าทางไปสู่เป้าหมายใดดีกว่า นอกจากบรรลุหรือไม่บรรลุ</td>
+                  <td>ระบบนำทาง AI Agent ที่แตกงานเป็นขั้นตอนย่อย</td>
+                </tr>
+                <tr>
+                  <th scope="row">Utility-based Agent</th>
+                  <td>ใช้ฟังก์ชันอรรถประโยชน์วัดความพึงพอใจ เพื่อชั่งน้ำหนักทางเลือกภายใต้ความไม่แน่นอน</td>
+                  <td>ต้องกำหนดฟังก์ชันอรรถประโยชน์และความน่าจะเป็นให้เหมาะสม</td>
+                  <td>เลือกเส้นทางที่สมดุลเวลา ค่าใช้จ่าย และความปลอดภัย</td>
+                </tr>
+                <tr>
+                  <th scope="row">Learning Agent</th>
+                  <td>ปรับปรุงสมรรถนะจากประสบการณ์ ประกอบด้วย Performance Element, Critic, Learning Element และ Problem Generator</td>
+                  <td>ต้องการข้อมูลและสัญญาณป้อนกลับที่ดี</td>
+                  <td>AlphaZero ระบบแนะนำที่ปรับตามผู้ใช้</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <p>วิวัฒนาการของแชตบอตสะท้อนการเปลี่ยนชนิดของตัวแทนอย่างชัดเจน: ELIZA (1966) ใช้การจับรูปแบบข้อความ = Simple Reflex → Siri/Alexa (2010s) จำแนกเจตนาและเรียกบริการ = Goal-based → ChatGPT (2022) ใช้ Transformer และข้อมูลขนาดใหญ่ = Learning-based → ผู้ช่วยที่ใช้ LLM ร่วมกับเครื่องมือและความจำ (2023+) = Goal-based + Learning Agent</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="today">
+          <div class="section-head">
+            <span class="section-num">08</span>
+            <h2>AI ในปัจจุบัน <a class="anchor" href="#today" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>ความก้าวหน้าของ AI ในปัจจุบันขับเคลื่อนด้วยปัจจัยสามอย่างที่เสริมกัน: <strong>ความก้าวหน้าทางวิทยาศาสตร์</strong> ที่สร้างองค์ความรู้ใหม่, <strong>เครื่องประมวลผลประสิทธิภาพสูง</strong> ที่รองรับข้อมูลและแบบจำลองขนาดใหญ่ และ <strong>ข้อมูลขนาดใหญ่</strong> ที่ทำให้ระบบเรียนรู้รูปแบบได้แม่นยำขึ้น</p>
+          </div>
+
+          <div class="def-grid def-grid--3">
+            <div class="def-card">
+              <span class="def-card__label">01 · วิทยาศาสตร์</span>
+              <h3>Scientific breakthroughs</h3>
+              <p>งานวิจัยและบทความวิชาการใหม่ ๆ ที่ต่อยอดเป็นเครื่องมือและวิธีการใหม่</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">02 · การประมวลผล</span>
+              <h3>High Computing</h3>
+              <p>GPU คลาวด์ และซูเปอร์คอมพิวเตอร์ที่ทำให้ฝึกโมเดลขนาดใหญ่ได้ในเวลาที่เหมาะสม</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">03 · ข้อมูล</span>
+              <h3>Big Data</h3>
+              <p>ข้อมูลปริมาณมากและหลากหลายพอให้โมเดลเรียนรู้รูปแบบที่ซับซ้อนได้</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h3>8.1 กระแสเทคโนโลยีสำคัญ</h3>
+          </div>
+
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="กระแสเทคโนโลยี AI ปัจจุบัน">
+              <button type="button" role="tab" id="tab-genai" aria-controls="panel-genai">Generative AI</button>
+              <button type="button" role="tab" id="tab-multimodal" aria-controls="panel-multimodal">Multimodal AI</button>
+              <button type="button" role="tab" id="tab-agentic" aria-controls="panel-agentic">Agentic AI</button>
+              <button type="button" role="tab" id="tab-edge" aria-controls="panel-edge">Edge AI</button>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-genai" aria-labelledby="tab-genai">
+              <p><strong>Generative AI</strong> คือระบบที่เรียนรู้จากข้อมูลแล้วสร้างเนื้อหาใหม่ เช่น ข้อความ ภาพ เสียง วิดีโอ และโปรแกรม โดย LLM ทำนายคำถัดไปด้วย Transformer ส่วนโมเดล Diffusion สร้างภาพด้วยการลดสัญญาณรบกวนทีละขั้น ข้อควรระวังคือภาพหลอน อคติจากข้อมูลฝึก ลิขสิทธิ์ และความเป็นส่วนตัว</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-multimodal" aria-labelledby="tab-multimodal">
+              <p><strong>Multimodal AI</strong> รับเข้าหรือสร้างข้อมูลหลายรูปแบบพร้อมกัน เช่น ข้อความ ภาพ เสียง และวิดีโอ ทำให้ตอบคำถามเกี่ยวกับภาพ อ่านแผนภูมิ ถอดเสียงประชุม และสนทนาด้วยเสียงแบบเรียลไทม์ได้ แต่ก็เพิ่มความเสี่ยงเรื่องสื่อปลอมที่สมจริง</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-agentic" aria-labelledby="tab-agentic">
+              <p><strong>Agentic AI</strong> ใช้ LLM เป็นแกนให้เหตุผลและวางแผน ต่อกับเครื่องมือภายนอก ความจำระยะยาว และวงจรตรวจสอบผลลัพธ์ ตัวแทนสามารถแตกงานเป็นขั้นตอนและลงมือทำต่อเนื่องได้เอง ความเสี่ยงสำคัญคือข้อผิดพลาดสะสม Prompt Injection และการให้สิทธิ์เกินจำเป็น จึงควรมีมนุษย์ตรวจสอบก่อนการกระทำที่มีผลกระทบสูง</p>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-edge" aria-labelledby="tab-edge">
+              <p><strong>Edge AI / On-device AI</strong> ประมวลผลโมเดลที่อุปกรณ์ปลายทางหรือใกล้แหล่งข้อมูล เช่น มือถือ กล้อง IoT โดรน และเซนเซอร์ภาคสนาม ข้อดีคือความหน่วงต่ำ ทำงานได้แม้อินเทอร์เน็ตไม่เสถียร และปกป้องข้อมูลส่วนบุคคล ข้อจำกัดคือทรัพยากรจำกัด จึงต้องใช้ Quantization, Pruning, Knowledge Distillation หรือ TinyML</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h3>8.2 ตัวอย่างการประยุกต์ใช้</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>ตัวอย่างการประยุกต์ใช้ปัญญาประดิษฐ์ในสาขาต่าง ๆ</caption>
+              <thead>
+                <tr>
+                  <th scope="col">สาขา</th>
+                  <th scope="col">ตัวอย่างและสถานะปัจจุบัน</th>
+                  <th scope="col">เทคนิคหลัก</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ยานยนต์อัตโนมัติ</th>
+                  <td>Waymo ให้บริการแท็กซี่ไร้คนขับเชิงพาณิชย์ในหลายเมืองของสหรัฐฯ โดรนขนส่งเวชภัณฑ์ใช้งานจริงในหลายประเทศ</td>
+                  <td>คอมพิวเตอร์วิทัศน์ การรวมข้อมูลเซนเซอร์ การวางแผนเส้นทาง</td>
+                </tr>
+                <tr>
+                  <th scope="row">การแพทย์</th>
+                  <td>อุปกรณ์การแพทย์ที่ใช้ AI ซึ่ง FDA อนุญาตแล้วมีมากกว่า 1,000 รายการ</td>
+                  <td>CNN และ Deep Learning กับภาพทางการแพทย์</td>
+                </tr>
+                <tr>
+                  <th scope="row">วิทยาศาสตร์</th>
+                  <td>AlphaFold ทำนายโครงสร้างโปรตีนด้วยความแม่นยำสูง และเป็นส่วนหนึ่งของผลงานรางวัลโนเบลสาขาเคมี 2024</td>
+                  <td>Transformer และโครงข่ายประสาทเชิงลึก</td>
+                </tr>
+                <tr>
+                  <th scope="row">อุตุนิยมวิทยา</th>
+                  <td>GraphCast พยากรณ์อากาศระยะกลางได้แม่นยำและใช้เวลาน้อยกว่าวิธีเชิงตัวเลขแบบเดิม</td>
+                  <td>โครงข่ายประสาทแบบกราฟ</td>
+                </tr>
+                <tr>
+                  <th scope="row">ภาษาและเสียง</th>
+                  <td>แปลภาษา ถอดเสียง สรุปเอกสาร และผู้ช่วยสนทนาที่ใช้งานแพร่หลาย</td>
+                  <td>Transformer, LLM</td>
+                </tr>
+                <tr>
+                  <th scope="row">ระบบแนะนำ</th>
+                  <td>สตรีมมิง อีคอมเมิร์ซ โซเชียลมีเดียแนะนำเนื้อหาตามพฤติกรรม รวมถึงกรองสแปมในอีเมล</td>
+                  <td>Machine Learning และ Deep Learning</td>
+                </tr>
+                <tr>
+                  <th scope="row">เกมและการตัดสินใจ</th>
+                  <td>AlphaGo และ AlphaZero เอาชนะผู้เล่นระดับสูงสุดในหมากล้อม หมากรุก และโชงิ</td>
+                  <td>Reinforcement Learning, Monte Carlo Tree Search</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <h3>8.3 กรณีศึกษาในประเทศไทย</h3>
+            <p>ประเทศไทยกำหนดทิศทางผ่านยุทธศาสตร์และแผนปฏิบัติการด้านปัญญาประดิษฐ์แห่งชาติ (พ.ศ. 2565–2570) และมีการพัฒนาโมเดลภาษาไทยอย่างต่อเนื่อง เช่น OpenThaiGPT, Pathumma, Typhoon และ THaLLE โดย สวทช. และพันธมิตรได้เปิดตัว ThaiLLM ในเดือนเมษายน พ.ศ. 2569 เพื่อเป็นโครงสร้างพื้นฐาน AI ของประเทศบนซูเปอร์คอมพิวเตอร์ภายในประเทศ</p>
+          </div>
+
+          <div class="def-grid def-grid--3">
+            <div class="def-card">
+              <span class="def-card__label">เกษตรกรรม</span>
+              <h3>ประเมินความชื้นและติดตามภัยแล้ง</h3>
+              <p>ใช้สถานีตรวจอากาศและภาพถ่ายดาวเทียมเพื่อวางแผนการให้น้ำ ตรวจโรคและแมลงศัตรูพืชจากภาพใบพืชหรือโดรนด้วย CNN และพยากรณ์ผลผลิต เหมาะกับ Edge AI เพราะพื้นที่เกษตรจำนวนมากมีสัญญาณอินเทอร์เน็ตจำกัด</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">สาธารณสุข</span>
+              <h3>คัดกรองโรคจอประสาทตาเสื่อม</h3>
+              <p>ใช้ Deep Learning คัดกรอง Diabetic Retinopathy ในคลินิกไทย งานศึกษา Beede และคณะ (2020) พบว่าแม้แม่นยำในห้องปฏิบัติการ แต่การใช้งานจริงเผชิญภาพถ่ายคุณภาพไม่สม่ำเสมอ อินเทอร์เน็ตช้า และขั้นตอนทำงานของบุคลากรไม่สอดคล้องกัน</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">การศึกษา</span>
+              <h3>ผู้ช่วยสอนและผู้ช่วยค้นคว้า</h3>
+              <p>ใช้ LLM และโมเดลภาษาไทยช่วยอธิบายแนวคิด ให้ผลป้อนกลับงานเขียนและโปรแกรม และสร้างสื่อการเรียนรู้ แต่ต้องคำนึงถึงความถูกต้องของข้อมูลและความซื่อสัตย์ทางวิชาการ</p>
+            </div>
+          </div>
+
+          <div class="note">
+            <span class="note-label">บทเรียนจากกรณีศึกษา</span>
+            <p>ความแม่นยำในห้องทดลองไม่เพียงพอต่อการใช้งานจริง ต้องประเมินบริบทของสถานพยาบาล คุณภาพข้อมูล และกระบวนการทำงานของมนุษย์ร่วมด้วย</p>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="ethics">
+          <div class="section-head">
+            <span class="section-num">09</span>
+            <h2>จริยธรรมและการกำกับดูแล <a class="anchor" href="#ethics" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>AI ถูกใช้ตัดสินใจหรือสนับสนุนการตัดสินใจเกี่ยวกับบุคคลจำนวนมาก ตั้งแต่การคัดเลือกผู้สมัครงาน การพิจารณาสินเชื่อ ไปจนถึงการวินิจฉัยโรค ความผิดพลาดหรืออคติจึงมีผลกระทบเป็นวงกว้างและอาจเกิดซ้ำอย่างเป็นระบบ</p>
+            <p>หลักการร่วมที่พบในกรอบ OECD (2019), UNESCO (2021) และแนวปฏิบัติจริยธรรมปัญญาประดิษฐ์ของไทย ได้แก่ ความเป็นธรรมและไม่เลือกปฏิบัติ ความโปร่งใสและอธิบายได้ ความรับผิดชอบและตรวจสอบได้ ความเป็นส่วนตัวและความมั่นคงปลอดภัย ความปลอดภัยและความน่าเชื่อถือ การกำกับดูแลโดยมนุษย์ และประโยชน์ต่อสังคมและความยั่งยืน</p>
+          </div>
+
+          <div class="def-grid">
+            <div class="def-card">
+              <span class="def-card__label">Bias &amp; Fairness</span>
+              <h3>อคติและความเป็นธรรม</h3>
+              <p>ระบบให้ผลที่เอื้อหรือเสียเปรียบกลุ่มใดกลุ่มหนึ่งอย่างเป็นระบบโดยไม่มีเหตุผลที่เป็นธรรม เกิดได้ตั้งแต่ข้อมูลเชิงประวัติศาสตร์ การสุ่มตัวอย่าง การกำหนดป้าย วัตถุประสงค์ของโมเดล ไปจนถึงการนำไปใช้ผิดบริบท</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Privacy &amp; PDPA</span>
+              <h3>ความเป็นส่วนตัว</h3>
+              <p>PDPA ใช้บังคับเต็มรูปแบบตั้งแต่ 1 มิ.ย. 2565 ครอบคลุมข้อมูลส่วนบุคคลและข้อมูลอ่อนไหว ฐานทางกฎหมาย การแจ้งวัตถุประสงค์ การเก็บเท่าที่จำเป็น และสิทธิของเจ้าของข้อมูล</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Transparency</span>
+              <h3>ความโปร่งใสและอธิบายได้</h3>
+              <p>โมเดลเชิงลึกมักเป็น “กล่องดำ” ต้องเปิดเผยว่าใช้ AI และอธิบายเหตุผลรายกรณีได้ด้วยเทคนิค เช่น Feature Importance, LIME, SHAP, Saliency Maps และ Counterfactual Explanations</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Hallucination</span>
+              <h3>ภาพหลอน</h3>
+              <p>โมเดลสร้างเนื้อหาที่ฟังดูสมเหตุสมผลแต่ไม่ถูกต้อง หรือไม่มีที่มาจากข้อมูลต้นทาง เพราะ LLM ถูกฝึกให้ทำนายข้อความถัดไป ไม่ได้ถูกออกแบบให้ตรวจสอบความจริง</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Copyright</span>
+              <h3>ลิขสิทธิ์และทรัพย์สินทางปัญญา</h3>
+              <p>มีสองประเด็น: ข้อมูลที่ใช้ฝึกโมเดล และผลงานที่ AI สร้างขึ้น หลายเขตอำนาจถือว่าลิขสิทธิ์ต้องมีผู้สร้างสรรค์ที่เป็นมนุษย์ ผลงานจาก AI อาจไม่ได้รับความคุ้มครอง</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Deepfake</span>
+              <h3>Deepfake และสารสนเทศเท็จ</h3>
+              <p>สื่อภาพ เสียง หรือวิดีโอที่สร้างหรือดัดแปลงด้วย AI ให้ดูเหมือนบุคคลพูดหรือทำสิ่งที่ไม่เคยเกิดขึ้น ใช้ฉ้อโกง ทำลายชื่อเสียง หรือบิดเบือนข่าวสารการเมือง</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h3>9.1 กรณีศึกษาที่ควรรู้</h3>
+            <ul>
+              <li><strong>Gender Shades</strong> พบว่าอัตราความผิดพลาดในการจำแนกเพศของผู้หญิงผิวสีเข้มสูงถึงราวร้อยละ 34.7 เทียบกับต่ำกว่าร้อยละ 1 ในกลุ่มผู้ชายผิวสีอ่อน เพราะชุดข้อมูลฝึกมีตัวแทนของกลุ่มดังกล่าวน้อย</li>
+              <li><strong>COMPAS</strong> ซอฟต์แวร์ประเมินความเสี่ยงการกระทำผิดซ้ำถูกวิเคราะห์ว่ามีอัตราผลบวกลวงในจำเลยผิวดำสูงกว่าจำเลยผิวขาว และยังถกเถียงนิยาม “ความเป็นธรรม” ที่เหมาะสม</li>
+              <li><strong>เครื่องมือคัดกรองใบสมัครงานของ Amazon</strong> ถูกยกเลิกเพราะให้คะแนนต่ำแก่ใบสมัครที่มีลักษณะสัมพันธ์กับเพศหญิง เนื่องจากฝึกจากประวัติการจ้างงานในอดีต</li>
+              <li><strong>Mata v. Avianca (2023)</strong> ทนายความยื่นเอกสารอ้างคำพิพากษาที่ไม่มีอยู่จริงซึ่งสร้างโดย ChatGPT และถูกศาลลงโทษทางวินัย</li>
+            </ul>
+
+            <h3>9.2 แนวทางลดความเสี่ยง</h3>
+            <p>สำหรับอคติ ควรตรวจสอบความเป็นตัวแทนของข้อมูล ประเมินสมรรถนะแยกตามกลุ่มย่อย กำหนดตัวชี้วัดความเป็นธรรมที่เหมาะกับบริบท และจัดทำ Datasheets/Model Cards สำหรับภาพหลอน ควรให้โมเดลอ้างอิงแหล่งที่ตรวจสอบได้ (RAG) ตรวจสอบข้อเท็จจริงและเอกสารอ้างอิงทุกครั้ง และให้มนุษย์ทบทวนก่อนใช้งานที่มีความเสี่ยงสูง</p>
+            <p>สำหรับความเป็นส่วนตัว ผู้ใช้ไม่ควรนำข้อมูลส่วนบุคคล ข้อมูลลับ ข้อสอบ หรืองานวิจัยที่ยังไม่เผยแพร่ไปกรอกในเครื่องมือสาธารณะ ควรตรวจสอบการตั้งค่าความเป็นส่วนตัวและปกปิดตัวตนของข้อมูลก่อนนำไปวิเคราะห์</p>
+
+            <h3>9.3 กรอบกำกับดูแล</h3>
+            <p>สหภาพยุโรปมีกฎหมาย AI ฉบับแรกของโลกที่ใช้แนวทางตามระดับความเสี่ยง คือ EU AI Act ((EU) 2024/1689) มีผลบังคับใช้ 1 สิงหาคม 2024 และใช้กับผู้ให้บริการนอก EU หากผลลัพธ์ถูกนำไปใช้ใน EU การละเมิดข้อห้ามอาจถูกปรับสูงสุด 35 ล้านยูโรหรือร้อยละ 7 ของรายได้ทั่วโลกต่อปี แล้วแต่จำนวนใดสูงกว่า</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table--compact">
+              <caption>กำหนดการบังคับใช้ที่สำคัญของ EU AI Act (ข้อมูล ณ กรกฎาคม 2026)</caption>
+              <thead>
+                <tr><th scope="col">วันที่</th><th scope="col">สาระสำคัญ</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1 ส.ค. 2024</td><td>กฎระเบียบมีผลบังคับใช้</td></tr>
+                <tr><td>2 ก.พ. 2025</td><td>บังคับใช้ข้อห้ามระบบความเสี่ยงที่ยอมรับไม่ได้ และข้อกำหนด AI Literacy</td></tr>
+                <tr><td>2 ส.ค. 2025</td><td>บังคับใช้ข้อกำหนดสำหรับ General-purpose AI Models</td></tr>
+                <tr><td>2 ธ.ค. 2026</td><td>ห้าม AI สร้างภาพอนาจารโดยไม่ยินยอมและสื่อล่วงละเมิดเด็ก และกำหนดการระบุเนื้อหาที่สร้างโดย AI</td></tr>
+                <tr><td>2 ธ.ค. 2027</td><td>บังคับใช้ข้อกำหนดระบบความเสี่ยงสูงแบบเดี่ยว (Annex III) เช่น การจ้างงาน</td></tr>
+                <tr><td>2 ส.ค. 2028</td><td>บังคับใช้ข้อกำหนดระบบความเสี่ยงสูงที่ฝังในผลิตภัณฑ์ (Annex I) เช่น อุปกรณ์การแพทย์</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prose">
+            <p>สำหรับประเทศไทย กรอบที่เกี่ยวข้องมีลักษณะผสมระหว่างกฎหมายที่บังคับใช้แล้วและแนวปฏิบัติที่ไม่บังคับ ได้แก่ PDPA แนวปฏิบัติจริยธรรมปัญญาประดิษฐ์ ยุทธศาสตร์ AI แห่งชาติ และร่างพระราชบัญญัติปัญญาประดิษฐ์ที่ ETDA เผยแพร่เพื่อรับฟังความคิดเห็นเมื่อกรกฎาคม 2569 โดยใช้แนวทางตามระดับความเสี่ยงคล้าย EU AI Act</p>
+            <p>นอกจากกฎหมาย ยังมีกรอบระหว่างประเทศที่ใช้อ้างอิง เช่น หลักการ AI ของ OECD, ข้อเสนอแนะของ UNESCO และ NIST AI RMF ซึ่งไม่มีผลบังคับทางกฎหมายโดยตรง แต่เป็นแนวทางขององค์กรและพื้นฐานของกฎหมายหลายฉบับ</p>
+
+            <h3>9.4 ประโยชน์และข้อจำกัด</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table--compact">
+              <caption>ประโยชน์และข้อจำกัด/ความเสี่ยงของ AI</caption>
+              <thead>
+                <tr><th scope="col">ประเด็น</th><th scope="col">ประโยชน์</th><th scope="col">ข้อจำกัดหรือความเสี่ยง</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ความเร็วและขนาด</td><td>ประมวลผลข้อมูลปริมาณมากและทำงานซ้ำได้สม่ำเสมอ</td><td>ข้อผิดพลาดหรืออคติถูกขยายตามขนาดการใช้งาน</td></tr>
+                <tr><td>ความแม่นยำ</td><td>บางงานเทียบเท่าหรือเหนือกว่าผู้เชี่ยวชาญ</td><td>ขึ้นกับคุณภาพและความเป็นตัวแทนของข้อมูล อาจลดลงเมื่อสภาพแวดล้อมเปลี่ยน</td></tr>
+                <tr><td>งานเสี่ยงอันตราย</td><td>ใช้แทนมนุษย์ในพื้นที่อันตราย เช่น เก็บกู้ระเบิด สำรวจใต้ทะเล</td><td>ความรับผิดชอบเมื่อเกิดความเสียหายยังไม่ชัดเจน</td></tr>
+                <tr><td>ผู้ช่วยดิจิทัล</td><td>ลดงานซ้ำ เพิ่มประสิทธิภาพการเรียนรู้และการทำงาน</td><td>การพึ่งพามากเกินไปอาจลดทักษะและการคิดวิเคราะห์</td></tr>
+                <tr><td>ความคิดสร้างสรรค์</td><td>GenAI ช่วยระดมความคิดและสร้างต้นแบบได้รวดเร็ว</td><td>ประเด็นลิขสิทธิ์ ความเป็นต้นฉบับ และความถูกต้อง</td></tr>
+                <tr><td>ต้นทุนและทรัพยากร</td><td>ลดต้นทุนแรงงานในงานบางประเภท</td><td>ต้นทุนฝึก/ใช้งานโมเดลใหญ่ รวมถึงพลังงานและน้ำ อาจสูง</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter-section" id="summary">
+          <div class="section-head">
+            <span class="section-num">10</span>
+            <h2>สรุปและนโยบาย GenAI <a class="anchor" href="#summary" aria-label="ลิงก์มาที่หัวข้อนี้">#</a></h2>
+          </div>
+
+          <div class="prose">
+            <p>AI คือศาสตร์ที่มุ่งสร้างระบบซึ่งแสดงพฤติกรรมอัจฉริยะ นิยามได้สี่แนวทาง โดยแนวทางการกระทำอย่างมีเหตุผลหรือแนวคิดตัวแทนเป็นกรอบหลักที่ใช้ในปัจจุบัน พัฒนาการของ AI ผ่านห้ายุค ซึ่งแต่ละยุคเกิดจากการแก้ข้อจำกัดของยุคก่อนหน้า ตัวแทนอัจฉริยะอธิบายได้ด้วย PEAS ชนิดของสภาพแวดล้อม และโครงสร้างห้าชนิด</p>
+            <p>Turing Test และห้องจีนช่วยให้เห็นขีดจำกัดของการวัดความฉลาดด้วยพฤติกรรม ภูมิทัศน์ปัจจุบันมี Generative AI, Multimodal AI, Agentic AI และ Edge AI เป็นแกนสำคัญ พร้อมประเด็นจริยธรรมที่ต้องพิจารณาควบคู่ ได้แก่ อคติ ความเป็นส่วนตัว ความโปร่งใส ภาพหลอน ลิขสิทธิ์ และ Deepfake ภายใต้กรอบกำกับดูแลที่กำลังเปลี่ยนแปลงอย่างรวดเร็ว</p>
+          </div>
+
+          <div class="def-grid def-grid--3">
+            <div class="def-card">
+              <span class="def-card__label">Takeaway 01</span>
+              <h3>AI คือเครื่องมือ ไม่ใช่สิ่งมีชีวิต</h3>
+              <p>ระบบแสดงพฤติกรรมอัจฉริยะจากข้อมูล กฎ และการคำนวณ ไม่ได้หมายความว่ามีความเข้าใจหรือจิตสำนึก</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Takeaway 02</span>
+              <h3>ตัวแทนคือกรอบคิดหลัก</h3>
+              <p>PEAS, ชนิดสภาพแวดล้อม และโครงสร้างตัวแทน ช่วยให้ออกแบบระบบได้ตรงกับงานและข้อจำกัด</p>
+            </div>
+            <div class="def-card">
+              <span class="def-card__label">Takeaway 03</span>
+              <h3>จริยธรรมต้องมาพร้อมเทคนิค</h3>
+              <p>อคติ ภาพหลอน และความเป็นส่วนตัวไม่ใช่เรื่องเสริม แต่เป็นเงื่อนไขของการนำ AI ไปใช้อย่างรับผิดชอบ</p>
+            </div>
+          </div>
+
+          <div class="prose">
+            <h3>นโยบายการใช้ GenAI ในรายวิชา</h3>
+            <p>รายวิชานี้อนุญาตให้นิสิตใช้ GenAI เป็นเครื่องมือช่วยเรียนรู้ โดยมีเงื่อนไขว่าต้องเปิดเผยและอ้างอิงการใช้งาน และนิสิตเป็นผู้รับผิดชอบต่อความถูกต้องของผลงานทั้งหมด</p>
+          </div>
+
+          <div class="note note--tip">
+            <span class="note-label">แนวปฏิบัติที่ทำได้</span>
+            <ul>
+              <li>ใช้ GenAI อธิบายแนวคิด ยกตัวอย่าง หรือสรุปเนื้อหา แล้วตรวจสอบกับเอกสารประกอบการสอนและตำรา</li>
+              <li>ใช้ช่วยระดมความคิด ตรวจทานภาษา หรือตรวจหาข้อผิดพลาดของโปรแกรม โดยต้องอธิบายการทำงานของโค้ดหรือเนื้อหาที่ส่งได้ด้วยตนเอง</li>
+              <li>เปิดเผยการใช้ GenAI ในงานทุกชิ้นที่ได้รับผลกระทบ และอ้างอิงตามรูปแบบ APA ฉบับที่ 7</li>
+            </ul>
+          </div>
+
+          <div class="note note--warn">
+            <span class="note-label">แนวปฏิบัติที่ไม่อนุญาต</span>
+            <ul>
+              <li>ส่งผลงานที่ GenAI สร้างขึ้นโดยแสดงว่าเป็นผลงานของตนเอง หรือไม่เปิดเผยการใช้งาน</li>
+              <li>อ้างอิงเอกสารที่ GenAI สร้างหรือแนะนำโดยไม่ตรวจสอบว่ามีอยู่จริงและตรงตามเนื้อหา</li>
+              <li>นำข้อมูลส่วนบุคคล ข้อมูลลับ ข้อสอบ หรืองานวิจัยที่ยังไม่เผยแพร่ไปกรอกในเครื่องมือ GenAI สาธารณะ</li>
+              <li>ใช้ GenAI ในการสอบหรือกิจกรรมที่ผู้สอนระบุว่าห้ามใช้</li>
+            </ul>
+          </div>
+
+          <div class="note note--dark">
+            <span class="note-label">รูปแบบการอ้างอิง GenAI ตาม APA 7</span>
+            <p><code>ผู้พัฒนา. (ปี). ชื่อเครื่องมือ (รุ่น) [Large language model]. URL</code></p>
+            <p>ตัวอย่าง: OpenAI. (2026). ChatGPT (GPT-5) [Large language model]. https://chatgpt.com</p>
+          </div>
+
+          <div class="source-note">
+            <p>เนื้อหาสรุปจากเอกสารประกอบการสอน 1204307 บทที่ 1 · ภาพและแผนภาพในหน้านี้วาดขึ้นใหม่เพื่อการเรียนรู้ · ตัวเลขและกรณีศึกษาบางส่วนอ้างอิงจากเอกสารต้นฉบับ</p>
+          </div>
+
+          <div class="exercise-nav">
+            <a class="btn btn--ghost" href="index.html">← กลับหน้าภาพรวม</a>
+            <a class="btn btn--accent" href="exercises-chapter1.html">ทำแบบฝึกหัดบทที่ 1 · 12 ข้อ →</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html" aria-label="หน้าแรก AI 1204307">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" fill="#102a2a"/>
+            <path d="M18 20 L32 32 L46 20 M32 32 L32 48" fill="none" stroke="#8fe3c0" stroke-width="3" stroke-linecap="square"/>
+            <circle cx="18" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="46" cy="20" r="5" fill="#eef3ee"/>
+            <circle cx="32" cy="48" r="6" fill="#f05a2a"/>
+            <circle cx="32" cy="32" r="4" fill="#2457e6"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-code">AI 1204307</span>
+            <span class="brand-name">ปัญญาประดิษฐ์</span>
+          </span>
+        </a>
+        <p class="footer-about">สรุปเนื้อหาวิชา 1204307 ปัญญาประดิษฐ์ บทที่ 1–2 สำหรับการทบทวนและการฝึกฝน<br>แนวคำตอบเป็นข้อเสนอแนะเพื่อการตรวจทาน ไม่ใช่คำตอบเดียวที่ถูกต้อง</p>
+      </div>
+      <div>
+        <h2 class="footer-title">ไปต่อ</h2>
+        <ul class="footer-links">
+          <li><a href="chapter1.html">บทที่ 1 · พื้นฐาน AI</a></li>
+          <li><a href="chapter2.html">บทที่ 2 · การค้นหา</a></li>
+          <li><a href="exercises.html">แบบฝึกหัดทั้งหมด</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">หมายเหตุ</h2>
+        <p class="footer-note">เนื้อหาสรุปจากเอกสารประกอบการสอน 1204307 บทที่ 1–2 · ตัวเลขและระยะทางในตัวอย่างบางส่วนเป็นค่าสมมติเพื่อการสอน</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>จัดทำเพื่อการเรียนรู้ · 1204307 Artificial Intelligence</p>
+      <p class="footer-mark">CH.01 / FUNDAMENTALS</p>
+    </div>
+  </footer>
+
+  <script src="assets/site.js?v=2" defer></script>
+</body>
+</html>
